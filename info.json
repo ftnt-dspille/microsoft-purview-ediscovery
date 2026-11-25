@@ -1,0 +1,2081 @@
+{
+  "name": "microsoft-purview-ediscovery",
+  "label": "Microsoft Purview eDiscovery",
+  "version": "1.0.0",
+  "description": "Microsoft Purview eDiscovery (Premium) connector on the Microsoft Graph v1.0 security namespace. Manage the full case workflow from playbooks: create, inspect, close, reopen and delete eDiscovery cases; add custodians one at a time or as a comma-separated batch (with per-address results) with their mailboxes, OneDrives and SharePoint sites; hold and release custodians and non-custodial data sources; create and edit KQL searches; run estimate statistics and read the indexed and unindexed counts and sizes, waiting for an estimate to finish before the numbers are read; wait for any long-running case operation to reach a terminal status; add search results to review sets; export results with file download metadata; and purge mailbox items or Teams messages matched by a search. Authentication is application-only (client credentials) through MSAL with a client secret; the app registration needs eDiscovery.Read.All or eDiscovery.ReadWrite.All with admin consent, and per Microsoft documentation the eDiscovery APIs with application permissions require an organization that is licensed for the relevant Microsoft Purview subscription.",
+  "publisher": "Fortinet",
+  "category": "Investigation",
+  "cs_compatible": true,
+  "cs_approved": false,
+  "icon_small_name": "purview_ediscovery_small.png",
+  "icon_large_name": "purview_ediscovery_large.png",
+  "configuration": {
+    "fields": [
+      {
+        "name": "tenant_id",
+        "title": "Tenant ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": true,
+        "placeholder": "e.g. 00000000-0000-0000-0000-000000000000 or contoso.onmicrosoft.com",
+        "description": "Microsoft Entra ID tenant (directory) ID or domain.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "client_id",
+        "title": "Client ID",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": true,
+        "placeholder": "e.g. 00000000-0000-0000-0000-000000000000",
+        "description": "Application (client) ID of the Entra ID app registration.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "client_secret",
+        "title": "Client Secret",
+        "type": "password",
+        "editable": true,
+        "visible": true,
+        "required": true,
+        "description": "Client secret of the app registration (Certificates & secrets).",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "graph_host",
+        "title": "Graph Host",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "https://graph.microsoft.com",
+        "description": "Microsoft Graph endpoint host. Default: https://graph.microsoft.com; national clouds use their own, for example https://graph.microsoft.us or microsoftgraph.chinacloudapi.cn. The Entra ID authority is matched to the host automatically unless Authority Host is set.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "authority_host",
+        "title": "Authority Host",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "https://login.microsoftonline.com",
+        "description": "Microsoft Entra ID authority host that issues tokens. Default: https://login.microsoftonline.com; national clouds use their own, for example https://login.microsoftonline.us or https://login.chinacloudapi.cn.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "verify_ssl",
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": true,
+        "description": "Specifies whether SSL certificates are to be verified.",
+        "isOnChange": false,
+        "onchange": {}
+      },
+      {
+        "name": "timeout",
+        "title": "Request Timeout (seconds)",
+        "type": "text",
+        "editable": true,
+        "visible": true,
+        "required": false,
+        "value": "60",
+        "description": "Per-request timeout in seconds applied to token and Graph calls.",
+        "isOnChange": false,
+        "onchange": {}
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Verify the configuration end to end: acquire a token with the client credentials and read the first page of eDiscovery cases.",
+      "enabled": true,
+      "annotation": "health_check",
+      "category": "investigation",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_cases",
+      "title": "List Cases",
+      "description": "List the eDiscovery cases of the tenant, optionally filtered by status. Follows @odata.nextLink until Limit items have been collected.",
+      "enabled": true,
+      "annotation": "list_cases",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Status",
+          "type": "select",
+          "name": "status",
+          "description": "(Optional) Only cases with this status.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "active",
+            "pendingDelete",
+            "closing",
+            "closed"
+          ]
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "description": "(Optional) Stop after this many cases, at most 1000. Default: collect every page.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "ediscoveryCase objects: id, displayName, description, status, createdDateTime, lastModifiedDateTime, closedDateTime, externalId, createdBy, closedBy, lastModifiedBy."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_case",
+      "title": "Create Case",
+      "description": "Create a new eDiscovery case with a display name and an optional description.",
+      "enabled": true,
+      "annotation": "create_case",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Display Name",
+          "type": "text",
+          "name": "display_name",
+          "placeholder": "e.g. Q3 Data Spillage Investigation",
+          "description": "The case name.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Description",
+          "type": "text",
+          "name": "description",
+          "description": "(Optional) The case description.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          },
+          "lastModifiedDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_case",
+      "title": "Get Case",
+      "description": "Read the properties of one eDiscovery case.",
+      "enabled": true,
+      "annotation": "get_case",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "placeholder": "e.g. 00000000-0000-0000-0000-000000000000",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          },
+          "lastModifiedDateTime": {
+            "type": "string"
+          },
+          "closedDateTime": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "close_case",
+      "title": "Close Case",
+      "description": "Close an eDiscovery case.",
+      "enabled": true,
+      "annotation": "close_case",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case to close.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "reopen_case",
+      "title": "Reopen Case",
+      "description": "Reopen a closed eDiscovery case.",
+      "enabled": true,
+      "annotation": "reopen_case",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case to reopen.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "delete_case",
+      "title": "Delete Case",
+      "description": "Delete an eDiscovery case. This is irreversible.",
+      "enabled": true,
+      "annotation": "delete_case",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_custodian",
+      "title": "Create Custodian",
+      "description": "Add a custodian to a case by email address. Graph v1.0 accepts only the email on create; when Apply Hold To Sources is true (default) the connector additionally issues the applyHold action for the new custodian.",
+      "enabled": true,
+      "annotation": "create_custodian",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Email",
+          "type": "text",
+          "name": "email",
+          "placeholder": "e.g. user@contoso.onmicrosoft.com",
+          "description": "The custodian's primary SMTP address.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Apply Hold To Sources",
+          "type": "checkbox",
+          "name": "apply_hold_to_sources",
+          "description": "Start applying hold to the custodian's data sources right after the custodian is added. Default: on.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "custodian": {
+            "type": "object",
+            "description": "ediscoveryCustodian: id, email, displayName, status (active or released), holdStatus, createdDateTime, lastModifiedDateTime, releasedDateTime."
+          },
+          "hold_applied": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_custodians",
+      "title": "Create Custodians",
+      "description": "Add every email address in a comma-separated list as a custodian of the case. Each address is matched against the custodians the case already has first, so a re-run reports those as already present instead of failing on the duplicate; one failing address never aborts the batch - the result list carries a status and, on failure, the error for every email. When Apply Hold To Sources is true (default) the applyHold action is issued for every custodian this call created.",
+      "enabled": true,
+      "annotation": "create_custodians",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Emails",
+          "type": "text",
+          "name": "emails",
+          "description": "Comma-separated custodian SMTP addresses, e.g. 'alice@contoso.onmicrosoft.com, bob@contoso.onmicrosoft.com'.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "placeholder": "e.g. user1@contoso.onmicrosoft.com, user2@contoso.onmicrosoft.com"
+        },
+        {
+          "title": "Apply Hold To Sources",
+          "type": "checkbox",
+          "name": "apply_hold_to_sources",
+          "description": "Start applying hold to the data sources of every custodian this call creates. Default: on.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "requested": {
+            "type": "integer"
+          },
+          "created_count": {
+            "type": "integer"
+          },
+          "exists_count": {
+            "type": "integer"
+          },
+          "failed_count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "description": "One row per email: email, custodian_id (null when the row failed), status (created, exists or failed) and, on failure, error."
+          },
+          "custodian_ids": {
+            "type": "string",
+            "description": "Comma-separated ids of every resolved custodian (created or already present), ready for Create Search."
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_custodians",
+      "title": "List Custodians",
+      "description": "List the custodians of a case, following @odata.nextLink.",
+      "enabled": true,
+      "annotation": "list_custodians",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "ediscoveryCustodian objects: id, email, displayName, status, holdStatus, createdDateTime, lastModifiedDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_custodian",
+      "title": "Get Custodian",
+      "description": "Read one custodian of a case, including its current hold status.",
+      "enabled": true,
+      "annotation": "get_custodian",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "holdStatus": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          },
+          "releasedDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "release_custodian",
+      "title": "Release Custodian",
+      "description": "Release a custodian from a case: lifts holds and unbinds their data sources. Returns the release operation.",
+      "enabled": true,
+      "annotation": "release_custodian",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian to release.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "activate_custodian",
+      "title": "Activate Custodian",
+      "description": "Re-activate a released custodian. Returns the activation operation.",
+      "enabled": true,
+      "annotation": "activate_custodian",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian to activate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "apply_hold",
+      "title": "Apply Hold",
+      "description": "Start applying hold to the listed custodians: one applyHold call per custodian id. Continues when a single id fails and reports the per-id results.",
+      "enabled": true,
+      "annotation": "apply_hold",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian IDs",
+          "type": "text",
+          "name": "custodian_ids",
+          "placeholder": "e.g. 00000000-0000-0000-0000-000000000000, 11111111-1111-1111-1111-111111111111",
+          "description": "Comma-separated custodian ids to place on hold.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "integer"
+          },
+          "succeeded": {
+            "type": "array"
+          },
+          "failed": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "operation": "remove_hold",
+      "title": "Remove Hold",
+      "description": "Start removing hold from the listed custodians: one removeHold call per custodian id. Continues when a single id fails and reports the per-id results.",
+      "enabled": true,
+      "annotation": "remove_hold",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian IDs",
+          "type": "text",
+          "name": "custodian_ids",
+          "placeholder": "e.g. 00000000-0000-0000-0000-000000000000, 11111111-1111-1111-1111-111111111111",
+          "description": "Comma-separated custodian ids to release from hold.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "requested": {
+            "type": "integer"
+          },
+          "succeeded": {
+            "type": "array"
+          },
+          "failed": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_custodian_user_source",
+      "title": "Create Custodian User Source",
+      "description": "Add the custodian's mailbox and OneDrive for Business site to the case as a userSource, by SMTP address.",
+      "enabled": true,
+      "annotation": "create_custodian_user_source",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Email",
+          "type": "text",
+          "name": "email",
+          "placeholder": "e.g. user@contoso.onmicrosoft.com",
+          "description": "The SMTP address of the user's mailbox.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "holdStatus": {
+            "type": "string"
+          },
+          "siteWebUrl": {
+            "type": "string"
+          },
+          "includedSources": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_custodian_site_source",
+      "title": "Create Custodian Site Source",
+      "description": "Add a SharePoint site to the custodian's data sources as a siteSource, by site web URL.",
+      "enabled": true,
+      "annotation": "create_custodian_site_source",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Site Web URL",
+          "type": "text",
+          "name": "site_web_url",
+          "placeholder": "e.g. https://contoso.sharepoint.com/sites/legal",
+          "description": "The web URL of the SharePoint site.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "holdStatus": {
+            "type": "string"
+          },
+          "site": {
+            "type": "object"
+          },
+          "createdDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_custodian_user_sources",
+      "title": "List Custodian User Sources",
+      "description": "List the userSources (mailbox and OneDrive) associated with a custodian.",
+      "enabled": true,
+      "annotation": "list_custodian_user_sources",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "userSource objects: id, email, displayName, holdStatus, siteWebUrl, includedSources, createdDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_custodian_site_sources",
+      "title": "List Custodian Site Sources",
+      "description": "List the siteSources (SharePoint sites) associated with a custodian.",
+      "enabled": true,
+      "annotation": "list_custodian_site_sources",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian ID",
+          "type": "text",
+          "name": "custodian_id",
+          "description": "The id of the custodian.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "siteSource objects: id, displayName, holdStatus, site, createdDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_noncustodial_data_source",
+      "title": "Create Non-Custodial Data Source",
+      "description": "Add data to the case without associating it with a custodian: either a mailbox (Email) or a SharePoint site (Site Web URL), never both. When Apply Hold To Source is true (default) the applyHold action is issued for the new data source.",
+      "enabled": true,
+      "annotation": "create_noncustodial_data_source",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Email",
+          "type": "text",
+          "name": "email",
+          "placeholder": "e.g. shared@contoso.onmicrosoft.com",
+          "description": "The SMTP address of the mailbox to add. Provide this or Site Web URL.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Site Web URL",
+          "type": "text",
+          "name": "site_web_url",
+          "placeholder": "e.g. https://contoso.sharepoint.com/sites/legal",
+          "description": "The web URL of the SharePoint site to add. Provide this or Email.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Apply Hold To Source",
+          "type": "checkbox",
+          "name": "apply_hold_to_source",
+          "description": "Start applying hold to the data source right after it is added. Default: on.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "noncustodial_data_source": {
+            "type": "object",
+            "description": "ediscoveryNoncustodialDataSource: id, status, holdStatus, displayName, createdDateTime, lastModifiedDateTime, releasedDateTime, dataSource."
+          },
+          "hold_applied": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_noncustodial_data_sources",
+      "title": "List Non-Custodial Data Sources",
+      "description": "List the non-custodial data sources of a case, following @odata.nextLink.",
+      "enabled": true,
+      "annotation": "list_noncustodial_data_sources",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "ediscoveryNoncustodialDataSource objects: id, status, holdStatus, displayName, dataSource, createdDateTime, lastModifiedDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_search",
+      "title": "Create Search",
+      "description": "Create an eDiscovery (draft) search in a case with a KQL content query. Custodian IDs are expanded to each custodian's existing userSources and siteSources and bound through custodianSources@odata.bind; a custodian with no sources yet contributes nothing. Additional Sources entries (user mailboxes or SharePoint sites) are added through the additionalSources collection after creation. Data Source Scopes widens the collection to an entire workload instead.",
+      "enabled": true,
+      "annotation": "create_search",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Display Name",
+          "type": "text",
+          "name": "display_name",
+          "placeholder": "e.g. Q3 quarterly financials search",
+          "description": "The display name of the search.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Description",
+          "type": "text",
+          "name": "description",
+          "description": "(Optional) The description of the search.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Content Query",
+          "type": "text",
+          "name": "content_query",
+          "placeholder": "e.g. subject:\"Quarterly Financials\"",
+          "description": "(Optional) The search query in KQL (Keyword Query Language).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Data Source Scopes",
+          "type": "select",
+          "name": "data_source_scopes",
+          "description": "(Optional) When set, the collection spans an entire workload instead of individually referenced locations.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "none",
+            "allTenantMailboxes",
+            "allTenantSites",
+            "allCaseCustodians",
+            "allCaseNoncustodialDataSources"
+          ],
+          "value": "none"
+        },
+        {
+          "title": "Additional Sources",
+          "type": "json",
+          "name": "additional_sources",
+          "placeholder": "e.g. [{\"type\": \"user\", \"email\": \"user@contoso.onmicrosoft.com\"}, {\"type\": \"site\", \"site_web_url\": \"https://contoso.sharepoint.com/sites/legal\"}]",
+          "description": "(Optional) JSON array of extra locations, each an object with type \"user\" (plus email) or \"site\" (plus site_web_url).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Custodian IDs",
+          "type": "text",
+          "name": "custodian_ids",
+          "placeholder": "e.g. 00000000-0000-0000-0000-000000000000, 11111111-1111-1111-1111-111111111111",
+          "description": "(Optional) Comma-separated custodian ids whose existing data sources become the custodianSources of the search.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "object",
+            "description": "ediscoverySearch: id, displayName, description, contentQuery, dataSourceScopes, createdDateTime, lastModifiedDateTime, createdBy, lastModifiedBy."
+          },
+          "additional_sources": {
+            "type": "array",
+            "description": "The userSource and siteSource objects created under additionalSources."
+          }
+        }
+      }
+    },
+    {
+      "operation": "update_search",
+      "title": "Update Search",
+      "description": "Update the display name, description, KQL content query or data source scopes of an existing search.",
+      "enabled": true,
+      "annotation": "update_search",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search to update.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Display Name",
+          "type": "text",
+          "name": "display_name",
+          "description": "(Optional) A new display name.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Description",
+          "type": "text",
+          "name": "description",
+          "description": "(Optional) A new description.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Content Query",
+          "type": "text",
+          "name": "content_query",
+          "description": "(Optional) A new query in KQL (Keyword Query Language).",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Data Source Scopes",
+          "type": "select",
+          "name": "data_source_scopes",
+          "description": "(Optional) A new workload scope.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "none",
+            "allTenantMailboxes",
+            "allTenantSites",
+            "allCaseCustodians",
+            "allCaseNoncustodialDataSources"
+          ]
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "contentQuery": {
+            "type": "string"
+          },
+          "dataSourceScopes": {
+            "type": "string"
+          },
+          "lastModifiedDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_searches",
+      "title": "List Searches",
+      "description": "List the searches of a case, following @odata.nextLink until Limit items have been collected.",
+      "enabled": true,
+      "annotation": "list_searches",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "description": "(Optional) Stop after this many searches, at most 1000. Default: collect every page.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "ediscoverySearch objects: id, displayName, description, contentQuery, dataSourceScopes, createdDateTime, lastModifiedDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_search",
+      "title": "Get Search",
+      "description": "Read one search, expanding lastEstimateStatisticsOperation so the latest estimate (counts, sizes, progress) is included when one has been run.",
+      "enabled": true,
+      "annotation": "get_search",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "contentQuery": {
+            "type": "string"
+          },
+          "dataSourceScopes": {
+            "type": "string"
+          },
+          "lastEstimateStatisticsOperation": {
+            "type": "object",
+            "description": "The last ediscoveryEstimateOperation: id, status, percentProgress, statisticsOptions, indexedItemCount, indexedItemsSize, unindexedItemCount, unindexedItemsSize, mailboxCount, siteCount."
+          },
+          "lastModifiedDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "delete_search",
+      "title": "Delete Search",
+      "description": "Delete a search from a case.",
+      "enabled": true,
+      "annotation": "delete_search",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "run_estimate_statistics",
+      "title": "Run Estimate Statistics",
+      "description": "Start an estimate of the number and size of items matching the search, and return the created estimate operation (poll it through List Case Operations or Get Search Statistics).",
+      "enabled": true,
+      "annotation": "run_estimate_statistics",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search to estimate.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Statistics Options",
+          "type": "text",
+          "name": "statistics_options",
+          "placeholder": "e.g. includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+          "description": "(Optional) Comma-separated options: includeRefiners, includeQueryStats, includeUnindexedStats, advancedIndexing, locationsWithoutHits. Default: includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "notStarted, submissionFailed, running, succeeded, partiallySucceeded or failed."
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "statisticsOptions": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          },
+          "completedDateTime": {
+            "type": "string"
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_search_statistics",
+      "title": "Get Search Statistics",
+      "description": "Read the last estimate statistics of a search: the indexed and unindexed item counts and sizes and the numbers of mailboxes and sites with hits, together with the estimate operation that produced them.",
+      "enabled": true,
+      "annotation": "get_search_statistics",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "search_id": {
+            "type": "string"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "lastEstimateStatistics": {
+            "type": "object",
+            "description": "indexedItemCount, indexedItemsSize, unindexedItemCount, unindexedItemsSize, mailboxCount, siteCount."
+          },
+          "operation": {
+            "type": "object",
+            "description": "The last ediscoveryEstimateOperation, with status and percentProgress."
+          }
+        }
+      }
+    },
+    {
+      "operation": "wait_for_search_statistics",
+      "title": "Wait For Search Statistics",
+      "description": "Estimate a search when it has no recent estimate yet, then wait for the statistics: the search is polled through its lastEstimateStatisticsOperation expansion until the estimate operation reaches succeeded or failed, or the timeout budget runs out. Returns the indexed and unindexed item counts and sizes plus the mailbox and site counts the estimate reported.",
+      "enabled": true,
+      "annotation": "wait_for_search_statistics",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search to estimate and wait for.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Timeout Seconds",
+          "type": "integer",
+          "name": "timeout_seconds",
+          "description": "(Optional) Give up after this many seconds. Default: 300.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": 300
+        },
+        {
+          "title": "Poll Seconds",
+          "type": "integer",
+          "name": "poll_seconds",
+          "description": "(Optional) Seconds between polls. Default: 10.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": 10
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "search_id": {
+            "type": "string"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "kicked": {
+            "type": "boolean",
+            "description": "True when this call started the estimateStatistics action (the search had no recent estimate)."
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          },
+          "operation": {
+            "type": "object",
+            "description": "The terminal ediscoveryEstimateOperation: id, status (succeeded), percentProgress, statisticsOptions."
+          },
+          "lastEstimateStatistics": {
+            "type": "object",
+            "description": "indexedItemCount, indexedItemsSize, unindexedItemCount, unindexedItemsSize, mailboxCount, siteCount."
+          }
+        }
+      }
+    },
+    {
+      "operation": "wait_for_operation",
+      "title": "Wait For Operation",
+      "description": "Poll one long-running case operation (the resource an estimate, purge, export or add-to-review-set action returns) until its status reaches succeeded or failed, or the timeout budget runs out. Returns the operation resource and how long the wait took; a failed operation or a timeout is reported as a clear error.",
+      "enabled": true,
+      "annotation": "wait_for_operation",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Operation ID",
+          "type": "text",
+          "name": "operation_id",
+          "description": "The id of the case operation to poll (the id field of the operation a long-running action returned).",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Timeout Seconds",
+          "type": "integer",
+          "name": "timeout_seconds",
+          "description": "(Optional) Give up after this many seconds. Default: 240.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": 240
+        },
+        {
+          "title": "Poll Seconds",
+          "type": "integer",
+          "name": "poll_seconds",
+          "description": "(Optional) Seconds between polls. Default: 10.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": 10
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          },
+          "polls": {
+            "type": "integer"
+          },
+          "operation": {
+            "type": "object",
+            "description": "The terminal caseOperation resource: id, action, status (succeeded), percentProgress 100 and, for exports, exportFileMetadata."
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_case_operations",
+      "title": "List Case Operations",
+      "description": "List the long-running operations of a case (estimates, holds, add-to-review-set, exports, purges). When Search ID is given, only operations bound to that search are returned.",
+      "enabled": true,
+      "annotation": "list_case_operations",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "(Optional) Only operations bound to this search.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "caseOperation objects: id, action, status, percentProgress, createdDateTime, completedDateTime, resultInfo."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_review_set",
+      "title": "Create Review Set",
+      "description": "Create a review set in a case.",
+      "enabled": true,
+      "annotation": "create_review_set",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Display Name",
+          "type": "text",
+          "name": "display_name",
+          "placeholder": "e.g. Q3 evidence review",
+          "description": "The display name of the review set.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "createdDateTime": {
+            "type": "string"
+          },
+          "lastModifiedDateTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_review_sets",
+      "title": "List Review Sets",
+      "description": "List the review sets of a case, following @odata.nextLink.",
+      "enabled": true,
+      "annotation": "list_review_sets",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "ediscoveryReviewSet objects: id, displayName, createdDateTime, lastModifiedDateTime."
+          },
+          "count": {
+            "type": "integer"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "next_link": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "add_to_review_set",
+      "title": "Add To Review Set",
+      "description": "Start adding the results of a search to a review set, and return the created operation.",
+      "enabled": true,
+      "annotation": "add_to_review_set",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search whose results are added.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Review Set ID",
+          "type": "text",
+          "name": "review_set_id",
+          "description": "The id of the target review set.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "export_result",
+      "title": "Export Result",
+      "description": "Start exporting the results of an estimated search and return the export operation. Once the export has completed, the operation carries exportFileMetadata with a downloadUrl, fileName and size for every export file.",
+      "enabled": true,
+      "annotation": "export_result",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the estimated search to export.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Display Name",
+          "type": "text",
+          "name": "display_name",
+          "placeholder": "e.g. Q3 export for legal review",
+          "description": "The display name of the export.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Description",
+          "type": "text",
+          "name": "description",
+          "description": "(Optional) The description of the export.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Export Format",
+          "type": "select",
+          "name": "export_format",
+          "description": "(Optional) Format of the exported emails. Default: pst.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "pst",
+            "msg"
+          ],
+          "value": "pst"
+        },
+        {
+          "title": "Cloud Attachment Version",
+          "type": "select",
+          "name": "cloud_attachment_version",
+          "description": "(Optional) Versions of cloud attachments to include in messages. Default: latest.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "latest",
+            "recent10",
+            "recent100",
+            "all"
+          ],
+          "value": "latest"
+        },
+        {
+          "title": "Document Version",
+          "type": "select",
+          "name": "document_version",
+          "description": "(Optional) Versions of SharePoint files to include. Default: latest.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "latest",
+            "recent10",
+            "recent100",
+            "all"
+          ],
+          "value": "latest"
+        },
+        {
+          "title": "Export Location",
+          "type": "select",
+          "name": "export_location",
+          "description": "(Optional) Scope of partially indexed items in the export. Default: responsiveLocations.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "responsiveLocations",
+            "nonresponsiveLocations"
+          ],
+          "value": "responsiveLocations"
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "exportFormat": {
+            "type": "string"
+          },
+          "exportLocation": {
+            "type": "string"
+          },
+          "cloudAttachmentVersion": {
+            "type": "string"
+          },
+          "documentVersion": {
+            "type": "string"
+          },
+          "exportFileMetadata": {
+            "type": "array",
+            "description": "When the export has completed: one entry per file with downloadUrl, fileName and size."
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "purge_data",
+      "title": "Purge Data",
+      "description": "Purge the mailbox items or Teams messages matched by a search. Purge Type permanentlyDelete removes the items beyond recovery and recoverable moves them to the recoverable items folder; per Microsoft documentation Teams messages are permanently deleted for both purge types, and at most 100 items per location are purged. This action is destructive.",
+      "enabled": true,
+      "annotation": "purge_data",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search whose matched items are purged.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Purge Type",
+          "type": "select",
+          "name": "purge_type",
+          "description": "Controls soft delete or hard delete: recoverable moves items to the recoverable items folder, permanentlyDelete removes them beyond recovery.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "permanentlyDelete",
+            "recoverable"
+          ]
+        },
+        {
+          "title": "Purge Areas",
+          "type": "select",
+          "name": "purge_areas",
+          "description": "The locations in scope of the purge: mailboxes (Exchange) or teamsMessages (Microsoft Teams).",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "mailboxes",
+            "teamsMessages"
+          ]
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "percentProgress": {
+            "type": "integer"
+          },
+          "status_code": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

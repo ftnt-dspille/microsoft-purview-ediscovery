@@ -1,0 +1,43 @@
+# Release notes
+
+## 1.0.0
+
+Initial release.
+
+- Cases: list (status filter and nextLink paging), create, get, close,
+  reopen and delete eDiscovery cases on the Graph v1.0 security namespace
+  (/v1.0/security/cases/ediscoveryCases); the beta /compliance/ediscovery
+  namespace is not used.
+- Custodians: add by email with an optional immediate applyHold, add a
+  comma-separated batch with per-address results (existing custodians
+  reported as already present, failures captured per address), list, get,
+  release, activate, and apply or remove hold per custodian id from a
+  comma-separated list, with per-id success and failure results.
+- Custodian data sources: add and list userSources (mailbox and OneDrive)
+  and siteSources (SharePoint sites).
+- Non-custodial data sources: add a mailbox or SharePoint site (exactly one
+  of the two) with an optional hold, and list them.
+- Searches: create with a KQL content query, workload scopes, custodian
+  sources bound through custodianSources@odata.bind and additional user or
+  site sources; update, list (paged), get (expanding
+  lastEstimateStatisticsOperation) and delete.
+- Estimate statistics: run an estimate (configurable statisticsOptions) and
+  read the last estimate of a search (indexed and unindexed counts and
+  sizes, mailbox and site counts); wait for a search's statistics (kicks the
+  estimate when the search has none, polls through the
+  lastEstimateStatisticsOperation expansion) and wait for any long-running
+  case operation to reach succeeded or failed; list a case's long-running
+  operations filtered by search.
+- Review sets: create, list, and add a search's results to a review set.
+- Export result: start an export with pst or msg format, cloud attachment
+  and document versions, and responsive or nonresponsive locations; the
+  returned operation carries exportFileMetadata (downloadUrl, fileName,
+  size) once the export completes.
+- Purge data: purge mailboxes or Teams messages matched by a search with
+  permanentlyDelete or recoverable, after validating both inputs.
+- Application-only authentication through MSAL client credentials, with the
+  MSAL token cache persisted in the connector configuration between runs.
+- National cloud support through the Graph Host and Authority Host fields.
+- Clear error messages for 401, 403, 404 and 429 (including Retry-After)
+  responses, plus local validation of resource ids, site URLs and enum
+  inputs.
