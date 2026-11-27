@@ -34,7 +34,7 @@ def test_info_json_and_operations_agree():
     info = json.loads((CONNECTOR_DIR / 'info.json').read_text())
     declared = {op['operation'] for op in info['operations']}
     assert declared == set(operations), 'info.json and operations.py disagree'
-    assert info['name'] == 'microsoft-purview-ediscovery'
+    assert info['name'] == 'microsoft-purview-ediscovery-v2'
     # Never pin the version: it must have a release-notes section and be the
     # newest one in release_notes.md.
     notes = (CONNECTOR_DIR / 'release_notes.md').read_text()
@@ -104,7 +104,7 @@ def test_token_is_cached_through_the_connector_config(config, fake,
     assert fake.token_hits == 1
     assert config.get('msal_token_cache'), 'the cache must be persisted'
     assert saved_configs, 'the platform writer must be called'
-    assert saved_configs[0]['connector_name'] == 'microsoft-purview-ediscovery'
+    assert saved_configs[0]['connector_name'] == 'microsoft-purview-ediscovery-v2'
     second = run(config, 'get_case', {'case_id': 'case-active'}, connector_info)
     assert second['id'] == 'case-active'
     # the serialized MSAL cache travelled through the connector configuration,
@@ -127,8 +127,8 @@ def test_persist_calls_the_platform_writer(config, connector_info, monkeypatch):
     auth_module.persist(config, connector_info, {'msal_token_cache': '{}'})
     assert len(calls) == 1
     name, version, saved, config_id = calls[0]
-    assert name == 'microsoft-purview-ediscovery'
-    assert version == '1.0.0'
+    assert name == 'microsoft-purview-ediscovery-v2'
+    assert version == '2.0.0'
     assert config_id == 'cfg-123'
     assert saved['msal_token_cache'] == '{}'
 
@@ -607,7 +607,9 @@ def fake_clock(monkeypatch):
     return clock
 
 
-def test_wait_for_operation_returns_finished_operation_immediately(config, fake):
+def test_wait_for_operation_returns_finished_operation_immediately(config, fake, fake_clock):
+    # fake_clock: on the real clock the first call's warm-up (~0.1 s when this
+    # test runs alone) rounds elapsed_seconds to 0.1 and the test flakes.
     result = run(config, 'wait_for_operation',
                  {'case_id': 'case-active', 'operation_id': 'op-add-1'})
     assert result['operation']['status'] == 'succeeded'

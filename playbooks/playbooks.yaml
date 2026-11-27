@@ -1,4 +1,4 @@
-# Sample playbooks for the microsoft-purview-ediscovery connector (v1.0.0) --
+# Sample playbooks for the microsoft-purview-ediscovery-v2 connector (v1.0.0) --
 # the M365 scenario set, written in the fortinet-fortiaigate style:
 # scenario-grouped YAML source of truth, compiled by build.py, with a
 # mock_result on every step that would otherwise need the connector configured.
@@ -21,7 +21,7 @@
 # Microsoft Purview eDiscovery (Premium), plus the roles the case workflow
 # needs (eDiscovery Manager with case management).
 
-collection: Sample - Microsoft Purview eDiscovery - 1.0.0
+collection: Sample - Microsoft Purview eDiscovery v2 - 2.0.0
 description: >-
   Sample playbooks for the "Microsoft Purview eDiscovery" connector. If you are
   planning to use the sample playbooks in your environment, ensure that you
@@ -29,7 +29,7 @@ description: >-
   sample playbook collection gets deleted during connector upgrade and delete.
 visible: true
 tags:
-  - microsoft-purview-ediscovery
+  - microsoft-purview-ediscovery-v2
   - Microsoft
   - ediscovery
 
@@ -158,7 +158,7 @@ playbooks:
         comment: >-
           Every case, all pages. The match below is by exact display name, so
           the list has to be complete for the find-or-create to be safe.
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: list_cases
         config: ''
         params: {}
@@ -220,7 +220,7 @@ playbooks:
       - name: Create Case
         type: connector
         next: Case Created
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: create_case
         config: ''
         params:
@@ -264,7 +264,7 @@ playbooks:
           SMTP addresses. apply_hold_to_sources starts the legal hold with the
           creation, which is what a phishing triage wants - the evidence must
           not be auto-deleted by retention while the search runs.
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: create_custodians
         config: ''
         params:
@@ -301,7 +301,7 @@ playbooks:
       - name: Create Mailbox Sources
         type: connector
         next: List Searches
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: create_custodian_user_source
         config: ''
         params:
@@ -326,7 +326,7 @@ playbooks:
       - name: List Searches
         type: connector
         next: Find Search
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: list_searches
         config: ''
         params:
@@ -392,7 +392,7 @@ playbooks:
           tenant. The connector expands each custodian id to that custodian's
           existing userSources and siteSources and binds them through
           custodianSources@odata.bind.
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: create_search
         config: ''
         params:
@@ -435,7 +435,7 @@ playbooks:
       - name: Wait For Statistics
         type: connector
         next: Statistics Summary
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: wait_for_search_statistics
         config: ''
         params:
@@ -573,7 +573,7 @@ playbooks:
       - name: Soft Purge
         type: connector
         next: Wait Soft Purge
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: purge_data
         config: ''
         params:
@@ -596,7 +596,7 @@ playbooks:
       - name: Wait Soft Purge
         type: connector
         next: Mark Soft Purge
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: wait_for_operation
         config: ''
         params:
@@ -636,7 +636,7 @@ playbooks:
       - name: Hard Purge
         type: connector
         next: Wait Hard Purge
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: purge_data
         config: ''
         params:
@@ -659,7 +659,7 @@ playbooks:
       - name: Wait Hard Purge
         type: connector
         next: Mark Hard Purge
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: wait_for_operation
         config: ''
         params:
@@ -700,7 +700,7 @@ playbooks:
       - name: Export Results
         type: connector
         next: Wait For Export
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: export_result
         config: ''
         params:
@@ -732,7 +732,7 @@ playbooks:
       - name: Wait For Export
         type: connector
         next: Record Export
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: wait_for_operation
         config: ''
         params:
@@ -817,7 +817,7 @@ playbooks:
         type: connector
         next: Record Case File
         when: "{{ vars.search_auto_created }}"
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: delete_search
         config: ''
         params:
@@ -835,7 +835,7 @@ playbooks:
         type: connector
         next: Record Case File
         when: "{{ vars.search_auto_created }}"
-        connector: microsoft-purview-ediscovery
+        connector: microsoft-purview-ediscovery-v2
         operation: delete_search
         config: ''
         params:

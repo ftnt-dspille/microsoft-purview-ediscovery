@@ -1,4 +1,4 @@
-"""Offline tests for the typed models of the ``microsoft-purview-ediscovery``
+"""Offline tests for the typed models of the ``microsoft-purview-ediscovery-v2``
 connector: one output model per operation the sample playbook uses.
 
 The contract under test:

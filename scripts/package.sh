@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the connector bundle FortiSOAR installs:
-# dist/microsoft-purview-ediscovery-<version>.tgz, unpacking to a single
-# microsoft-purview-ediscovery/ directory.
+# dist/microsoft-purview-ediscovery-v2-<version>.tgz, unpacking to a single
+# microsoft-purview-ediscovery-v2/ directory.
 #
 # Prefers git-tracked files; before the first commit it falls back to the
 # working tree minus tests, packaging furniture and caches.

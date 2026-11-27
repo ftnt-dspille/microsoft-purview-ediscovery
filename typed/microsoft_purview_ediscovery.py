@@ -1,6 +1,6 @@
-"""Typed outputs for the ``microsoft-purview-ediscovery`` connector.
+"""Typed outputs for the ``microsoft-purview-ediscovery-v2`` connector.
 
-Source: the ``microsoft-purview-ediscovery`` connector repo
+Source: the ``microsoft-purview-ediscovery-v2`` connector repo
 (info.json version 1.0.1; the models were derived from 1.0.0, label
 "Microsoft Purview eDiscovery"). The
 connector talks to the Microsoft Graph **v1.0 security namespace**

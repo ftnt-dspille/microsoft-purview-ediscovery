@@ -21,7 +21,7 @@ from connectors.core.connector import ConnectorError, get_logger
 
 from .auth import GraphAuth
 
-logger = get_logger('microsoft-purview-ediscovery')
+logger = get_logger('microsoft-purview-ediscovery-v2')
 
 API_VERSION = 'v1.0'
 CASES_PATH = '/{0}/security/cases/ediscoveryCases'.format(API_VERSION)

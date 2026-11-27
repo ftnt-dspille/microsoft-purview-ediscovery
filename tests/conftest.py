@@ -819,8 +819,8 @@ def config(fake):
 
 @pytest.fixture()
 def connector_info():
-    return {'connector_name': 'microsoft-purview-ediscovery',
-            'connector_version': '1.0.0', 'config_id': 'cfg-123'}
+    return {'connector_name': 'microsoft-purview-ediscovery-v2',
+            'connector_version': '2.0.0', 'config_id': 'cfg-123'}
 
 
 def make_client(config, connector_info=None, **overrides):

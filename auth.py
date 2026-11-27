@@ -23,7 +23,7 @@ except ImportError:  # offline test stubs provide their own
     def update_connnector_config(*args, **kwargs):
         raise ConnectorError('update_connnector_config is unavailable outside FortiSOAR')
 
-logger = get_logger('microsoft-purview-ediscovery')
+logger = get_logger('microsoft-purview-ediscovery-v2')
 
 DEFAULT_AUTHORITY_HOST = 'https://login.microsoftonline.com'
 DEFAULT_GRAPH_HOST = 'graph.microsoft.com'

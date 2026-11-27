@@ -140,7 +140,7 @@ Location guard and the id-segment validation.
 
 ## Packaging
 
-`scripts/package.sh` builds `dist/microsoft-purview-ediscovery-<version>.tgz`
-(single top-level `microsoft-purview-ediscovery/` directory). Prefers
+`scripts/package.sh` builds `dist/microsoft-purview-ediscovery-v2-<version>.tgz`
+(single top-level `microsoft-purview-ediscovery-v2/` directory). Prefers
 git-tracked files, falls back to the working tree excluding tests / scripts /
 dist / caches.

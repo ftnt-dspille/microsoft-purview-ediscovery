@@ -1,4 +1,4 @@
-"""Scenario E gates for the microsoft-purview-ediscovery playbooks.
+"""Scenario E gates for the microsoft-purview-ediscovery-v2 playbooks.
 
 ``playbooks/playbooks.yaml`` is the source of truth and ``playbooks/playbooks.json``
 its compiled artefact. The gates, all offline:
@@ -41,7 +41,7 @@ from fsr_playbooks.connectors.contract import (  # noqa: E402
 )
 
 CONNECTOR_DIR = Path(__file__).resolve().parent.parent
-CONNECTOR = "microsoft-purview-ediscovery"
+CONNECTOR = "microsoft-purview-ediscovery-v2"
 PLAYBOOKS = CONNECTOR_DIR / "playbooks"
 YAML_IN = PLAYBOOKS / "playbooks.yaml"
 JSON_OUT = PLAYBOOKS / "playbooks.json"
@@ -157,12 +157,12 @@ def test_scenario_e_compiled_json_matches_committed(db_path):
 
 _BRANCH_CASES = [
     # Scenario E - eDiscovery multi mailbox search and triage
-    # (microsoft-purview-ediscovery). The default run opens the case and the
+    # (microsoft-purview-ediscovery-v2). The default run opens the case and the
     # search (the mocks list neither by the default names), so cleanup runs;
     # the adopt paths are pinned by binding the display names as inputs.
     {
         "id": "E-soft-purge",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "manual": {"Analyst Gate": "soft purge"},
         "present": ["Create Case", "Add Custodians", "Create Mailbox Sources",
@@ -179,7 +179,7 @@ _BRANCH_CASES = [
     },
     {
         "id": "E-hard-purge",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "manual": {"Analyst Gate": "hard purge"},
         "present": ["Hard Purge", "Wait Hard Purge", "Cleanup Search"],
@@ -192,7 +192,7 @@ _BRANCH_CASES = [
     },
     {
         "id": "E-export",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "manual": {"Analyst Gate": "export"},
         "present": ["Export Results", "Wait For Export", "Record Export",
@@ -206,7 +206,7 @@ _BRANCH_CASES = [
     },
     {
         "id": "E-no-action",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "manual": {"Analyst Gate": "no action"},
         "present": ["No Action", "Cleanup Search"],
@@ -216,7 +216,7 @@ _BRANCH_CASES = [
     {
         # Unattended run: the preselected choice routes around the card.
         "id": "E-preselected-export",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "input": {"purge_choice": "export", "incident_id": "1042"},
         "present": ["Response Mode", "Export Results", "Wait For Export",
@@ -227,7 +227,7 @@ _BRANCH_CASES = [
     },
     {
         "id": "E-no-hits",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "branches": {"Hits Found": "No hits"},
         "present": ["Mark No Hits", "No Hits Cleanup"],
@@ -241,7 +241,7 @@ _BRANCH_CASES = [
         # cleanup step is bypassed by its when-gate (a pre-existing search
         # definition survives the run).
         "id": "E-adopt-existing-search",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "input": {"search_display_name": "Search One"},
         "manual": {"Analyst Gate": "no action"},
@@ -256,7 +256,7 @@ _BRANCH_CASES = [
     },
     {
         "id": "E-adopt-existing-case",
-        "yaml": "microsoft-purview-ediscovery",
+        "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "input": {"case_name": "Quarterly audit hold"},
         "manual": {"Analyst Gate": "soft purge"},

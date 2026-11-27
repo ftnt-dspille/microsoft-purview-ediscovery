@@ -2,7 +2,7 @@ from connectors.core.connector import Connector, get_logger
 
 from .operations import _check_health, operations
 
-logger = get_logger('microsoft-purview-ediscovery')
+logger = get_logger('microsoft-purview-ediscovery-v2')
 
 
 class MicrosoftPurviewEdiscovery(Connector):

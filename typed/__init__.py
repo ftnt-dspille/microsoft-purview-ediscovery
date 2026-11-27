@@ -1,4 +1,4 @@
-"""Typed output models for the microsoft-purview-ediscovery connector.
+"""Typed output models for the microsoft-purview-ediscovery-v2 connector.
 
 ``OPERATION_MODELS`` is the contract the fsr-playbooks framework loads
 (``fsr_playbooks.connectors.contract.load_operation_models``): it maps each
