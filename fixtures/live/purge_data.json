@@ -1,0 +1,32 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.2, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "purge_data",
+  "label": "purge_data_permanent_mailboxes",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000001",
+    "search_id": "00000000-0000-0000-0000-000000000002",
+    "purge_type": "permanentlyDelete",
+    "purge_areas": "mailboxes"
+  },
+  "status": "Success",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000001')/operations/$entity",
+    "@odata.type": "#microsoft.graph.security.ediscoveryPurgeDataOperation",
+    "createdDateTime": "2000-01-01T00:00:00Z",
+    "completedDateTime": "2000-01-01T00:00:00Z",
+    "percentProgress": 0,
+    "status": "running",
+    "action": "purgeData",
+    "id": "00000000000000000000000000000005",
+    "createdBy": {
+      "application": null,
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "displayName": "service-account@example.test",
+        "userPrincipalName": "service-account@example.test"
+      }
+    },
+    "reportFileMetadata": [],
+    "status_code": 202
+  }
+}

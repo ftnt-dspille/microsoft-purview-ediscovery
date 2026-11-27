@@ -26,13 +26,7 @@ TESTS = CONNECTOR_DIR / 'tests'
 
 # Operation -> reason it has no live fixture. Keep empty unless an operation
 # truly cannot be captured; every entry needs a sentence of justification.
-DOCUMENTED_EXCEPTIONS: dict[str, str] = {
-    'purge_data': (
-        'Destructive. The live run seeded one probe message and built a search '
-        'scoped to its mailbox; the estimate reported two items (indexed 1, '
-        'unindexed 1) instead of exactly one, so the purge was refused and not '
-        'run. See fixtures/live/README.md.'),
-}
+DOCUMENTED_EXCEPTIONS: dict[str, str] = {}
 
 
 def _declared_operations() -> list[str]:

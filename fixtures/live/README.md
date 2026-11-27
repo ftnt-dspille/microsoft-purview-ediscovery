@@ -31,16 +31,19 @@ case names are replaced by generic labels; every timestamp is
    on scratch cases the run created. `add_to_review_set` and `export_result`
    ran on a scratch search and were waited to completion. Error mocks came from
    deliberate bad input and from the zero GUID.
-2. Stage 2 (purge): one probe message with a unique token was sent from the
-   sender mailbox to the test mailbox and confirmed in the Inbox listing. A
-   scratch case held that mailbox as its only custodian, with a content query
-   matching only the token. The estimate reported `indexedItemCount` 1 and
-   `unindexedItemCount` 1 (two items), not exactly one, so the run stopped
-   without calling `purge_data`. Nothing was purged. The probe message is still
-   in the test mailbox Inbox.
-   `purge_data` is therefore a documented exception in the gate test. Graph
-   documents a limit of 100 items per location for purgeData; an earlier
-   unexplained purge seen in the lab was not reproduced here.
+2. Stage 2 (purge), on 1.0.2: one probe message with a unique token was sent to
+   the test mailbox and confirmed in the Inbox listing. A scratch case held that
+   mailbox as its only custodian, and the search was tightened to the probe
+   subject, the sender and the received date. The estimate reported
+   `indexedItemCount` 1, `unindexedItemCount` 1 and `mailboxCount` 1 for the
+   same single message (the Inbox listing before the purge held one copy). The
+   `purge_data` call (`permanentlyDelete`, `mailboxes`) answered 202 and the
+   operation succeeded. After the purge the message was gone from the Inbox,
+   Deleted Items and Recoverable Items Deletions, but one copy remained in the
+   Recoverable Items Purges folder (last modified at the purge). Retention or
+   hold behaviour keeps a permanently deleted item there, so a permanent purge
+   is not a full erase in this tenant. The scratch case was deleted afterwards.
+   The `purge_data` fixture is the 202 response of that run.
 3. Cleanup: the scratch cases created by the run were deleted with a direct
    Graph DELETE after their holds and custodians were released by the
    connector; no existing case was touched.
