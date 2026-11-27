@@ -1,0 +1,13 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_custodian",
+  "label": "err_custodian_bad_email_domain",
+  "error_class": "not_found",
+  "http_status": 404,
+  "note": "Custodian address not resolvable in the tenant.",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "email": "user4@example.test"
+  },
+  "message": "Not found (HTTP 404 NotFound): the requested case, search, custodian or other resource id does not exist in this tenant. Detail: Custodian not found"
+}

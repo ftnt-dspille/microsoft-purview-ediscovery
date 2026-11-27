@@ -1,0 +1,25 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "list_noncustodial_data_sources",
+  "label": "list_noncustodial_data_sources",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006"
+  },
+  "status": "Success",
+  "result": {
+    "items": [
+      {
+        "status": "active",
+        "holdStatus": "applying",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "releasedDateTime": "2000-01-01T00:00:00Z",
+        "id": "00000000000000000000000000000003",
+        "displayName": "Lab Admin"
+      }
+    ],
+    "count": 1,
+    "pages": 1,
+    "next_link": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "run_estimate_statistics",
+  "label": "run_estimate_statistics",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000c"
+  },
+  "status": "Success",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/operations/$entity",
+    "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+    "createdDateTime": "2000-01-01T00:00:00Z",
+    "completedDateTime": "2000-01-01T00:00:00Z",
+    "percentProgress": 0,
+    "status": "running",
+    "action": "estimateStatistics",
+    "id": "00000000000000000000000000000004",
+    "indexedItemCount": null,
+    "indexedItemsSize": null,
+    "unindexedItemCount": null,
+    "unindexedItemsSize": null,
+    "mailboxCount": null,
+    "siteCount": null,
+    "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+    "createdBy": {
+      "application": null,
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "displayName": "connector-app",
+        "userPrincipalName": "connector-app"
+      }
+    },
+    "reportFileMetadata": [],
+    "status_code": 202
+  }
+}

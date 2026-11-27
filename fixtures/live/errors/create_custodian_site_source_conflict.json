@@ -1,0 +1,14 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_custodian_site_source",
+  "label": "err_create_custodian_site_source_conflict",
+  "error_class": "conflict",
+  "http_status": 409,
+  "note": "Site already a source of this custodian (its own OneDrive site).",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "custodian_id": "00000000000000000000000000000001",
+    "site_web_url": "https://contoso.sharepoint.example/personal/user-site"
+  },
+  "message": "POST /v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000006/custodians/00000000000000000000000000000001/siteSources returned HTTP 409 Conflict: dataSource already found"
+}

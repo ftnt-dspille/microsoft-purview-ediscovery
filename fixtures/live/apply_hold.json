@@ -1,0 +1,17 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "apply_hold",
+  "label": "apply_hold",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "custodian_ids": "00000000000000000000000000000002"
+  },
+  "status": "Success",
+  "result": {
+    "requested": 1,
+    "succeeded": [
+      "00000000000000000000000000000002"
+    ],
+    "failed": []
+  }
+}

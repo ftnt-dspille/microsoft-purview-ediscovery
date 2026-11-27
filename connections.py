@@ -14,7 +14,7 @@ at the same Graph host.
 from __future__ import annotations
 
 import json
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, unquote, urlparse
 
 import requests
 from connectors.core.connector import ConnectorError, get_logger
@@ -135,6 +135,94 @@ def check_location_url(location: str, graph_host: str) -> str:
     return parsed.path + ('?' + parsed.query if parsed.query else '')
 
 
+API_REQUEST_METHODS = ('GET', 'POST', 'PATCH', 'DELETE')
+API_REQUEST_NAMESPACE = '/v1.0/security/cases'
+_UNSAFE_PATH_CHARS = ('\\', '?', '#', ' ')
+
+
+def api_request_target(value, graph_host: str):
+    """The Graph path and any query carried by an Execute API Request path.
+
+    The path is either relative to the eDiscovery namespace
+    (/v1.0/security/cases), for example ediscoveryCases/<id>/searches, or an
+    absolute https URL on the configured Graph host whose path lies under the
+    same namespace. Anything else - another host, another namespace, dot
+    segments, a query or fragment in a relative path - is refused before any
+    request is sent.
+    """
+    raw = str(value or '').strip()
+    if not raw:
+        raise ConnectorError('Path is required, for example ediscoveryCases/<case-id>')
+    query = {}
+    if '://' in raw:
+        parsed = urlparse(raw)
+        if parsed.scheme != 'https':
+            raise ConnectorError('An absolute Path must be an https URL')
+        if parsed.netloc.lower() != graph_host.lower():
+            raise ConnectorError('Path URL points at {0!r}, not the configured Graph '
+                                 'host; refusing to call it'.format(parsed.netloc))
+        if parsed.fragment:
+            raise ConnectorError('Path must not carry a fragment')
+        path = parsed.path
+        if parsed.query:
+            query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        if not (path == API_REQUEST_NAMESPACE or path.startswith(API_REQUEST_NAMESPACE + '/')):
+            raise ConnectorError('Path must lie under {0} on the Graph host'.format(
+                API_REQUEST_NAMESPACE))
+    else:
+        if any(mark in raw for mark in _UNSAFE_PATH_CHARS):
+            raise ConnectorError('Path must not carry a query, fragment, space or '
+                                 'backslash; pass query values in Query')
+        suffix = raw.lstrip('/')
+        path = '{0}/{1}'.format(API_REQUEST_NAMESPACE, suffix)
+    segments = [part for part in unquote(path).split('/')]
+    if any(part in ('.', '..') for part in segments) or '//' in path:
+        raise ConnectorError('Path must not contain . or .. segments or empty segments')
+    if any(ord(ch) < 32 for ch in path):
+        raise ConnectorError('Path must not contain control characters')
+    return path.rstrip('/') or path, query
+
+
+def api_request_query(value) -> dict:
+    """A JSON object (or dict) of Graph query options, scalar values only."""
+    if value in (None, '', 'null'):
+        return {}
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            raise ConnectorError('Query must be a JSON object such as '
+                                 '{"$top": 5}')
+    if not isinstance(value, dict):
+        raise ConnectorError('Query must be a JSON object')
+    query = {}
+    for key, item in value.items():
+        if not isinstance(key, str) or not key:
+            raise ConnectorError('Query option names must be non-empty text')
+        if isinstance(item, bool):
+            query[key] = 'true' if item else 'false'
+        elif isinstance(item, (int, float, str)):
+            query[key] = item
+        else:
+            raise ConnectorError('Query option {0!r} must be a string, number or '
+                                 'boolean'.format(key))
+    return query
+
+
+def api_request_body(value, method: str):
+    """The JSON body of an Execute API Request call (POST and PATCH only)."""
+    if value in (None, '', 'null'):
+        return None
+    if method not in ('POST', 'PATCH'):
+        raise ConnectorError('Body is only sent with POST or PATCH, not {0}'.format(method))
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except ValueError:
+            raise ConnectorError('Body must be valid JSON')
+    return value
+
+
 class EdiscoveryClient:
     """Bearer-token client for the Graph v1.0 eDiscovery API."""
 
@@ -201,6 +289,13 @@ class EdiscoveryClient:
             method, path, response.status_code, code, message) \
             if (code or message) else '{0} {1} returned HTTP {2}: {3}'.format(
                 method, path, response.status_code, json.dumps(payload)[:300])
+        if response.status_code == 401 and code == 'UnknownError':
+            # Graph answers a case id that does not exist (or was deleted) with
+            # this 401 rather than a 404, so it is not a credential problem.
+            return 'Not found or not accessible (HTTP 401 UnknownError): Graph ' \
+                   'returns this for a case id that does not exist in this tenant, ' \
+                   'or one that is being deleted. Credentials are fine when other ' \
+                   'calls succeed. Detail: {0}'.format(message or 'none')
         if response.status_code == 401:
             return 'Authentication failed (HTTP 401 {0}): the access token was ' \
                    'rejected. Check Tenant ID, Client ID and Client Secret, and ' \

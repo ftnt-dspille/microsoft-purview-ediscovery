@@ -1,0 +1,14 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_search",
+  "label": "err_create_search_bad_kql",
+  "error_class": "bad_input",
+  "http_status": 400,
+  "note": "Malformed content query.",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "display_name": "bad kql",
+    "content_query": "((("
+  },
+  "message": "POST /v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000006/searches returned HTTP 400 BadRequest: At least one data source is required."
+}

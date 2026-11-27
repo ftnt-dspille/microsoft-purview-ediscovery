@@ -1,0 +1,12 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_case",
+  "label": "err_create_case_empty",
+  "error_class": "bad_input",
+  "http_status": 400,
+  "note": "Empty Display Name, rejected by the platform parameter check before the connector runs.",
+  "params": {
+    "display_name": ""
+  },
+  "message": "Invalid params provided :: Parameters Display Name have either blank value or not provided"
+}

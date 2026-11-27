@@ -1,0 +1,10 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "health_check",
+  "label": "health",
+  "params": {},
+  "status": "Success",
+  "result": {
+    "status": "success"
+  }
+}

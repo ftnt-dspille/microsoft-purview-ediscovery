@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 import pytest
-from conftest import (CASE_ACTIVE, CASES_PATH, CLIENT_ID,
+from conftest import (CASE_ACTIVE, CASES_PATH, CLIENT_ID, STATE,
                       CLIENT_SECRET, CONNECTOR_DIR, TENANT, saved_configs)
 
 from purview_ediscovery.auth import GraphAuth, authority_for_graph_host, persist
@@ -861,3 +861,102 @@ def test_status_constants_match_the_info_json_options():
         for parameter in operation['parameters']
         if parameter['name'] == 'data_source_scopes')
     assert set(scope_options) == set(DATA_SOURCE_SCOPES)
+
+
+# --- generic Graph pass-through (execute_api_request, 1.0.2) -------------------
+
+def test_execute_api_request_get_returns_status_and_body(config, fake):
+    result = run(config, 'execute_api_request', {
+        'method': 'GET', 'path': 'ediscoveryCases/case-active',
+        'query': '{"$select": "id,displayName"}'})
+    assert result['status_code'] == 200 and result['ok'] is True
+    assert result['path'] == CASES_PATH + '/case-active'
+    assert result['body']['id'] == 'case-active'
+    assert result['location'] is None
+
+
+def test_execute_api_request_absolute_url_on_the_graph_host(config, fake):
+    url = 'https://127.0.0.1:{0}{1}/case-active?$select=id'.format(STATE.port, CASES_PATH)
+    result = run(config, 'execute_api_request', {'method': 'GET', 'path': url})
+    assert result['status_code'] == 200
+    assert result['path'] == CASES_PATH + '/case-active'
+
+
+def test_execute_api_request_returns_http_errors_without_raising(config, fake):
+    fake.next_status = {'status': 404, 'code': 'ResourceNotFound',
+                        'message': 'case not found'}
+    result = run(config, 'execute_api_request',
+                 {'method': 'GET', 'path': 'ediscoveryCases/missing'})
+    assert result['status_code'] == 404
+    assert result['ok'] is False
+    assert result['body']['error']['code'] == 'ResourceNotFound'
+
+
+def test_execute_api_request_post_sends_the_json_body(config, fake):
+    result = run(config, 'execute_api_request', {
+        'method': 'POST', 'path': 'ediscoveryCases',
+        'body': '{"displayName": "scratch-api-request"}'})
+    assert result['status_code'] in (200, 201)
+    assert result['ok'] is True
+
+
+@pytest.mark.parametrize('params,fragment', [
+    ({'method': 'PUT', 'path': 'ediscoveryCases'}, 'Method must be one of'),
+    ({'method': 'GET', 'path': ''}, 'Path is required'),
+    ({'method': 'GET', 'path': '../../users'}, 'must not contain'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/../../users'}, 'must not contain'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/%2e%2e/x'}, 'must not contain'),
+    ({'method': 'GET', 'path': 'ediscoveryCases?$top=1'}, 'must not carry a query'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/a#b'}, 'must not carry a query'),
+    ({'method': 'GET', 'path': 'https://evil.example.com/v1.0/security/cases/x'},
+     'points at'),
+    ({'method': 'GET', 'path': 'http://127.0.0.1/v1.0/security/cases/x'},
+     'must be an https URL'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/x', 'query': '[1, 2]'},
+     'Query must be a JSON object'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/x', 'query': '{"$top": [1]}'},
+     'must be a string, number or boolean'),
+    ({'method': 'GET', 'path': 'ediscoveryCases/x', 'body': '{"a": 1}'},
+     'only sent with POST or PATCH'),
+    ({'method': 'POST', 'path': 'ediscoveryCases', 'body': '{not json'},
+     'Body must be valid JSON'),
+])
+def test_execute_api_request_refuses_before_any_call(config, fake, params, fragment):
+    before = len(STATE.requests)
+    with pytest.raises(ConnectorError) as excinfo:
+        run(config, 'execute_api_request', params)
+    assert fragment in str(excinfo.value)
+    assert len(STATE.requests) == before, 'a refused request must not reach the server'
+
+
+def test_execute_api_request_absolute_path_must_stay_in_the_namespace(config, fake):
+    url = 'https://127.0.0.1:{0}/v1.0/users'.format(STATE.port)
+    before = len(STATE.requests)
+    with pytest.raises(ConnectorError) as excinfo:
+        run(config, 'execute_api_request', {'method': 'GET', 'path': url})
+    assert 'lie under' in str(excinfo.value)
+    assert len(STATE.requests) == before
+
+
+def test_api_request_target_helper_shapes():
+    from purview_ediscovery.connections import api_request_target
+    assert api_request_target('ediscoveryCases/x', 'graph.example.com') == (
+        CASES_PATH + '/x', {})
+    assert api_request_target('/ediscoveryCases/x/', 'graph.example.com') == (
+        CASES_PATH + '/x', {})
+    assert api_request_target('https://graph.example.com/v1.0/security/cases/a?$top=2',
+                              'graph.example.com') == ('/v1.0/security/cases/a', {'$top': '2'})
+
+
+def test_graph_401_unknown_error_reads_as_a_missing_case(config, fake):
+    """Live finding (1.0.2): Graph answers a deleted or unknown case id with
+    401 UnknownError. That is not a credential failure, so the message must not
+    blame the token; the real 401 (InvalidAuthenticationToken) keeps its text."""
+    fake.next_status = {'status': 401, 'code': 'UnknownError', 'message': 'Unknown'}
+    with pytest.raises(ConnectorError) as excinfo:
+        run(config, 'get_case', {'case_id': 'case-active'})
+    message = str(excinfo.value)
+    assert 'Not found or not accessible (HTTP 401 UnknownError)' in message
+    assert 'does not exist in this tenant' in message
+    assert 'being deleted' in message
+    assert 'Authentication failed' not in message

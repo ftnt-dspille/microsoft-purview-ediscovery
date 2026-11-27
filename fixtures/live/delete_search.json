@@ -1,0 +1,14 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "delete_search",
+  "label": "delete_search",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000d"
+  },
+  "status": "Success",
+  "result": {
+    "status_code": 204,
+    "status": "success"
+  }
+}

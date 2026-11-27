@@ -1,0 +1,12 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "delete_case",
+  "label": "err_delete_case_404",
+  "error_class": "not_found",
+  "http_status": 401,
+  "note": "Same Graph answer for delete of an unknown case id.",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000000"
+  },
+  "message": "Authentication failed (HTTP 401 UnknownError): the access token was rejected. Check Tenant ID, Client ID and Client Secret, and that the app registration has eDiscovery permissions granted. Detail: "
+}

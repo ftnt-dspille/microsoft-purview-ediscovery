@@ -1,0 +1,37 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "list_custodian_user_sources",
+  "label": "list_custodian_user_sources",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "custodian_id": "00000000000000000000000000000001"
+  },
+  "status": "Success",
+  "result": {
+    "items": [
+      {
+        "displayName": "Test User A",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "holdStatus": "notApplied",
+        "id": "00000000-0000-0000-0000-000000000008",
+        "email": "user1@example.test",
+        "includedSources": "mailbox,site",
+        "siteWebUrl": "https://contoso.sharepoint.example/personal/user-site",
+        "createdBy": {
+          "user": {
+            "id": "00000000-0000-0000-0000-000000000009",
+            "displayName": "connector-app",
+            "userPrincipalName": "connector-app"
+          },
+          "application": {
+            "id": "00000000-0000-0000-0000-00000000000a",
+            "displayName": "connector-app"
+          }
+        }
+      }
+    ],
+    "count": 1,
+    "pages": 1,
+    "next_link": null
+  }
+}

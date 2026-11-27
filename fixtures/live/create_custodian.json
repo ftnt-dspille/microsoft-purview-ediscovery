@@ -1,0 +1,26 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_custodian",
+  "label": "create_custodian",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "email": "user1@example.test",
+    "apply_hold_to_sources": true
+  },
+  "status": "Success",
+  "result": {
+    "custodian": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/custodians/$entity",
+      "status": "active",
+      "holdStatus": "notApplied",
+      "createdDateTime": "2000-01-01T00:00:00Z",
+      "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+      "releasedDateTime": null,
+      "id": "00000000000000000000000000000001",
+      "displayName": "Test User A",
+      "email": "user1@example.test",
+      "acknowledgedDateTime": null
+    },
+    "hold_applied": true
+  }
+}

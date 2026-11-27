@@ -1,0 +1,50 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "wait_for_operation",
+  "label": "wait_for_operation_estimate",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "operation_id": "00000000000000000000000000000004",
+    "timeout_seconds": 600,
+    "poll_seconds": 10
+  },
+  "status": "Success",
+  "result": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "operation_id": "00000000000000000000000000000004",
+    "elapsed_seconds": 103.6,
+    "polls": 9,
+    "operation": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+      "createdDateTime": "2000-01-01T00:00:00Z",
+      "completedDateTime": "2000-01-01T00:00:00Z",
+      "percentProgress": 100,
+      "status": "succeeded",
+      "action": "estimateStatistics",
+      "id": "00000000000000000000000000000004",
+      "indexedItemCount": 0,
+      "indexedItemsSize": 0,
+      "unindexedItemCount": 1,
+      "unindexedItemsSize": 23987,
+      "mailboxCount": 0,
+      "siteCount": 0,
+      "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "00000000-0000-0000-0000-000000000009",
+          "displayName": "connector-app",
+          "userPrincipalName": "connector-app"
+        }
+      },
+      "reportFileMetadata": [
+        {
+          "fileName": "Reports-scratch-purview_mocks_5b0ea8_main-scratch_search_5b0ea8-GenerateStatistics-2000-01-01 00-00-00.zip",
+          "size": 0,
+          "downloadUrl": "https://nam.proxyservice.ediscovery.svc.cloud.microsoft/ediscovery/api/proxy/exportaedblobFileResult(eyJQYWNrYWdpbmdKb2JJZCI6IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwiQ2FzZUlkIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIiwiRmlsZU5hbWUiOiJSZXBvcnRzLWV4YW1wbGVfY2FzZS1leGFtcGxlX3NlYXJjaC1HZW5lcmF0ZVN0YXRpc3RpY3MtMjAwMC0wMS0wMV8wMC0wMC0wMCIsIklzRGlyZWN0RG93bmxvYWRQcm94eSI6ZmFsc2UsIkV4dGVuc2lvbiI6Ii56aXAiLCJGb2xkZXJUeXBlIjoiUmVwb3J0In0=)?downloadType=Report"
+        }
+      ]
+    }
+  }
+}

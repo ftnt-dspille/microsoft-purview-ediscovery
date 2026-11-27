@@ -1,0 +1,100 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "list_searches",
+  "label": "list_searches",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006"
+  },
+  "status": "Success",
+  "result": {
+    "items": [
+      {
+        "dataSourceScopes": "none",
+        "description": "",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "contentQuery": "(\"FS-CAP-5b0ea8\" OR \"scratch-capture-5b0ea8\")",
+        "id": "00000000-0000-0000-0000-00000000000d",
+        "displayName": "scratch search additional 5b0ea8",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "createdBy": {
+          "user": {
+            "id": "00000000-0000-0000-0000-000000000009",
+            "displayName": "connector-app",
+            "userPrincipalName": "connector-app"
+          },
+          "application": {
+            "id": "00000000-0000-0000-0000-00000000000a",
+            "displayName": "connector-app"
+          }
+        },
+        "lastModifiedBy": {
+          "user": {
+            "id": "00000000-0000-0000-0000-000000000009",
+            "displayName": "connector-app",
+            "userPrincipalName": "connector-app"
+          },
+          "application": {
+            "id": "00000000-0000-0000-0000-00000000000a",
+            "displayName": "connector-app"
+          }
+        },
+        "additionalSources@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/searches('00000000-0000-0000-0000-00000000000d')/additionalSources",
+        "additionalSources": [
+          {
+            "@odata.type": "#microsoft.graph.security.userSource",
+            "displayName": "Test User C",
+            "createdDateTime": "2000-01-01T00:00:00Z",
+            "holdStatus": "0",
+            "id": "00000000-0000-0000-0000-00000000000e",
+            "email": "user2@example.test",
+            "includedSources": "mailbox,site",
+            "siteWebUrl": "https://contoso.sharepoint.example/personal/user-site",
+            "createdBy": {
+              "application": null,
+              "user": {
+                "id": null,
+                "displayName": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "dataSourceScopes": "none",
+        "description": "scratch updated",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "contentQuery": "(\"FS-CAP-5b0ea8\" OR \"scratch-capture-5b0ea8\")",
+        "id": "00000000-0000-0000-0000-00000000000c",
+        "displayName": "scratch search 5b0ea8",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "createdBy": {
+          "user": {
+            "id": "00000000-0000-0000-0000-000000000009",
+            "displayName": "connector-app",
+            "userPrincipalName": "connector-app"
+          },
+          "application": {
+            "id": "00000000-0000-0000-0000-00000000000a",
+            "displayName": "connector-app"
+          }
+        },
+        "lastModifiedBy": {
+          "user": {
+            "id": "00000000-0000-0000-0000-000000000009",
+            "displayName": "connector-app",
+            "userPrincipalName": "connector-app"
+          },
+          "application": {
+            "id": "00000000-0000-0000-0000-00000000000a",
+            "displayName": "connector-app"
+          }
+        },
+        "additionalSources@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/searches('00000000-0000-0000-0000-00000000000c')/additionalSources",
+        "additionalSources": []
+      }
+    ],
+    "count": 2,
+    "pages": 1,
+    "next_link": null
+  }
+}

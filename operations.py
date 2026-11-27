@@ -12,10 +12,12 @@ from __future__ import annotations
 import json
 import time
 
-from .connections import (CASE_STATUSES, DATA_SOURCE_SCOPES, EXPORT_FORMATS,
+from .connections import (API_REQUEST_METHODS, CASE_STATUSES, DATA_SOURCE_SCOPES,
+                          EXPORT_FORMATS,
                           EXPORT_LOCATIONS, EXPORT_VERSIONS, PURGE_AREAS,
                           PURGE_TYPES, SITE_SOURCE_TYPE, STATISTICS_OPTIONS,
-                          USER_SOURCE_TYPE, EdiscoveryClient, bool_param,
+                          USER_SOURCE_TYPE, EdiscoveryClient, api_request_body,
+                          api_request_query, api_request_target, bool_param,
                           csv_values, enum_value, int_param, optional_text,
                           segment, web_url)
 from connectors.core.connector import ConnectorError
@@ -775,6 +777,40 @@ def purge_data(config, params, connector_info=None, **_):
             client.case_path(case_id), search_id), json_body=body)
 
 
+# --- generic Graph pass-through -------------------------------------------------
+
+def execute_api_request(config, params, connector_info=None, **_):
+    """Call one eDiscovery Graph endpoint and return its status and body.
+
+    Every check runs before the request is sent: the method must be GET, POST,
+    PATCH or DELETE; the path must lie under /v1.0/security/cases (relative,
+    or an absolute URL on the configured Graph host only); Query must be a
+    JSON object of scalars; Body is only sent with POST or PATCH. HTTP error
+    answers are returned with ok=false rather than raised, so a playbook can
+    branch on the status code; transport failures still raise.
+    """
+    client = _client(config, connector_info)
+    method = str(params.get('method') or 'GET').strip().upper()
+    if method not in API_REQUEST_METHODS:
+        raise ConnectorError('Method must be one of: {0} (got {1!r})'.format(
+            ', '.join(API_REQUEST_METHODS), method))
+    path, url_query = api_request_target(params.get('path'), client.graph_host)
+    query = dict(url_query)
+    query.update(api_request_query(params.get('query')))
+    body = api_request_body(params.get('body'), method)
+    response = client.request(method, path, query=query or None,
+                              json_body=body)
+    try:
+        payload = response.json() if response.content else None
+    except ValueError:
+        payload = response.text[:10000]
+    location = response.headers.get('Location')
+    return {'method': method, 'path': path,
+            'status_code': response.status_code,
+            'ok': 200 <= response.status_code < 300,
+            'location': location, 'body': payload}
+
+
 operations = {
     'health_check': health_check,
     'list_cases': list_cases,
@@ -812,4 +848,5 @@ operations = {
     'add_to_review_set': add_to_review_set,
     'export_result': export_result,
     'purge_data': purge_data,
+    'execute_api_request': execute_api_request,
 }

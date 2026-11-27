@@ -13,6 +13,7 @@ runtime.
 from .microsoft_purview_ediscovery import (
     OPERATION_MODELS,
     PROVENANCE,
+    ApiRequestResult,
     CaseOperation,
     CasesPage,
     CaseStatus,
@@ -45,6 +46,7 @@ from .microsoft_purview_ediscovery import (
 __all__ = [
     "OPERATION_MODELS",
     "PROVENANCE",
+    "ApiRequestResult",
     "CaseOperation",
     "CasesPage",
     "CaseStatus",

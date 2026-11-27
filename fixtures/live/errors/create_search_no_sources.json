@@ -1,0 +1,14 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_search",
+  "label": "err_create_search_no_sources",
+  "error_class": "bad_input",
+  "http_status": 400,
+  "note": "Create search with no custodian and no data source scope.",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "display_name": "scratch search no sources 5b0ea8",
+    "content_query": "(\"FS-CAP-5b0ea8\" OR \"scratch-capture-5b0ea8\")"
+  },
+  "message": "POST /v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000006/searches returned HTTP 400 BadRequest: At least one data source is required."
+}

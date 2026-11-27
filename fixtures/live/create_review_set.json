@@ -1,0 +1,27 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "create_review_set",
+  "label": "create_review_set",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "display_name": "scratch review 5b0ea8"
+  },
+  "status": "Success",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/reviewSets/$entity",
+    "displayName": "scratch review 5b0ea8",
+    "id": "00000000-0000-0000-0000-00000000000f",
+    "createdDateTime": "2000-01-01T00:00:00Z",
+    "createdBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "displayName": "connector-app",
+        "userPrincipalName": "connector-app"
+      },
+      "application": {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "displayName": "connector-app"
+      }
+    }
+  }
+}

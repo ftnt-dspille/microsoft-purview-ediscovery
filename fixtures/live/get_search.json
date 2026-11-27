@@ -1,0 +1,45 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "get_search",
+  "label": "get_search",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000c"
+  },
+  "status": "Success",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/searches(lastEstimateStatisticsOperation())/$entity",
+    "dataSourceScopes": "none",
+    "description": "scratch updated",
+    "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+    "contentQuery": "(\"FS-CAP-5b0ea8\" OR \"scratch-capture-5b0ea8\")",
+    "id": "00000000-0000-0000-0000-00000000000c",
+    "displayName": "scratch search 5b0ea8",
+    "createdDateTime": "2000-01-01T00:00:00Z",
+    "createdBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "displayName": "connector-app",
+        "userPrincipalName": "connector-app"
+      },
+      "application": {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "displayName": "connector-app"
+      }
+    },
+    "lastModifiedBy": {
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "displayName": "connector-app",
+        "userPrincipalName": "connector-app"
+      },
+      "application": {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "displayName": "connector-app"
+      }
+    },
+    "additionalSources@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/searches('00000000-0000-0000-0000-00000000000c')/additionalSources",
+    "additionalSources": [],
+    "lastEstimateStatisticsOperation": null
+  }
+}

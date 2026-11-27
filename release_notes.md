@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.2
+
+- New operation Execute API Request: a generic Graph pass-through under
+  /v1.0/security/cases (GET, POST, PATCH, DELETE). The path must stay in that
+  namespace, and an absolute URL must name the configured Graph host; refused
+  requests are never sent. HTTP error answers return `ok: false`.
+- Live fixtures for every operation (fixtures/live) and error mocks
+  (fixtures/live/errors); a gate test fails when an operation lacks a typed
+  model, a fixture or a test.
 ## 1.0.1
 
 - list_case_operations no longer sends $expand=search: the Graph v1.0

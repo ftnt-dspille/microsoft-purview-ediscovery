@@ -45,6 +45,13 @@ review sets, exports and purge - driven from playbooks, with application-only
   (`permanentlyDelete` or `recoverable`, `mailboxes` or `teamsMessages`).
   Destructive: per Microsoft documentation Teams messages are permanently
   deleted for both purge types and at most 100 items per location are purged.
+- **Generic Graph call**: Execute API Request calls any endpoint under
+  `/v1.0/security/cases` (GET, POST, PATCH or DELETE) for the eDiscovery
+  resources without a dedicated operation. The path is relative to that
+  namespace, or an absolute URL on the configured Graph Host only; the query
+  and body are JSON. It returns the status code, `ok`, the Location header and
+  the body, and HTTP error answers come back with `ok: false` instead of
+  failing the step.
 
 Long-running actions (estimate, add to review set, export, purge) answer
 `202 Accepted` with a `Location` header; the connector follows it - only when

@@ -1,0 +1,103 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.2, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field). The result is the GET answer; examples show the create, patch, delete and deleted-case answers.",
+  "operation": "execute_api_request",
+  "label": "api_get_case",
+  "params": {
+    "method": "GET",
+    "path": "ediscoveryCases/<case-id>",
+    "query": "{\"$select\": \"id,displayName\"}"
+  },
+  "status": "Success",
+  "result": {
+    "method": "GET",
+    "path": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000001",
+    "status_code": 200,
+    "ok": true,
+    "location": null,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases(id,displayName)/$entity",
+      "id": "00000000-0000-0000-0000-000000000001",
+      "displayName": "scratch-purview-mocks-3efb15 api"
+    }
+  },
+  "examples": {
+    "create_case_post": {
+      "request": {
+        "method": "POST",
+        "path": "ediscoveryCases"
+      },
+      "response": {
+        "method": "POST",
+        "path": "/v1.0/security/cases/ediscoveryCases",
+        "status_code": 201,
+        "ok": true,
+        "location": "https://nam2.graphservice.ediscovery.svc.cloud.microsoft/security/cases/ediscoverycases('00000000-0000-0000-0000-000000000001')",
+        "body": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases/$entity",
+          "description": "",
+          "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+          "status": "active",
+          "closedDateTime": null,
+          "externalId": "",
+          "id": "00000000-0000-0000-0000-000000000001",
+          "displayName": "scratch-purview-mocks-3efb15 api",
+          "createdDateTime": "2000-01-01T00:00:00Z",
+          "lastModifiedBy": null,
+          "closedBy": null
+        }
+      }
+    },
+    "patch_case": {
+      "request": {
+        "method": "PATCH",
+        "path": "ediscoveryCases/<case-id>"
+      },
+      "response": {
+        "method": "PATCH",
+        "path": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000001",
+        "status_code": 204,
+        "ok": true,
+        "location": null,
+        "body": null
+      }
+    },
+    "delete_case": {
+      "request": {
+        "method": "DELETE",
+        "path": "ediscoveryCases/<case-id>"
+      },
+      "response": {
+        "method": "DELETE",
+        "path": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000001",
+        "status_code": 204,
+        "ok": true,
+        "location": null,
+        "body": null
+      }
+    },
+    "get_deleted_case": {
+      "request": {
+        "method": "GET",
+        "path": "ediscoveryCases/<case-id>"
+      },
+      "response": {
+        "method": "GET",
+        "path": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000001",
+        "status_code": 401,
+        "ok": false,
+        "location": null,
+        "body": {
+          "error": {
+            "code": "UnknownError",
+            "message": "",
+            "innerError": {
+              "date": "2000-01-01T00:00:00Z",
+              "request-id": "00000000-0000-0000-0000-000000000002",
+              "client-request-id": "00000000-0000-0000-0000-000000000002"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "export_result",
+  "label": "export_result",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000c",
+    "display_name": "scratch export 5b0ea8",
+    "export_format": "pst"
+  },
+  "status": "Success",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('00000000-0000-0000-0000-000000000006')/operations/$entity",
+    "@odata.type": "#microsoft.graph.security.ediscoverySearchExportOperation",
+    "createdDateTime": "2000-01-01T00:00:00Z",
+    "completedDateTime": "2000-01-01T00:00:00Z",
+    "percentProgress": 0,
+    "status": "running",
+    "action": "exportResult",
+    "id": "00000000000000000000000000000006",
+    "displayName": "scratch export 5b0ea8",
+    "description": null,
+    "exportCriteria": "searchHits",
+    "exportLocation": "responsiveLocations",
+    "additionalOptions": "cloudAttachments,includeReport",
+    "cloudAttachmentVersion": "latest",
+    "documentVersion": "latest",
+    "exportFormat": "pst",
+    "exportSingleItems": false,
+    "createdBy": {
+      "application": null,
+      "user": {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "displayName": "connector-app",
+        "userPrincipalName": "connector-app"
+      }
+    },
+    "exportFileMetadata": [],
+    "status_code": 202
+  }
+}

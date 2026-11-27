@@ -1,0 +1,10 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.2, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "execute_api_request",
+  "label": "api_refused_put",
+  "error_class": "bad_input",
+  "http_status": null,
+  "note": "Refused before any request was sent (validation runs first).",
+  "params": {},
+  "message": "Method must be one of: GET, POST, PATCH, DELETE (got 'PUT')"
+}

@@ -1,0 +1,148 @@
+{
+  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "list_cases",
+  "label": "list_cases_limit",
+  "params": {
+    "limit": 5
+  },
+  "status": "Success",
+  "result": {
+    "items": [
+      {
+        "description": "",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "status": "active",
+        "closedDateTime": null,
+        "externalId": "",
+        "id": "00000000-0000-0000-0000-000000000001",
+        "displayName": "test",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedBy": {
+          "user": {
+            "id": null,
+            "displayName": "Lab Admin"
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        },
+        "closedBy": {
+          "user": {
+            "id": null,
+            "displayName": ""
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        }
+      },
+      {
+        "description": "Scratch case for fixture capture",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "status": "active",
+        "closedDateTime": null,
+        "externalId": "",
+        "id": "00000000-0000-0000-0000-000000000002",
+        "displayName": "scratch-purview-mocks-e303c9 main",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedBy": {
+          "user": {
+            "id": null,
+            "displayName": "connector-app"
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        },
+        "closedBy": {
+          "user": {
+            "id": null,
+            "displayName": ""
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        }
+      },
+      {
+        "description": "Opened by the EDiscovery Multi Mailbox Search and Triage playbook for query example-query-tag.",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "status": "active",
+        "closedDateTime": null,
+        "externalId": "",
+        "id": "00000000-0000-0000-0000-000000000003",
+        "displayName": "existing-case-1",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedBy": {
+          "user": {
+            "id": null,
+            "displayName": "connector-app"
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        },
+        "closedBy": {
+          "user": {
+            "id": null,
+            "displayName": ""
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        }
+      },
+      {
+        "description": "Existing case note (redacted).",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "status": "active",
+        "closedDateTime": null,
+        "externalId": "",
+        "id": "00000000-0000-0000-0000-000000000004",
+        "displayName": "existing-case-2",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedBy": {
+          "user": {
+            "id": null,
+            "displayName": "Lab Admin"
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        },
+        "closedBy": {
+          "user": {
+            "id": null,
+            "displayName": ""
+          },
+          "application": {
+            "id": null,
+            "displayName": null
+          }
+        }
+      },
+      {
+        "description": "This case contains all content searches from Microsoft Purview compliance portal.",
+        "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+        "status": "active",
+        "closedDateTime": null,
+        "externalId": null,
+        "id": "00000000-0000-0000-0000-000000000005",
+        "displayName": "Content Search",
+        "createdDateTime": "2000-01-01T00:00:00Z",
+        "lastModifiedBy": null,
+        "closedBy": null
+      }
+    ],
+    "count": 5,
+    "pages": 1,
+    "next_link": null
+  }
+}

@@ -12,7 +12,7 @@ NAME=$(python3 -c "import json;print(json.load(open('info.json'))['name'])")
 VERSION=$(python3 -c "import json;print(json.load(open('info.json'))['version'])")
 OUT="dist/${NAME}-${VERSION}.tgz"
 
-EXCLUDE='^(\.git/|\.gitignore$|dist/|scripts/|tests/|README\.md$|release_notes\.md$|__pycache__/|.*\.pyc$|\.DS_Store$|\.venv/)'
+EXCLUDE='^(\.git/|\.gitignore$|dist/|scripts/|tests/|fixtures/|README\.md$|release_notes\.md$|__pycache__/|.*\.pyc$|\.DS_Store$|\.venv/)'
 
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && [ -n "$(git ls-files)" ]; then
     mapfile -t FILES < <(git ls-files | grep -Ev "$EXCLUDE")

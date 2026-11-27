@@ -394,6 +394,126 @@ class WaitSearchStatisticsResult(_WireModel):
     lastEstimateStatistics: dict[str, Any] | None = None
 
 
+class ApiRequestResult(_WireModel):
+    """Result of Execute API Request: the raw Graph answer, never raised.
+
+    ``ok`` is true for 2xx answers; ``body`` is the parsed JSON, the text
+    of a non-JSON answer, or null for an empty one.
+
+    Provenance: source-derived (operations.py execute_api_request, 1.0.2),
+    live-capture pending until the 1.0.2 install.
+    """
+
+    method: str
+    path: str
+    status_code: int
+    ok: bool
+    location: str | None = None
+    body: Any = None
+
+
+# ---------------------------------------------------------------------------
+# Remaining operations (live-captured on connector 1.0.1)
+# ---------------------------------------------------------------------------
+
+
+class HealthCheckResult(_WireModel):
+    """``health_check`` output: a token was acquired and one case was read.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    status: str
+
+
+class CaseActionResult(_WireModel):
+    """Close, reopen and delete case: a 204 action answered with ``status``
+    success, plus the ``case_id`` the connector echoes back.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    status_code: int
+    status: str
+    case_id: str
+
+
+class AcceptedActionResult(_WireModel):
+    """A 202 action without a Location header (release and activate custodian).
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    status_code: int
+    status: str
+
+
+class HoldBatchResult(_WireModel):
+    """apply_hold and remove_hold: one result per id, with the failures kept.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    requested: int
+    succeeded: list[str]
+    failed: list[dict[str, Any]]
+
+
+class CollectionPage(_WireModel):
+    """The connector's page envelope for the sub-collection list operations.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    items: list[dict[str, Any]]
+    count: int
+    pages: int
+    next_link: str | None = None
+
+
+class StatusOnlyResult(_WireModel):
+    """update_search answers 204 with no body; the connector returns status.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    status_code: int
+    status: str
+
+
+class NoncustodialCreateResult(_WireModel):
+    """create_noncustodial_data_source: the created source and the hold flag.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    noncustodial_data_source: dict[str, Any]
+    hold_applied: bool
+
+
+class ReviewSet(_WireModel):
+    """A review set as returned by create and list review sets.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    id: str
+    displayName: str | None = None
+    createdDateTime: str | None = None
+
+
+class ReviewSetsPage(_WireModel):
+    """list_review_sets output: the connector's page envelope.
+
+    Provenance: live-captured (connector 1.0.1, lab box).
+    """
+
+    items: list[ReviewSet]
+    count: int
+    pages: int
+    next_link: str | None = None
+
+
 # ---------------------------------------------------------------------------
 # Op -> model registry (consumed by tests and the mock loader)
 # ---------------------------------------------------------------------------
@@ -418,6 +538,24 @@ OPERATION_MODELS: dict[str, Any] = {
     "list_case_operations": OperationsPage,
     "export_result": ExportResultOperation,
     "purge_data": PurgeResult,
+    "execute_api_request": ApiRequestResult,
+    "health_check": HealthCheckResult,
+    "close_case": CaseActionResult,
+    "reopen_case": CaseActionResult,
+    "delete_case": CaseActionResult,
+    "get_custodian": EdiscoveryCustodian,
+    "release_custodian": AcceptedActionResult,
+    "activate_custodian": AcceptedActionResult,
+    "apply_hold": HoldBatchResult,
+    "remove_hold": HoldBatchResult,
+    "list_custodian_user_sources": CollectionPage,
+    "list_custodian_site_sources": CollectionPage,
+    "create_noncustodial_data_source": NoncustodialCreateResult,
+    "list_noncustodial_data_sources": CollectionPage,
+    "update_search": StatusOnlyResult,
+    "create_review_set": ReviewSet,
+    "list_review_sets": ReviewSetsPage,
+    "add_to_review_set": CaseOperation,
 }
 
 __all__ = [
@@ -432,5 +570,6 @@ __all__ = [
     "OperationsPage", "PurgeResult", "ExportResultOperation",
     "WaitForOperationResult", "WaitSearchStatisticsResult",
     "SearchStatisticsResult",
+    "ApiRequestResult",
     "OPERATION_MODELS",
 ]
