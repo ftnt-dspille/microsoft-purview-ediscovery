@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.3
+
+- The offline fixture gate also decodes base64 tokens (standard and url-safe) and checks the decoded text for tenant GUIDs, onmicrosoft.com, real UPN domains, routable IPv4 and 2025-2027 capture dates. The live fixtures pass it unchanged.
+
 ## 1.0.2
 
 - New operation Execute API Request: a generic Graph pass-through under
