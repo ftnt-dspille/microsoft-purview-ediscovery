@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.0.1
+
+- list_case_operations no longer sends $expand=search: the Graph v1.0
+  caseOperation resource does not expose the search navigation and the
+  service answered 400. A Search ID filter is now refused with a clear error
+  instead of returning unfiltered results.
+
 ## 1.0.0
 
 Initial release.

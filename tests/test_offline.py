@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -34,7 +35,11 @@ def test_info_json_and_operations_agree():
     declared = {op['operation'] for op in info['operations']}
     assert declared == set(operations), 'info.json and operations.py disagree'
     assert info['name'] == 'microsoft-purview-ediscovery'
-    assert info['version'] == '1.0.0'
+    # Never pin the version: it must have a release-notes section and be the
+    # newest one in release_notes.md.
+    notes = (CONNECTOR_DIR / 'release_notes.md').read_text()
+    headings = re.findall(r'^## (\d+\.\d+\.\d+)', notes, re.M)
+    assert info['version'] in headings and headings[0] == info['version']
     assert info['publisher'] == 'Fortinet'
     annotations = {op['annotation'] for op in info['operations']}
     assert annotations == declared, 'every annotation must equal the operation'
@@ -700,13 +705,12 @@ def test_list_case_operations(config, fake):
     actions = {operation['action'] for operation in listing['items']}
     assert actions == {'estimateStatistics', 'addToReviewSet', 'purgeData',
                        'exportResult'}
-    filtered = run(config, 'list_case_operations',
-                   {'case_id': 'case-active', 'search_id': 'search-1'})
-    assert filtered['count'] == listing['count'], \
-        'every fake operation belongs to search-1'
-    unbound = run(config, 'list_case_operations',
-                  {'case_id': 'case-active', 'search_id': 'search-2'})
-    assert unbound['count'] == 0
+    # Graph v1.0 case operations expose no search relationship, so a Search ID
+    # filter is refused instead of silently listing every operation.
+    with pytest.raises(ConnectorError) as excinfo:
+        run(config, 'list_case_operations',
+            {'case_id': 'case-active', 'search_id': 'search-1'})
+    assert 'Search ID filtering is not available' in str(excinfo.value)
 
 
 # --- review sets -------------------------------------------------------------------

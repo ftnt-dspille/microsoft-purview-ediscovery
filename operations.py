@@ -666,19 +666,19 @@ def wait_for_search_statistics(config, params, connector_info=None, **_):
 def list_case_operations(config, params, connector_info=None, **_):
     """List the long-running operations of a case.
 
-    When Search ID is given, only operations bound to that search are kept
-    (the search relationship is expanded on every operation).
+    Graph v1.0 case operations do not expose their search relationship (the
+    $expand=search navigation is rejected by the service), so a Search ID
+    filter cannot be applied server-side and is refused rather than silently
+    ignored.
     """
     client = _client(config, connector_info)
     case_id = segment(params.get('case_id'), 'Case ID')
     search_id = optional_text(params.get('search_id'), 'Search ID')
-    listing = client.list_all('{0}/operations'.format(client.case_path(case_id)),
-                              query={'$expand': 'search($select=id,displayName)'})
     if search_id:
-        listing['items'] = [operation for operation in listing['items']
-                            if ((operation.get('search') or {}).get('id')) == search_id]
-        listing['count'] = len(listing['items'])
-    return listing
+        raise ConnectorError('Search ID filtering is not available: Graph v1.0 '
+                             'case operations do not expose their search, so '
+                             'list the case operations without a Search ID')
+    return client.list_all('{0}/operations'.format(client.case_path(case_id)))
 
 
 # --- review sets --------------------------------------------------------------------
