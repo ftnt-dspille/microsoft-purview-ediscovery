@@ -828,3 +828,38 @@ def make_client(config, connector_info=None, **overrides):
     merged.update(overrides)
     from purview_ediscovery.connections import EdiscoveryClient
     return EdiscoveryClient(merged, connector_info)
+
+
+# ---- build-time gates: repo root on the path, fsrpb reference store ------------
+
+# ``typed/`` and ``playbooks/`` live at the repo root, next to the connector modules.
+if str(CONNECTOR_DIR) not in sys.path:
+    sys.path.insert(0, str(CONNECTOR_DIR))
+
+import sqlite3  # noqa: E402
+
+
+@pytest.fixture(scope="session")
+def db_path(tmp_path_factory) -> Path:
+    """The fsrpb reference store the scenario compile gates run against.
+
+    ``FSRPB_DB`` names the store (for example the framework checkout's
+    ``data/fsr_reference.db``). It is copied through a read-only SQLite backup,
+    so a test run can never write to the source file. Unset or missing, the
+    tests that need it skip; the rest of the suite does not depend on it.
+    """
+    raw = os.environ.get("FSRPB_DB", "")
+    source = Path(raw).expanduser() if raw else None
+    if source is None or not source.is_file():
+        pytest.skip("FSRPB_DB must name an fsrpb reference store (fsr_reference.db)")
+    dest = tmp_path_factory.mktemp("fsrpb") / "fsr_reference.db"
+    src = sqlite3.connect(f"file:{source}?mode=ro", uri=True)
+    try:
+        dst = sqlite3.connect(str(dest))
+        try:
+            src.backup(dst)
+        finally:
+            dst.close()
+    finally:
+        src.close()
+    return dest

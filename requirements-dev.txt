@@ -1,0 +1,8 @@
+# Build- and test-time dependencies. The connector runtime needs only
+# requirements.txt; the framework pin below supplies the typed-model contract,
+# the fsrpb compiler (scenario playbook build) and the scenario E gates.
+-r requirements.txt
+fsrpb @ git+https://github.com/ftnt-dspille/fsr-playbook-framework.git@8c9b1990d3a388979a31519c2cf5edafa27aa159
+pytest>=7.0
+pyyaml>=6.0
+pydantic>=2
