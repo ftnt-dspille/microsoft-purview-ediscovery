@@ -159,14 +159,14 @@ def test_create_custodians_row_contract() -> None:
         "exists_count": 1,
         "failed_count": 1,
         "results": [
-            {"email": "alice@contoso.example", "status": "created",
+            {"email": "alice@example.com", "status": "created",
              "custodian_id": "00000000-0000-0000-0000-00000000d001"},
-            {"email": "bob@contoso.example", "status": "exists",
+            {"email": "bob@example.com", "status": "exists",
              "custodian_id": "00000000-0000-0000-0000-00000000d002"},
             {"email": "not-an-address", "status": "failed",
              "custodian_id": None,
              "error": "Email must be the custodian's SMTP address"},
-            {"email": "erin@contoso.example", "status": "created",
+            {"email": "erin@example.com", "status": "created",
              "custodian_id": "00000000-0000-0000-0000-00000000d003",
              "warning": "custodian created but applyHold failed: 409"},
         ],
@@ -278,14 +278,14 @@ def test_purge_and_export_operations() -> None:
         "exportLocation": "responsiveLocations",
         "completedDateTime": "2026-11-25T09:36:30.0000000Z",
         "exportFileMetadata": [
-            {"downloadUrl": "https://contoso.example/ediscovery-exports/export-1.zip",
+            {"downloadUrl": "https://example.com/ediscovery-exports/export-1.zip",
              "fileName": "export-1.zip", "size": 5242880},
         ],
         "status_code": 202,
     })
     meta = export.exportFileMetadata[0]
     assert meta.fileName == "export-1.zip" and meta.size == 5242880
-    assert meta.downloadUrl.startswith("https://contoso.example/")
+    assert meta.downloadUrl.startswith("https://example.com/")
 
 
 def test_delete_search_no_body_envelope() -> None:

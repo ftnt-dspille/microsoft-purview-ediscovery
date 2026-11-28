@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live branch runs for the EDiscovery Multi Mailbox Search and Triage playbook.
 
-Triggers the installed playbook once per branch on the lab box with pyfsr
+Triggers the installed playbook once per branch on the appliance with pyfsr
 (trigger with top-level env inputs, as the UI does), answers the analyst gate
 through manual_input.answer when the run pauses at it, and records each run's
 pk and the outcome the run's Summarize Run step wrote. Probe mail for the

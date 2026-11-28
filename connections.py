@@ -110,13 +110,13 @@ def optional_text(value, label: str) -> str:
 
 
 def web_url(value, label: str) -> str:
-    """An https site URL such as https://contoso.sharepoint.com/sites/legal."""
+    """An https site URL such as https://example.sharepoint.com/sites/legal."""
     url = optional_text(value, label)
     parsed = urlparse(url if '://' in url else 'https://{0}'.format(url))
     if parsed.scheme != 'https' or not parsed.netloc or not parsed.path \
             or parsed.path == '/':
         raise ConnectorError('{0} must be an https site URL such as '
-                             'https://contoso.sharepoint.com/sites/legal'.format(label))
+                             'https://example.sharepoint.com/sites/legal'.format(label))
     return '{0}://{1}{2}'.format(parsed.scheme, parsed.netloc, parsed.path)
 
 

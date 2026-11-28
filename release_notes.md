@@ -7,7 +7,7 @@
 ## 2.0.0
 
 - Renamed the connector to `microsoft-purview-ediscovery-v2` (label "Microsoft Purview eDiscovery v2"). It was `microsoft-purview-ediscovery`. Install `microsoft-purview-ediscovery-v2` alongside `microsoft-purview-ediscovery`: this is a separate connector, not an upgrade in place, and `microsoft-purview-ediscovery` and its configurations are left as they are.
-- Sample playbooks moved to the collection "Sample - Microsoft Purview eDiscovery v2 - 2.0.0", so they do not overwrite the `microsoft-purview-ediscovery` playbooks.
+- Sample playbooks moved to the collection "Microsoft Purview eDiscovery v2 playbooks - 2.0.0", so they do not overwrite the `microsoft-purview-ediscovery` playbooks.
 
 ## 1.0.3
 

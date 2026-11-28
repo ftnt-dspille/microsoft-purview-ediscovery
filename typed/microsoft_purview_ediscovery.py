@@ -444,7 +444,7 @@ class ApiRequestResult(_WireModel):
 class HealthCheckResult(_WireModel):
     """``health_check`` output: a token was acquired and one case was read.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     status: str
@@ -454,7 +454,7 @@ class CaseActionResult(_WireModel):
     """Close, reopen and delete case: a 204 action answered with ``status``
     success, plus the ``case_id`` the connector echoes back.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     status_code: int
@@ -465,7 +465,7 @@ class CaseActionResult(_WireModel):
 class AcceptedActionResult(_WireModel):
     """A 202 action without a Location header (release and activate custodian).
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     status_code: int
@@ -475,7 +475,7 @@ class AcceptedActionResult(_WireModel):
 class HoldBatchResult(_WireModel):
     """apply_hold and remove_hold: one result per id, with the failures kept.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     requested: int
@@ -486,7 +486,7 @@ class HoldBatchResult(_WireModel):
 class CollectionPage(_WireModel):
     """The connector's page envelope for the sub-collection list operations.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     items: list[dict[str, Any]]
@@ -498,7 +498,7 @@ class CollectionPage(_WireModel):
 class StatusOnlyResult(_WireModel):
     """update_search answers 204 with no body; the connector returns status.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     status_code: int
@@ -508,7 +508,7 @@ class StatusOnlyResult(_WireModel):
 class NoncustodialCreateResult(_WireModel):
     """create_noncustodial_data_source: the created source and the hold flag.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     noncustodial_data_source: dict[str, Any]
@@ -518,7 +518,7 @@ class NoncustodialCreateResult(_WireModel):
 class ReviewSet(_WireModel):
     """A review set as returned by create and list review sets.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     id: str
@@ -529,7 +529,7 @@ class ReviewSet(_WireModel):
 class ReviewSetsPage(_WireModel):
     """list_review_sets output: the connector's page envelope.
 
-    Provenance: live-captured (connector 1.0.1, lab box).
+    Provenance: live-captured (connector 1.0.1).
     """
 
     items: list[ReviewSet]

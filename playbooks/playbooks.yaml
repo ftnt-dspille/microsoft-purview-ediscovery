@@ -12,7 +12,7 @@
 # {data, status, message, operation} envelope so the playbook's
 # vars.steps.<step>.data.<field> references render the same way live and under
 # --mock. Payloads are sanitized synthetic shapes (all-zero GUID ids,
-# @contoso.example users, contoso.example download URLs); when a real tenant
+# @example.com users, example.com download URLs); when a real tenant
 # capture lands, promote it into the mock block unchanged.
 #
 # Requires alongside this connector on the appliance: nothing for the mock run;
@@ -21,7 +21,7 @@
 # Microsoft Purview eDiscovery (Premium), plus the roles the case workflow
 # needs (eDiscovery Manager with case management).
 
-collection: Sample - Microsoft Purview eDiscovery v2 - 2.0.1
+collection: Microsoft Purview eDiscovery v2 playbooks - 2.0.1
 description: >-
   Sample playbooks for the "Microsoft Purview eDiscovery" connector. If you are
   planning to use the sample playbooks in your environment, ensure that you
@@ -78,7 +78,7 @@ playbooks:
       Inputs: case_name (the eDiscovery case to find or open - default
       "Phishing incident response"), user_upns (comma-separated custodian
       UPNs, which are their SMTP addresses in the common case - default
-      alice@contoso.example, bob@contoso.example), kql_query (the Keyword
+      alice@example.com, bob@example.com), kql_query (the Keyword
       Query Language search - default subject:"payroll update", the same
       campaign the Purge Reported Phishing Mail scenario sweeps for),
       search_display_name (the search to find or create; the default adds a
@@ -86,7 +86,7 @@ playbooks:
       export or none - a preselected choice for unattended runs; none, the
       default, asks the analyst), incident_id (optional FortiSOAR incident id
       to write the outcome back onto), approver (Teams recipient for the
-      response card - default soc-oncall@contoso.example). Outputs: outcome
+      response card - default soc-oncall@example.com). Outputs: outcome
       (purged_recoverable, purged_permanent, exported, no_action or no_hits),
       case_id, case_auto_created, search_id, search_auto_created, action,
       indexed_items, unindexed_items, total_items, mailboxes, sites,
@@ -131,9 +131,9 @@ playbooks:
         type: set_variable
         next: Stamp Search Name
         vars:
-          approver: "{{ vars.input.params.approver | default(vars.approver, true) | default('soc-oncall@contoso.example', true) }}"
+          approver: "{{ vars.input.params.approver | default(vars.approver, true) | default('soc-oncall@example.com', true) }}"
           case_name: "{{ vars.input.params.case_name | default(vars.case_name, true) | default('Phishing incident response', true) }}"
-          user_upns: "{{ vars.input.params.user_upns | default(vars.user_upns, true) | default('alice@contoso.example, bob@contoso.example', true) }}"
+          user_upns: "{{ vars.input.params.user_upns | default(vars.user_upns, true) | default('alice@example.com, bob@example.com', true) }}"
           kql_query: "{{ vars.input.params.kql_query | default(vars.kql_query, true) | default('subject:\"payroll update\"', true) }}"
           search_display_name: "{{ vars.input.params.search_display_name | default(vars.search_display_name, true) | default('', true) }}"
           search_name_stamp: "{{ get_current_datetime() }}"
@@ -279,10 +279,10 @@ playbooks:
             exists_count: 0
             failed_count: 0
             results:
-              - email: alice@contoso.example
+              - email: alice@example.com
                 custodian_id: 00000000-0000-0000-0000-00000000d001
                 status: created
-              - email: bob@contoso.example
+              - email: bob@example.com
                 custodian_id: 00000000-0000-0000-0000-00000000d002
                 status: created
             custodian_ids: 00000000-0000-0000-0000-00000000d001,00000000-0000-0000-0000-00000000d002
@@ -314,7 +314,7 @@ playbooks:
           data:
             "@odata.type": microsoft.graph.security.userSource
             id: 00000000-0000-0000-0000-00000000e001
-            email: alice@contoso.example
+            email: alice@example.com
             displayName: Alice mailbox
             holdStatus: notApplied
             includedSources: mailbox, site
@@ -917,7 +917,7 @@ playbooks:
               createdDateTime: '2026-11-25T09:36:00.0000000Z'
               completedDateTime: '2026-11-25T09:36:30.0000000Z'
               exportFileMetadata:
-                - downloadUrl: https://contoso.example/ediscovery-exports/export-1.zip
+                - downloadUrl: https://example.com/ediscovery-exports/export-1.zip
                   fileName: export-1.zip
                   size: 5242880
           status: success

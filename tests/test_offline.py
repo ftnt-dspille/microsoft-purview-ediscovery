@@ -231,19 +231,19 @@ def test_graph_error_mapping(config, fake, forced, expected_fragment):
 def test_create_custodian_applies_hold_by_default(config, fake):
     result = run(config, 'create_custodian',
                  {'case_id': 'case-active',
-                  'email': 'dave@contoso.onmicrosoft.com'})
+                  'email': 'dave@example.onmicrosoft.com'})
     assert result['custodian']['id'] == 'cust-new'
-    assert result['custodian']['email'] == 'dave@contoso.onmicrosoft.com'
+    assert result['custodian']['email'] == 'dave@example.onmicrosoft.com'
     assert result['hold_applied'] is True
     assert ('custodian', 'cust-new') in fake.applied_holds
     assert fake.created_custodians[0] == \
-        {'email': 'dave@contoso.onmicrosoft.com'}
+        {'email': 'dave@example.onmicrosoft.com'}
 
 
 def test_create_custodian_without_hold(config, fake):
     result = run(config, 'create_custodian',
                  {'case_id': 'case-active',
-                  'email': 'dave@contoso.onmicrosoft.com',
+                  'email': 'dave@example.onmicrosoft.com',
                   'apply_hold_to_sources': False})
     assert result['hold_applied'] is False
     assert fake.applied_holds == []
@@ -258,7 +258,7 @@ def test_list_and_get_custodians(config, fake):
     assert listing['count'] == 3
     custodian = run(config, 'get_custodian',
                     {'case_id': 'case-active', 'custodian_id': 'cust-1'})
-    assert custodian['email'] == 'alice@contoso.onmicrosoft.com'
+    assert custodian['email'] == 'alice@example.onmicrosoft.com'
     assert custodian['holdStatus'] == 'applied'
 
 
@@ -309,8 +309,8 @@ def test_release_and_activate_custodian(config, fake):
 def test_create_custodians_bulk_creates_and_holds(config, fake):
     result = run(config, 'create_custodians',
                  {'case_id': 'case-active',
-                  'emails': 'dave@contoso.onmicrosoft.com, '
-                            'erin@contoso.onmicrosoft.com'})
+                  'emails': 'dave@example.onmicrosoft.com, '
+                            'erin@example.onmicrosoft.com'})
     assert result['requested'] == 2
     assert result['created_count'] == 2
     assert result['exists_count'] == 0 and result['failed_count'] == 0
@@ -318,7 +318,7 @@ def test_create_custodians_bulk_creates_and_holds(config, fake):
         ['created', 'created']
     assert result['custodian_ids'] == 'cust-new,cust-new'
     assert [row['email'] for row in fake.created_custodians] == \
-        ['dave@contoso.onmicrosoft.com', 'erin@contoso.onmicrosoft.com']
+        ['dave@example.onmicrosoft.com', 'erin@example.onmicrosoft.com']
     held = [entry for entry in fake.applied_holds if entry[0] == 'custodian']
     assert held == [('custodian', 'cust-new'), ('custodian', 'cust-new')]
 
@@ -326,33 +326,33 @@ def test_create_custodians_bulk_creates_and_holds(config, fake):
 def test_create_custodians_matches_existing_custodians(config, fake):
     result = run(config, 'create_custodians',
                  {'case_id': 'case-active',
-                  'emails': 'alice@contoso.onmicrosoft.com, '
-                            'dave@contoso.onmicrosoft.com'})
+                  'emails': 'alice@example.onmicrosoft.com, '
+                            'dave@example.onmicrosoft.com'})
     statuses = {row['email']: row['status'] for row in result['results']}
-    assert statuses['alice@contoso.onmicrosoft.com'] == 'exists'
-    assert statuses['dave@contoso.onmicrosoft.com'] == 'created'
+    assert statuses['alice@example.onmicrosoft.com'] == 'exists'
+    assert statuses['dave@example.onmicrosoft.com'] == 'created'
     assert result['exists_count'] == 1 and result['created_count'] == 1
     ids = result['custodian_ids'].split(',')
     assert 'cust-1' in ids and 'cust-new' in ids
-    assert 'alice@contoso.onmicrosoft.com' not in \
+    assert 'alice@example.onmicrosoft.com' not in \
         [row['email'] for row in fake.created_custodians], \
         'an existing custodian must not be created again'
 
 
 def test_create_custodians_captures_per_item_failures(config, fake):
-    fake.fail_emails.add('ghost@contoso.onmicrosoft.com')
+    fake.fail_emails.add('ghost@example.onmicrosoft.com')
     result = run(config, 'create_custodians',
                  {'case_id': 'case-active',
-                  'emails': 'dave@contoso.onmicrosoft.com, '
-                            'ghost@contoso.onmicrosoft.com, not-an-address'})
+                  'emails': 'dave@example.onmicrosoft.com, '
+                            'ghost@example.onmicrosoft.com, not-an-address'})
     assert result['created_count'] == 1 and result['failed_count'] == 2
     by_email = {row['email']: row for row in result['results']}
-    ghost = by_email['ghost@contoso.onmicrosoft.com']
+    ghost = by_email['ghost@example.onmicrosoft.com']
     assert ghost['status'] == 'failed' and ghost['custodian_id'] is None
     assert 'Not found' in ghost['error']
     bad = by_email['not-an-address']
     assert bad['status'] == 'failed' and 'SMTP' in bad['error']
-    assert by_email['dave@contoso.onmicrosoft.com']['status'] == 'created'
+    assert by_email['dave@example.onmicrosoft.com']['status'] == 'created'
     assert result['custodian_ids'] == 'cust-new', \
         'a failed address contributes no id'
 
@@ -360,7 +360,7 @@ def test_create_custodians_captures_per_item_failures(config, fake):
 def test_create_custodians_without_hold_and_empty_csv(config, fake):
     result = run(config, 'create_custodians',
                  {'case_id': 'case-active',
-                  'emails': 'dave@contoso.onmicrosoft.com',
+                  'emails': 'dave@example.onmicrosoft.com',
                   'apply_hold_to_sources': False})
     assert result['created_count'] == 1
     assert fake.applied_holds == [], 'no hold without the checkbox'
@@ -373,18 +373,18 @@ def test_create_custodians_without_hold_and_empty_csv(config, fake):
 def test_custodian_sources(config, fake):
     user_source = run(config, 'create_custodian_user_source',
                       {'case_id': 'case-active', 'custodian_id': 'cust-1',
-                       'email': 'erin@contoso.onmicrosoft.com'})
+                       'email': 'erin@example.onmicrosoft.com'})
     assert user_source['id'] == 'us-new'
     assert fake.created_user_sources[0] == {
         '@odata.type': 'microsoft.graph.security.userSource',
-        'email': 'erin@contoso.onmicrosoft.com'}
+        'email': 'erin@example.onmicrosoft.com'}
     site_source = run(config, 'create_custodian_site_source',
                       {'case_id': 'case-active', 'custodian_id': 'cust-1',
-                       'site_web_url': 'https://contoso.sharepoint.com/sites/finance'})
+                       'site_web_url': 'https://example.sharepoint.com/sites/finance'})
     assert site_source['id'] == 'ss-new'
     assert fake.created_site_sources[0] == {
         '@odata.type': 'microsoft.graph.security.siteSource',
-        'site': {'webUrl': 'https://contoso.sharepoint.com/sites/finance'}}
+        'site': {'webUrl': 'https://example.sharepoint.com/sites/finance'}}
     user_sources = run(config, 'list_custodian_user_sources',
                        {'case_id': 'case-active', 'custodian_id': 'cust-1'})
     assert [source['id'] for source in user_sources['items']] == ['us-1']
@@ -403,32 +403,32 @@ def test_custodian_sources(config, fake):
 def test_create_noncustodial_data_source_email(config, fake):
     result = run(config, 'create_noncustodial_data_source',
                  {'case_id': 'case-active',
-                  'email': 'shared@contoso.onmicrosoft.com'})
+                  'email': 'shared@example.onmicrosoft.com'})
     assert result['noncustodial_data_source']['id'] == 'ncds-new'
     assert result['hold_applied'] is True
     created = fake.created_noncustodial[0]
     assert created['dataSource']['@odata.type'] == \
         'microsoft.graph.security.userSource'
-    assert created['dataSource']['email'] == 'shared@contoso.onmicrosoft.com'
+    assert created['dataSource']['email'] == 'shared@example.onmicrosoft.com'
     assert ('noncustodial', ['ncds-new']) in fake.applied_holds
 
 
 def test_create_noncustodial_data_source_site(config, fake):
     result = run(config, 'create_noncustodial_data_source',
                  {'case_id': 'case-active',
-                  'site_web_url': 'https://contoso.sharepoint.com/sites/design',
+                  'site_web_url': 'https://example.sharepoint.com/sites/design',
                   'apply_hold_to_source': False})
     assert result['hold_applied'] is False
     created = fake.created_noncustodial[0]
     assert created['dataSource']['@odata.type'] == \
         'microsoft.graph.security.siteSource'
     assert created['dataSource']['site']['webUrl'] == \
-        'https://contoso.sharepoint.com/sites/design'
+        'https://example.sharepoint.com/sites/design'
     with pytest.raises(ConnectorError) as excinfo:
         run(config, 'create_noncustodial_data_source',
             {'case_id': 'case-active',
-             'email': 'shared@contoso.onmicrosoft.com',
-             'site_web_url': 'https://contoso.sharepoint.com/sites/design'})
+             'email': 'shared@example.onmicrosoft.com',
+             'site_web_url': 'https://example.sharepoint.com/sites/design'})
     assert 'exactly one' in str(excinfo.value)
     with pytest.raises(ConnectorError) as missing:
         run(config, 'create_noncustodial_data_source', {'case_id': 'case-active'})
@@ -456,8 +456,8 @@ def test_create_search_minimal(config, fake):
 
 def test_create_search_full(config, fake):
     additional = json.dumps([
-        {'type': 'user', 'email': 'frank@contoso.onmicrosoft.com'},
-        {'type': 'site', 'site_web_url': 'https://contoso.sharepoint.com/sites/hr'},
+        {'type': 'user', 'email': 'frank@example.onmicrosoft.com'},
+        {'type': 'site', 'site_web_url': 'https://example.sharepoint.com/sites/hr'},
     ])
     result = run(config, 'create_search', {
         'case_id': 'case-active',
@@ -480,9 +480,9 @@ def test_create_search_full(config, fake):
     assert len(binds) == 2, 'cust-2 has no sources yet, so it binds nothing'
     assert len(result['additional_sources']) == 2
     assert result['additional_sources'][0]['email'] == \
-        'frank@contoso.onmicrosoft.com'
+        'frank@example.onmicrosoft.com'
     assert fake.created_additional_sources[1]['site']['webUrl'] == \
-        'https://contoso.sharepoint.com/sites/hr'
+        'https://example.sharepoint.com/sites/hr'
 
 
 def test_create_search_validates_additional_sources(config, fake):
@@ -837,10 +837,10 @@ def test_csv_enum_segment_and_url_helpers():
         enum_value('nope', ('pst', 'msg'), 'Export Format')
     assert enum_value(None, ('pst', 'msg'), 'Export Format', default='pst') == 'pst'
     assert segment('case-1', 'Case ID') == 'case-1'
-    assert web_url('contoso.sharepoint.com/sites/legal', 'Site') == \
-        'https://contoso.sharepoint.com/sites/legal'
+    assert web_url('example.sharepoint.com/sites/legal', 'Site') == \
+        'https://example.sharepoint.com/sites/legal'
     with pytest.raises(ConnectorError):
-        web_url('https://contoso.sharepoint.com', 'Site')
+        web_url('https://example.sharepoint.com', 'Site')
     assert check_location_url(
         'https://graph.microsoft.com/v1.0/a?b=c', 'graph.microsoft.com') == \
         '/v1.0/a?b=c'
@@ -969,8 +969,8 @@ def test_residual_copies_counts_each_custodian(config, fake):
                  {'case_id': 'case-active', 'search_id': 'search-1'})
     assert result['content_query'] == 'subject:"Quarterly Financials"'
     by_email = {c['email']: c['residual_copies'] for c in result['custodians']}
-    assert by_email['alice@contoso.onmicrosoft.com'] == 2
-    assert by_email['bob@contoso.onmicrosoft.com'] == 0
+    assert by_email['alice@example.onmicrosoft.com'] == 2
+    assert by_email['bob@example.onmicrosoft.com'] == 0
     assert result['residual_total'] == 2
     assert fake.mail_searches, 'the mailbox search must have been sent'
     for mailbox, text, consistency in fake.mail_searches:
@@ -980,7 +980,7 @@ def test_residual_copies_counts_each_custodian(config, fake):
 
 def test_residual_copies_moved_copy_is_not_counted(config, fake):
     # A purge that moved the copy out of the mail folders leaves nothing to find.
-    fake.mail['alice@contoso.onmicrosoft.com'] = [
+    fake.mail['alice@example.onmicrosoft.com'] = [
         {'id': 'msg-a3', 'subject': 'Lunch', 'parentFolderId': 'inbox-id'}]
     result = run(config, 'residual_copies',
                  {'case_id': 'case-active', 'search_id': 'search-1'})

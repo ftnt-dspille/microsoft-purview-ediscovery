@@ -387,7 +387,7 @@ def _additional_sources(value):
             value = json.loads(value)
         except ValueError:
             raise ConnectorError('Additional Sources must be a JSON array such as '
-                                 '[{"type": "user", "email": "user@contoso.example"}]')
+                                 '[{"type": "user", "email": "user@example.com"}]')
     if not isinstance(value, list):
         raise ConnectorError('Additional Sources must be a JSON array')
     sources = []

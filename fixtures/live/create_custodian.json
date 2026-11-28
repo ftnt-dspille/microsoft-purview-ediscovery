@@ -1,5 +1,5 @@
 {
-  "_provenance": "Live capture through the installed connector on a FortiSOAR lab box (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
+  "_provenance": "Live capture through the installed connector on a FortiSOAR appliance (connector 1.0.1, Microsoft Graph v1.0 eDiscovery). Identifiers, addresses, hosts and timestamps are sanitized placeholders; the result is the connector output (the data field).",
   "operation": "create_custodian",
   "label": "create_custodian",
   "params": {

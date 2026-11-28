@@ -203,7 +203,7 @@ _BRANCH_CASES = [
         "outcome": "exported",
         "terminal_extra": {
             "export_files": "export-1.zip",
-            "download_url": "https://contoso.example/ediscovery-exports/export-1.zip",
+            "download_url": "https://example.com/ediscovery-exports/export-1.zip",
         },
     },
     {

@@ -119,21 +119,21 @@ CASE_EXTRA = {
     'createdDateTime': T, 'lastModifiedDateTime': T,
 }
 CUSTODIANS = [
-    {'id': 'cust-1', 'email': 'alice@contoso.onmicrosoft.com',
+    {'id': 'cust-1', 'email': 'alice@example.onmicrosoft.com',
      'displayName': 'Alice A', 'status': 'active', 'holdStatus': 'applied',
      'createdDateTime': T, 'lastModifiedDateTime': T},
-    {'id': 'cust-2', 'email': 'bob@contoso.onmicrosoft.com',
+    {'id': 'cust-2', 'email': 'bob@example.onmicrosoft.com',
      'displayName': 'Bob B', 'status': 'active', 'holdStatus': 'applied',
      'createdDateTime': T, 'lastModifiedDateTime': T},
-    {'id': 'cust-released', 'email': 'carol@contoso.onmicrosoft.com',
+    {'id': 'cust-released', 'email': 'carol@example.onmicrosoft.com',
      'displayName': 'Carol C', 'status': 'released', 'holdStatus': 'notApplied',
      'createdDateTime': T, 'lastModifiedDateTime': T, 'releasedDateTime': T},
 ]
 USER_SOURCES = {
-    'cust-1': [{'id': 'us-1', 'email': 'alice@contoso.onmicrosoft.com',
+    'cust-1': [{'id': 'us-1', 'email': 'alice@example.onmicrosoft.com',
                 'displayName': 'Alice mailbox', 'holdStatus': 'applied',
                 'includedSources': 'mailbox, site',
-                'siteWebUrl': 'https://contoso-my.sharepoint.com/personal/alice',
+                'siteWebUrl': 'https://example-my.sharepoint.com/personal/alice',
                 'createdDateTime': T}],
     'cust-2': [],
 }
@@ -141,7 +141,7 @@ SITE_SOURCES = {
     'cust-1': [{'id': 'ss-1', 'displayName': 'Legal Site',
                 'holdStatus': 'applied',
                 'site': {'id': 'site-1',
-                         'webUrl': 'https://contoso.sharepoint.com/sites/legal'},
+                         'webUrl': 'https://example.sharepoint.com/sites/legal'},
                 'createdDateTime': T}],
     'cust-2': [],
 }
@@ -151,7 +151,7 @@ NONCUSTODIAL = [
      'lastModifiedDateTime': T,
      'dataSource': {'@odata.type': 'microsoft.graph.security.userSource',
                     'id': 'us-nc-1',
-                    'email': 'shared@contoso.onmicrosoft.com'}},
+                    'email': 'shared@example.onmicrosoft.com'}},
 ]
 SEARCHES = [
     {'id': 'search-1', 'displayName': 'Search One', 'description': 'First search',
@@ -232,12 +232,12 @@ class FakeState:
         self.created_custodians = []
         SEARCHES[:] = json.loads(json.dumps(_SEARCHES_AS_SHIPPED))
         self.mail = {                   # mailbox -> messages (any folder but Recoverable Items)
-            'alice@contoso.onmicrosoft.com': [
+            'alice@example.onmicrosoft.com': [
                 {'id': 'msg-a1', 'subject': 'Quarterly Financials', 'parentFolderId': 'inbox-id'},
                 {'id': 'msg-a2', 'subject': 'Quarterly Financials', 'parentFolderId': 'sent-id'},
                 {'id': 'msg-a3', 'subject': 'Lunch', 'parentFolderId': 'inbox-id'},
             ],
-            'bob@contoso.onmicrosoft.com': [],
+            'bob@example.onmicrosoft.com': [],
         }
         self.mail_searches = []         # (mailbox, $search text, ConsistencyLevel)
         self.applied_holds = []         # (kind, id or ids)

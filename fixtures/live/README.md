@@ -1,7 +1,7 @@
 # Live fixtures
 
 These fixtures are sanitized captures of the connector's own output, taken
-through the installed connector on a FortiSOAR lab box against a Microsoft 365
+through the installed connector on a FortiSOAR appliance against a Microsoft 365
 developer tenant (Microsoft Graph v1.0 eDiscovery). Every operation has one
 success fixture here (`<operation>.json`), and the error mocks live under
 `errors/`. The gate test `tests/test_fixture_gate.py` checks that every
