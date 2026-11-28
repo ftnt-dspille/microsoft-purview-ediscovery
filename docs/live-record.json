@@ -1,0 +1,436 @@
+[
+  {
+    "op": "health_check",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S01",
+    "outcome": ""
+  },
+  {
+    "op": "list_cases",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S02",
+    "outcome": ""
+  },
+  {
+    "op": "create_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S03",
+    "outcome": ""
+  },
+  {
+    "op": "get_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S04",
+    "outcome": ""
+  },
+  {
+    "op": "close_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S05",
+    "outcome": ""
+  },
+  {
+    "op": "reopen_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S06",
+    "outcome": ""
+  },
+  {
+    "op": "create_custodian",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S07",
+    "outcome": ""
+  },
+  {
+    "op": "create_custodians",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S08",
+    "outcome": ""
+  },
+  {
+    "op": "list_custodians",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S09",
+    "outcome": ""
+  },
+  {
+    "op": "get_custodian",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S10",
+    "outcome": ""
+  },
+  {
+    "op": "release_custodian",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S11",
+    "outcome": ""
+  },
+  {
+    "op": "activate_custodian",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S12",
+    "outcome": ""
+  },
+  {
+    "op": "apply_hold",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S13",
+    "outcome": ""
+  },
+  {
+    "op": "remove_hold",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S14",
+    "outcome": ""
+  },
+  {
+    "op": "create_custodian_user_source",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S15",
+    "outcome": ""
+  },
+  {
+    "op": "create_custodian_site_source",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S16",
+    "outcome": ""
+  },
+  {
+    "op": "list_custodian_user_sources",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S17",
+    "outcome": ""
+  },
+  {
+    "op": "list_custodian_site_sources",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S18",
+    "outcome": ""
+  },
+  {
+    "op": "create_noncustodial_data_source",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S19",
+    "outcome": ""
+  },
+  {
+    "op": "list_noncustodial_data_sources",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S20",
+    "outcome": ""
+  },
+  {
+    "op": "create_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S21",
+    "outcome": ""
+  },
+  {
+    "op": "update_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S22",
+    "outcome": ""
+  },
+  {
+    "op": "list_searches",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S23",
+    "outcome": ""
+  },
+  {
+    "op": "get_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S24",
+    "outcome": ""
+  },
+  {
+    "op": "run_estimate_statistics",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S25",
+    "outcome": ""
+  },
+  {
+    "op": "get_search_statistics",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S26",
+    "outcome": ""
+  },
+  {
+    "op": "wait_for_search_statistics",
+    "version": "2.0.1",
+    "status": "Error",
+    "ref": "S27",
+    "outcome": "APIError: Case operation <id> (estimateStatistics) finished with status failed: an eDiscovery action did not complete. Inspect the o"
+  },
+  {
+    "op": "list_case_operations",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S28",
+    "outcome": ""
+  },
+  {
+    "op": "list_case_operations",
+    "version": "2.0.1",
+    "status": "Error",
+    "ref": "S28b-search-filter-refused",
+    "outcome": "APIError: Search ID filtering is not available: Graph v1.0 case operations do not expose their search, so list the case operations without a Search ID  Connecto"
+  },
+  {
+    "op": "wait_for_operation",
+    "version": "2.0.1",
+    "status": "Error",
+    "ref": "S29",
+    "outcome": "APIError: Case operation <id> (estimateStatistics) finished with status failed: an eDiscovery action did not complete. Inspect the o"
+  },
+  {
+    "op": "create_review_set",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S30",
+    "outcome": ""
+  },
+  {
+    "op": "list_review_sets",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S31",
+    "outcome": ""
+  },
+  {
+    "op": "add_to_review_set",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S32",
+    "outcome": ""
+  },
+  {
+    "op": "create_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S33",
+    "outcome": ""
+  },
+  {
+    "op": "delete_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S34",
+    "outcome": ""
+  },
+  {
+    "op": "execute_api_request",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S35",
+    "outcome": ""
+  },
+  {
+    "op": "create_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S36",
+    "outcome": ""
+  },
+  {
+    "op": "delete_case",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "S37",
+    "outcome": ""
+  },
+  {
+    "op": "create_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B01",
+    "outcome": ""
+  },
+  {
+    "op": "purge_data",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B02-permanent-immediate",
+    "outcome": ""
+  },
+  {
+    "op": "wait_for_operation",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B03",
+    "outcome": ""
+  },
+  {
+    "op": "residual_copies",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B04",
+    "outcome": ""
+  },
+  {
+    "op": "create_search",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B05",
+    "outcome": ""
+  },
+  {
+    "op": "wait_for_search_statistics",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B06",
+    "outcome": ""
+  },
+  {
+    "op": "export_result",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B07",
+    "outcome": ""
+  },
+  {
+    "op": "wait_for_operation",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B08",
+    "outcome": ""
+  },
+  {
+    "op": "list_case_operations",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B09",
+    "outcome": ""
+  },
+  {
+    "op": "purge_data",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B10-recoverable",
+    "outcome": ""
+  },
+  {
+    "op": "wait_for_operation",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B11",
+    "outcome": ""
+  },
+  {
+    "op": "residual_copies",
+    "version": "2.0.1",
+    "status": "Success",
+    "ref": "B12",
+    "outcome": ""
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501097",
+    "outcome": "branch purged_recoverable (analyst gate: soft purge): purged_with_residual"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501096",
+    "outcome": "branch purged_recoverable (preselected soft): purged_with_residual"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501138",
+    "outcome": "branch purged_permanent (analyst gate: hard purge): purged_permanent"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501141",
+    "outcome": "branch purged_permanent (preselected hard): purged_with_residual"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501170",
+    "outcome": "branch no_hits (query matches nothing): no_hits"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501172",
+    "outcome": "branch adopt case + adopt search (existing names): no_hits"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501171",
+    "outcome": "branch purged_with_residual (hard; probe B unindexed at the purge): purged_permanent"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501332",
+    "outcome": "branch recheck index path (probe sent immediately before the estimate): no_action"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501783",
+    "outcome": "branch exported (preselected export): exported"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501787",
+    "outcome": "branch no_action (analyst gate: no action): no_action"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501789",
+    "outcome": "branch exported (analyst gate: export): exported"
+  },
+  {
+    "op": "playbook:EDiscovery Multi Mailbox Search and Triage",
+    "version": "2.0.1",
+    "status": "finished",
+    "ref": "run 501792",
+    "outcome": "branch purged_recoverable (preselected soft, probe settled 15 min): purged_with_residual"
+  }
+]

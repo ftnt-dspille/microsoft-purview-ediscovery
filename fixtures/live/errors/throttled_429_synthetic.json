@@ -1,0 +1,12 @@
+{
+  "_provenance": "SYNTHETIC. No 429 was returned in the 2.0.1 lab sweep, so this mock is not a capture. Shape follows the connector's HTTP 429 mapping (connections.py) and Graph's throttling response (Retry-After header).",
+  "operation": "list_cases",
+  "label": "err_list_cases_429_synthetic",
+  "error_class": "throttled",
+  "http_status": 429,
+  "note": "Synthetic: Graph throttling with a Retry-After header.",
+  "params": {
+    "limit": 5
+  },
+  "message": "Rate limited (HTTP 429 TooManyRequests): Graph is throttling this application. Retry after 30 seconds. Detail: Too many requests, please try again later."
+}

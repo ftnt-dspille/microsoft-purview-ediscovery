@@ -1,0 +1,12 @@
+{
+  "_provenance": "SYNTHETIC. No 403 was returned in the 2.0.1 lab sweep, so this mock is not a capture. Shape and message follow the connector's HTTP 403 mapping (connections.py) and Graph's documented 403 Authorization_RequestDenied body.",
+  "operation": "get_case",
+  "label": "err_get_case_403_synthetic",
+  "error_class": "forbidden",
+  "http_status": 403,
+  "note": "Synthetic: an app or signed-in context without the eDiscovery role.",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006"
+  },
+  "message": "Forbidden (HTTP 403 Authorization_RequestDenied): the app lacks eDiscovery.Read.All / eDiscovery.ReadWrite.All with admin consent, or the signed-in context lacks a Purview eDiscovery role. Detail: Insufficient privileges to complete the operation."
+}
