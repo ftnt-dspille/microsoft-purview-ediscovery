@@ -962,3 +962,40 @@ def test_graph_401_unknown_error_reads_as_a_missing_case(config, fake):
     assert 'does not exist in this tenant' in message
     assert 'being deleted' in message
     assert 'Authentication failed' not in message
+
+
+def test_residual_copies_counts_each_custodian(config, fake):
+    result = run(config, 'residual_copies',
+                 {'case_id': 'case-active', 'search_id': 'search-1'})
+    assert result['content_query'] == 'subject:"Quarterly Financials"'
+    by_email = {c['email']: c['residual_copies'] for c in result['custodians']}
+    assert by_email['alice@contoso.onmicrosoft.com'] == 2
+    assert by_email['bob@contoso.onmicrosoft.com'] == 0
+    assert result['residual_total'] == 2
+    assert fake.mail_searches, 'the mailbox search must have been sent'
+    for mailbox, text, consistency in fake.mail_searches:
+        assert consistency == 'eventual'
+        assert text == '"subject:\\"Quarterly Financials\\""'
+
+
+def test_residual_copies_moved_copy_is_not_counted(config, fake):
+    # A purge that moved the copy out of the mail folders leaves nothing to find.
+    fake.mail['alice@contoso.onmicrosoft.com'] = [
+        {'id': 'msg-a3', 'subject': 'Lunch', 'parentFolderId': 'inbox-id'}]
+    result = run(config, 'residual_copies',
+                 {'case_id': 'case-active', 'search_id': 'search-1'})
+    assert result['residual_total'] == 0
+    assert all(c['residual_copies'] == 0 for c in result['custodians'])
+
+
+def test_residual_copies_needs_the_search_query(config, fake, monkeypatch):
+    from purview_ediscovery import operations as ops_module
+
+    def no_query(self, path, query=None, json_body=None, headers=None):
+        return {'id': 'search-x', 'contentQuery': ''}
+
+    monkeypatch.setattr(ops_module.EdiscoveryClient, 'execute', no_query)
+    with pytest.raises(ConnectorError) as excinfo:
+        run(config, 'residual_copies',
+            {'case_id': 'case-active', 'search_id': 'search-x'})
+    assert 'has no content query' in str(excinfo.value)

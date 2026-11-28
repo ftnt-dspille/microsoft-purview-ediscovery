@@ -167,7 +167,8 @@ _BRANCH_CASES = [
         "manual": {"Analyst Gate": "soft purge"},
         "present": ["Create Case", "Add Custodians", "Create Mailbox Sources",
                     "Create Search", "Wait For Statistics", "Analyst Gate",
-                    "Soft Purge", "Wait Soft Purge", "Cleanup Search"],
+                    "Soft Purge", "Wait Soft Purge", "Mark Soft Purge",
+                    "Residual Check", "Verify Residual", "Cleanup Search"],
         "absent": ["Hard Purge", "Export Results", "No Hits Cleanup"],
         "outcome": "purged_recoverable",
         "terminal_extra": {
@@ -182,7 +183,8 @@ _BRANCH_CASES = [
         "yaml": "microsoft-purview-ediscovery-v2",
         "playbook": "EDiscovery Multi Mailbox Search and Triage",
         "manual": {"Analyst Gate": "hard purge"},
-        "present": ["Hard Purge", "Wait Hard Purge", "Cleanup Search"],
+        "present": ["Hard Purge", "Wait Hard Purge", "Mark Hard Purge",
+                    "Residual Check", "Verify Residual", "Cleanup Search"],
         "absent": ["Soft Purge", "Wait Soft Purge", "Export Results"],
         "outcome": "purged_permanent",
         "terminal_extra": {
@@ -272,6 +274,75 @@ _BRANCH_CASES = [
 ]
 
 
+def _patch_block(text: str, step: str, pairs: list[tuple[str, str]]) -> str:
+    """Replace values inside one step's mock_result block only."""
+    start = text.index(f"      - name: {step}\n")
+    end = text.index("\n      - name: ", start + 1)
+    block = text[start:end]
+    for old, new in pairs:
+        block = block.replace(old, new)
+    return text[:start] + block + text[end:]
+
+
+def _recheck_yaml(found: bool) -> str:
+    """Triage with zero indexed matches and four unindexed; the recheck finds hits or none."""
+    text = _patch_block(YAML_IN.read_text(), "Wait For Statistics",
+                        [("indexedItemCount: 128", "indexedItemCount: 0")])
+    if found:
+        text = _patch_block(text, "Wait Recheck Index",
+                            [("indexedItemCount: 0", "indexedItemCount: 5")])
+    return text
+
+
+@pytest.mark.parametrize("found", [True, False], ids=["recheck-finds-hits", "recheck-no-hits"])
+def test_scenario_e_index_recheck_gate(found: bool):
+    """Zero indexed with unindexed items takes one bounded recheck before the no-hits answer."""
+    result = mcp_server.step_through_playbook(
+        yaml_text=_recheck_yaml(found),
+        playbook="EDiscovery Multi Mailbox Search and Triage",
+        input=None,
+        manual_choices={"Analyst Gate": "soft purge"},
+        branch_choices=None,
+        execute_safe_ops=False,
+        max_steps=60,
+    )
+    assert result["ok"], result.get("first_error")
+    by_id = _trace_by_id(result)
+    for name in ("Recheck Index", "Wait Recheck Index", "Recheck Summary",
+                 "Summarize Recheck", "Hits After Recheck"):
+        assert name in by_id, f"{name!r} must run after the first estimate found no indexed items"
+    if found:
+        assert "Response Mode" in by_id and "Mark No Hits" not in by_id
+        assert _terminal_outputs(result)[-1]["outcome"] == "purged_recoverable"
+    else:
+        assert "Mark No Hits" in by_id and "Response Mode" not in by_id
+        assert _terminal_outputs(result)[-1]["outcome"] == "no_hits"
+
+
+def _residual_yaml() -> str:
+    """The purge leaves one mail copy for one custodian."""
+    return _patch_block(YAML_IN.read_text(), "Residual Check",
+                        [("residual_copies: 0", "residual_copies: 1"),
+                         ("residual_total: 0", "residual_total: 1")])
+
+
+def test_scenario_e_purge_with_residual_copy_outcome():
+    """A copy the purge left in a mail folder makes the outcome purged_with_residual."""
+    result = mcp_server.step_through_playbook(
+        yaml_text=_residual_yaml(),
+        playbook="EDiscovery Multi Mailbox Search and Triage",
+        input=None,
+        manual_choices={"Analyst Gate": "soft purge"},
+        branch_choices=None,
+        execute_safe_ops=False,
+        max_steps=60,
+    )
+    assert result["ok"], result.get("first_error")
+    by_id = _trace_by_id(result)
+    assert "Verify Residual" in by_id
+    assert _terminal_outputs(result)[-1]["outcome"] == "purged_with_residual"
+
+
 @pytest.mark.parametrize("case", _BRANCH_CASES, ids=lambda c: c["id"])
 def test_scenario_e_branches_run_end_to_end(case: dict):
     """Each approval / no-op / degraded / adopt branch routes to its terminal outcome."""
@@ -282,6 +353,7 @@ def test_scenario_e_branches_run_end_to_end(case: dict):
         manual_choices=case.get("manual"),
         branch_choices=case.get("branches"),
         execute_safe_ops=False,
+        max_steps=60,
     )
     assert result["ok"], result.get("first_error")
     by_id = _trace_by_id(result)

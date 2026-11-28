@@ -55,6 +55,7 @@ PLAYBOOK_OPS = [
     "list_searches",
     "create_search",
     "wait_for_search_statistics",
+    "residual_copies",
     "delete_search",
     "purge_data",
     "wait_for_operation",

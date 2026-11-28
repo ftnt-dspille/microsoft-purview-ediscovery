@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.1
+
+- New operation Residual Copies: after a purge, counts the mail copies a search's content query still matches in each custodian's mail folders (Graph messages search, ConsistencyLevel eventual; needs Mail.Read with admin consent). Copies a purge moved to Recoverable Items are not counted.
+
 ## 2.0.0
 
 - Renamed the connector to `microsoft-purview-ediscovery-v2` (label "Microsoft Purview eDiscovery v2"). It was `microsoft-purview-ediscovery`. Install `microsoft-purview-ediscovery-v2` alongside `microsoft-purview-ediscovery`: this is a separate connector, not an upgrade in place, and `microsoft-purview-ediscovery` and its configurations are left as they are.

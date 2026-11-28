@@ -394,6 +394,30 @@ class WaitSearchStatisticsResult(_WireModel):
     lastEstimateStatistics: dict[str, Any] | None = None
 
 
+class ResidualCustodian(_WireModel):
+    """One custodian's residual mail copies after a purge."""
+
+    custodian_id: str | None = None
+    email: str
+    residual_copies: int
+
+
+class ResidualCopiesResult(_WireModel):
+    """``residual_copies`` output: matches still found outside Recoverable Items.
+
+    ``residual_total`` is the sum over the custodians; zero means no copy the
+    search matches is visible in any custodian's mail folders.
+
+    Provenance: source-derived (operations.py), live-capture pending.
+    """
+
+    case_id: str
+    search_id: str
+    content_query: str
+    custodians: list[ResidualCustodian]
+    residual_total: int
+
+
 class ApiRequestResult(_WireModel):
     """Result of Execute API Request: the raw Graph answer, never raised.
 
@@ -534,6 +558,7 @@ OPERATION_MODELS: dict[str, Any] = {
     "run_estimate_statistics": EstimateOperation,
     "get_search_statistics": SearchStatisticsResult,
     "wait_for_search_statistics": WaitSearchStatisticsResult,
+    "residual_copies": ResidualCopiesResult,
     "wait_for_operation": WaitForOperationResult,
     "list_case_operations": OperationsPage,
     "export_result": ExportResultOperation,
@@ -569,6 +594,7 @@ __all__ = [
     "ExportFileMetadata", "CaseOperation", "EstimateOperation",
     "OperationsPage", "PurgeResult", "ExportResultOperation",
     "WaitForOperationResult", "WaitSearchStatisticsResult",
+    "ResidualCopiesResult", "ResidualCustodian",
     "SearchStatisticsResult",
     "ApiRequestResult",
     "OPERATION_MODELS",

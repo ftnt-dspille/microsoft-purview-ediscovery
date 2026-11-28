@@ -255,12 +255,12 @@ class EdiscoveryClient:
         return 'Bearer {0}'.format(token['access_token'])
 
     def request(self, method: str, path: str, query: dict = None,
-                json_body=None) -> requests.Response:
+                json_body=None, headers: dict = None) -> requests.Response:
         full_url = self.absolute(path)
-        headers = {
+        headers = dict(headers or {}, **{
             'Authorization': self._bearer(),
             'Accept': 'application/json',
-        }
+        })
         kwargs = {'params': query, 'headers': headers,
                   'timeout': self.timeout, 'verify': self.verify_ssl}
         if json_body is not None:
@@ -319,9 +319,10 @@ class EdiscoveryClient:
         return detail
 
     def execute(self, method: str, path: str, query: dict = None,
-                json_body=None):
+                json_body=None, headers: dict = None):
         """One Graph call; parsed JSON for 2xx, a result dict for 204."""
-        response = self.request(method, path, query=query, json_body=json_body)
+        response = self.request(method, path, query=query, json_body=json_body,
+                                headers=headers)
         if response.status_code >= 400:
             raise ConnectorError(self._error(method.upper(), path, response))
         if response.status_code == 204 or not response.content:

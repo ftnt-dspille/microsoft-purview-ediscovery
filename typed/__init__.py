@@ -41,6 +41,8 @@ from .microsoft_purview_ediscovery import (
     UserSource,
     WaitForOperationResult,
     WaitSearchStatisticsResult,
+    ResidualCopiesResult,
+    ResidualCustodian,
 )
 
 __all__ = [
@@ -74,4 +76,6 @@ __all__ = [
     "UserSource",
     "WaitForOperationResult",
     "WaitSearchStatisticsResult",
+    "ResidualCopiesResult",
+    "ResidualCustodian",
 ]

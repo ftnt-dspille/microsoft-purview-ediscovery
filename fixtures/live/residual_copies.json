@@ -1,0 +1,28 @@
+{
+  "_provenance": "Live capture through the installed connector 2.0.1 (Microsoft Graph v1.0 messages search per custodian). Identifiers, addresses and the probe subject are sanitized placeholders; the result is the connector output (the data field).",
+  "operation": "residual_copies",
+  "label": "residual_copies",
+  "params": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000c"
+  },
+  "status": "Success",
+  "result": {
+    "case_id": "00000000-0000-0000-0000-000000000006",
+    "search_id": "00000000-0000-0000-0000-00000000000c",
+    "content_query": "subject:\"Probe subject placeholder\"",
+    "custodians": [
+      {
+        "custodian_id": "00000000-0000-0000-0000-000000000007",
+        "email": "custodian-a@example.test",
+        "residual_copies": 1
+      },
+      {
+        "custodian_id": "00000000-0000-0000-0000-000000000008",
+        "email": "custodian-b@example.test",
+        "residual_copies": 0
+      }
+    ],
+    "residual_total": 1
+  }
+}

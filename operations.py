@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import time
 
-from .connections import (API_REQUEST_METHODS, CASE_STATUSES, DATA_SOURCE_SCOPES,
+from .connections import (API_REQUEST_METHODS, API_VERSION, CASE_STATUSES, DATA_SOURCE_SCOPES,
                           EXPORT_FORMATS,
                           EXPORT_LOCATIONS, EXPORT_VERSIONS, PURGE_AREAS,
                           PURGE_TYPES, SITE_SOURCE_TYPE, STATISTICS_OPTIONS,
@@ -777,6 +777,52 @@ def purge_data(config, params, connector_info=None, **_):
             client.case_path(case_id), search_id), json_body=body)
 
 
+RESIDUAL_MESSAGE_LIMIT = 50
+
+
+def residual_copies(config, params, connector_info=None, **_):
+    """Count the mail copies a search still matches outside Recoverable Items.
+
+    Run after a purge. The search's content query is run against each
+    custodian's mailbox through the Graph messages search, which covers the
+    mail folders a user can see (Inbox and the others) and not the recoverable
+    items folders, so a copy the purge moved is not counted and a copy the purge
+    left in place is. Graph's $search needs ConsistencyLevel: eventual. A copy
+    that is not indexed yet is not found, so a zero count is not proof of
+    removal on its own. Per custodian: the count of matching messages (up to 50
+    per mailbox) and the total.
+    """
+    client = _client(config, connector_info)
+    case_id = segment(params.get('case_id'), 'Case ID')
+    search_id = segment(params.get('search_id'), 'Search ID')
+    search = client.execute('GET', '{0}/searches/{1}'.format(
+        client.case_path(case_id), search_id))
+    content_query = optional_text((search or {}).get('contentQuery'),
+                                  'Content Query')
+    if not content_query:
+        raise ConnectorError('Search {0} has no content query to check '
+                             'residual copies with'.format(search_id))
+    search_text = '"{0}"'.format(content_query.replace('"', '\\"'))
+    custodians = client.list_all('{0}/custodians'.format(client.case_path(case_id)))
+    results = []
+    for custodian in custodians['items']:
+        email = optional_text(custodian.get('email'), 'Custodian email')
+        if not email:
+            continue
+        segment(email, 'Custodian email')
+        page = client.execute(
+            'GET', '/{0}/users/{1}/messages'.format(API_VERSION, email),
+            query={'$search': search_text, '$select': 'id,parentFolderId',
+                   '$top': RESIDUAL_MESSAGE_LIMIT},
+            headers={'ConsistencyLevel': 'eventual'})
+        matches = (page or {}).get('value') or []
+        results.append({'custodian_id': custodian.get('id'), 'email': email,
+                        'residual_copies': len(matches)})
+    return {'case_id': case_id, 'search_id': search_id,
+            'content_query': content_query, 'custodians': results,
+            'residual_total': sum(r['residual_copies'] for r in results)}
+
+
 # --- generic Graph pass-through -------------------------------------------------
 
 def execute_api_request(config, params, connector_info=None, **_):
@@ -841,6 +887,7 @@ operations = {
     'run_estimate_statistics': run_estimate_statistics,
     'get_search_statistics': get_search_statistics,
     'wait_for_search_statistics': wait_for_search_statistics,
+    'residual_copies': residual_copies,
     'wait_for_operation': wait_for_operation,
     'list_case_operations': list_case_operations,
     'create_review_set': create_review_set,

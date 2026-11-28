@@ -21,7 +21,7 @@
 # Microsoft Purview eDiscovery (Premium), plus the roles the case workflow
 # needs (eDiscovery Manager with case management).
 
-collection: Sample - Microsoft Purview eDiscovery v2 - 2.0.0
+collection: Sample - Microsoft Purview eDiscovery v2 - 2.0.1
 description: >-
   Sample playbooks for the "Microsoft Purview eDiscovery" connector. If you are
   planning to use the sample playbooks in your environment, ensure that you
@@ -514,13 +514,115 @@ playbooks:
           - display: Hits found
             when: "{{ vars.indexed_items | default(0, true) | int > 0 }}"
             next: Response Mode
+          # Bounded wait for the index: items the estimate could not evaluate
+          # are often indexed a minute or two later. One fresh estimate is
+          # taken before the run settles on no hits.
+          - display: Recheck the index once
+            when: "{{ vars.unindexed_items | default(0, true) | int > 0 }}"
+            next: Recheck Index
           - display: No hits
             default: true
             next: Mark No Hits
 
+      - name: Recheck Index
+        type: connector
+        next: Wait Recheck Index
+        connector: microsoft-purview-ediscovery-v2
+        operation: run_estimate_statistics
+        config: ''
+        params:
+          case_id: '{{ vars.case_id }}'
+          search_id: '{{ vars.search_id }}'
+        mock_result:
+          data:
+            id: 00000000-0000-0000-0000-00000000f301
+            action: estimateStatistics
+            status: running
+            percentProgress: 0
+            createdDateTime: '2026-11-25T09:34:00.0000000Z'
+            status_code: 202
+          status: success
+          message: ''
+          operation: run_estimate_statistics
+
+      - name: Wait Recheck Index
+        type: connector
+        next: Recheck Summary
+        connector: microsoft-purview-ediscovery-v2
+        operation: wait_for_search_statistics
+        config: ''
+        params:
+          case_id: '{{ vars.case_id }}'
+          search_id: '{{ vars.search_id }}'
+          timeout_seconds: 300
+        mock_result:
+          data:
+            case_id: 00000000-0000-0000-0000-00000000c009
+            search_id: 00000000-0000-0000-0000-00000000f103
+            estimated: true
+            kicked: false
+            elapsed_seconds: 75.0
+            operation:
+              id: 00000000-0000-0000-0000-00000000f301
+              action: estimateStatistics
+              status: succeeded
+              percentProgress: 100
+              createdDateTime: '2026-11-25T09:34:00.0000000Z'
+              completedDateTime: '2026-11-25T09:35:15.0000000Z'
+              indexedItemCount: 0
+              indexedItemsSize: 0
+              unindexedItemCount: 3
+              unindexedItemsSize: 4096
+              mailboxCount: 2
+              siteCount: 0
+            lastEstimateStatistics:
+              indexedItemCount: 0
+              indexedItemsSize: 0
+              unindexedItemCount: 3
+              unindexedItemsSize: 4096
+              mailboxCount: 2
+              siteCount: 0
+          status: success
+          message: ''
+          operation: wait_for_search_statistics
+
+      - name: Recheck Summary
+        type: set_variable
+        next: Summarize Recheck
+        vars:
+          index_rechecked: true
+          indexed_items: "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}"
+          unindexed_items: "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.unindexedItemCount | default(0, true) }}"
+          total_items: "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}"
+          mailbox_count: "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.mailboxCount | default(0, true) }}"
+          site_count: "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.siteCount | default(0, true) }}"
+
       # An unattended run preselects the response through the purge_choice
       # input (soft, hard or export); only a run that left it at none reaches
       # the analyst card.
+      # The recheck runs forward (no loop back into the summary): its own
+      # summary text and decision carry the rechecked counts to the response.
+      - name: Summarize Recheck
+        type: set_variable
+        next: Hits After Recheck
+        vars:
+          stats_summary: >-
+            Search "{{ vars.search_display_name }}" matched
+            {{ vars.indexed_items }} indexed item(s) across
+            {{ vars.mailbox_count }} mailbox(es) after one recheck of the index;
+            {{ vars.unindexed_items }} unindexed item(s) still could not be
+            evaluated by the index and are not counted as hits.
+
+      - name: Hits After Recheck
+        type: decision
+        conditions:
+          - display: Hits found after recheck
+            when: "{{ vars.indexed_items | default(0, true) | int > 0 }}"
+            next: Response Mode
+          - display: No hits
+            default: true
+            next: Mark No Hits
+
       - name: Response Mode
         type: decision
         conditions:
@@ -636,7 +738,7 @@ playbooks:
 
       - name: Mark Soft Purge
         type: set_variable
-        next: Cleanup Search
+        next: Residual Check
         vars:
           branch_outcome: purged_recoverable
           action: soft purge (recoverable items folder)
@@ -699,13 +801,56 @@ playbooks:
 
       - name: Mark Hard Purge
         type: set_variable
-        next: Cleanup Search
+        next: Residual Check
         vars:
           branch_outcome: purged_permanent
           action: hard purge (permanently deleted)
           operation_id: '{{ vars.steps.Hard_Purge.data.id }}'
           export_files: ''
           download_url: ''
+
+      # Residual check. A purge answers succeeded whether or not it removed
+      # every copy, so the mail folders are searched again after it: each
+      # custodian's mailbox is checked with the search's content query (the
+      # Graph messages search covers the mail folders, not Recoverable Items).
+      # A copy still in a mail folder turns the outcome into purged_with_residual.
+      - name: Residual Check
+        type: connector
+        next: Verify Residual
+        connector: microsoft-purview-ediscovery-v2
+        operation: residual_copies
+        config: ''
+        params:
+          case_id: '{{ vars.case_id }}'
+          search_id: '{{ vars.search_id }}'
+        mock_result:
+          data:
+            case_id: 00000000-0000-0000-0000-00000000c009
+            search_id: 00000000-0000-0000-0000-00000000f103
+            content_query: subject:"payroll update"
+            custodians:
+              - custodian_id: 00000000-0000-0000-0000-00000000c101
+                email: user-a@example.test
+                residual_copies: 0
+              - custodian_id: 00000000-0000-0000-0000-00000000c102
+                email: user-b@example.test
+                residual_copies: 0
+            residual_total: 0
+          status: success
+          message: ''
+          operation: residual_copies
+
+      - name: Verify Residual
+        type: set_variable
+        next: Cleanup Search
+        comment: >-
+          Any copy the search still finds in a custodian's mail folders after
+          the purge makes the outcome purged_with_residual; the list names the
+          custodians that still hold one.
+        vars:
+          residual_copies: "{{ vars.steps.Residual_Check.data.residual_total | default(0, true) }}"
+          residual_custodians: "{{ (vars.steps.Residual_Check.data.custodians | default([], true)) | selectattr('residual_copies', 'gt', 0) | map(attribute='email') | join(', ') }}"
+          branch_outcome: "{{ 'purged_with_residual' if (vars.steps.Residual_Check.data.residual_total | default(0, true) | int) > 0 else vars.branch_outcome }}"
 
       # Export - non-destructive. The export package carries the matched
       # items (PST for mail); the operation's exportFileMetadata lists the

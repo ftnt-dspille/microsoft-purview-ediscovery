@@ -1,7 +1,7 @@
 {
   "name": "microsoft-purview-ediscovery-v2",
   "label": "Microsoft Purview eDiscovery v2",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Microsoft Purview eDiscovery (Premium) connector on the Microsoft Graph v1.0 security namespace. Manage the full case workflow from playbooks: create, inspect, close, reopen and delete eDiscovery cases; add custodians one at a time or as a comma-separated batch (with per-address results) with their mailboxes, OneDrives and SharePoint sites; hold and release custodians and non-custodial data sources; create and edit KQL searches; run estimate statistics and read the indexed and unindexed counts and sizes, waiting for an estimate to finish before the numbers are read; wait for any long-running case operation to reach a terminal status; add search results to review sets; export results with file download metadata; and purge mailbox items or Teams messages matched by a search. Authentication is application-only (client credentials) through MSAL with a client secret; the app registration needs eDiscovery.Read.All or eDiscovery.ReadWrite.All with admin consent, and per Microsoft documentation the eDiscovery APIs with application permissions require an organization that is licensed for the relevant Microsoft Purview subscription.",
   "publisher": "Fortinet",
   "category": "Investigation",
@@ -1595,6 +1595,56 @@
           "lastEstimateStatistics": {
             "type": "object",
             "description": "indexedItemCount, indexedItemsSize, unindexedItemCount, unindexedItemsSize, mailboxCount, siteCount."
+          }
+        }
+      }
+    },
+    {
+      "operation": "residual_copies",
+      "title": "Residual Copies",
+      "description": "Count the mail copies a search still matches outside Recoverable Items. Runs the search's content query against each custodian's mailbox through the Graph messages search (the app needs Mail.Read with admin consent). Use after a purge: a copy the purge moved to Recoverable Items is not counted; a copy still in a mail folder is. Returns the count per custodian and the total.",
+      "enabled": true,
+      "annotation": "residual_copies",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Case ID",
+          "type": "text",
+          "name": "case_id",
+          "description": "The id of the case.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Search ID",
+          "type": "text",
+          "name": "search_id",
+          "description": "The id of the search whose content query is checked.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "search_id": {
+            "type": "string"
+          },
+          "content_query": {
+            "type": "string"
+          },
+          "custodians": {
+            "type": "array",
+            "description": "Per custodian: custodian_id, email, residual_copies (matching messages in mail folders, up to 50)."
+          },
+          "residual_total": {
+            "type": "integer",
+            "description": "Sum of residual_copies over all custodians."
           }
         }
       }

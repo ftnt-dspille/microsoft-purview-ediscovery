@@ -204,6 +204,8 @@ OPERATIONS = {
     'op-purge-1': dict(PURGE_OP),
     'op-export-1': dict(EXPORT_OP),
 }
+_SEARCHES_AS_SHIPPED = json.loads(json.dumps(SEARCHES))   # PATCH tests edit SEARCHES in place
+
 OPERATION_SEARCH = {          # the search relationship of each operation
     'op-est-1': {'id': 'search-1', 'displayName': 'Search One'},
     'op-add-1': {'id': 'search-1', 'displayName': 'Search One'},
@@ -228,6 +230,16 @@ class FakeState:
         self.next_dynamic = 0
         self.dynamic_operations = {}
         self.created_custodians = []
+        SEARCHES[:] = json.loads(json.dumps(_SEARCHES_AS_SHIPPED))
+        self.mail = {                   # mailbox -> messages (any folder but Recoverable Items)
+            'alice@contoso.onmicrosoft.com': [
+                {'id': 'msg-a1', 'subject': 'Quarterly Financials', 'parentFolderId': 'inbox-id'},
+                {'id': 'msg-a2', 'subject': 'Quarterly Financials', 'parentFolderId': 'sent-id'},
+                {'id': 'msg-a3', 'subject': 'Lunch', 'parentFolderId': 'inbox-id'},
+            ],
+            'bob@contoso.onmicrosoft.com': [],
+        }
+        self.mail_searches = []         # (mailbox, $search text, ConsistencyLevel)
         self.applied_holds = []         # (kind, id or ids)
         self.created_user_sources = []
         self.created_site_sources = []
@@ -319,6 +331,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == CASES_PATH or path.startswith(CASES_PATH + '/'):
             self._graph_get(path, query)
+            return
+        if path.startswith('/v1.0/users/') and path.endswith('/messages'):
+            self._mail_search(path, query)
             return
         self._send(404, {'error': {'code': 'NotFound',
                                    'message': 'No such endpoint'}})
@@ -444,6 +459,22 @@ class Handler(BaseHTTPRequestHandler):
             page['@odata.nextLink'] = 'https://127.0.0.1:{0}{1}'.format(
                 STATE.port, next_path)
         return page
+
+    def _mail_search(self, path, query):
+        mailbox = path[len('/v1.0/users/'):-len('/messages')]
+        text = query.get('$search', [''])[0]
+        STATE.mail_searches.append((mailbox, text, self.headers.get('ConsistencyLevel')))
+        if self.headers.get('ConsistencyLevel') != 'eventual':
+            self._send(400, {'error': {'code': 'BadRequest',
+                                       'message': '$search needs ConsistencyLevel: eventual'}})
+            return
+        # the fake matches the quoted subject text of the KQL, as Graph does for subject:"..."
+        body = text[1:-1] if text[:1] == '"' and text[-1:] == '"' else text
+        needle = body.replace('\\"', '"')
+        if ':' in needle:
+            needle = needle.split(':', 1)[1].strip('"')
+        hits = [m for m in STATE.mail.get(mailbox, []) if needle in m['subject']]
+        self._send(200, {'value': hits})
 
     def _graph_get(self, path, query):
         if path == CASES_PATH:

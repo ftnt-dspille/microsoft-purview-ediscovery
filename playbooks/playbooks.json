@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Purview eDiscovery v2 - 2.0.0",
+      "name": "Sample - Microsoft Purview eDiscovery v2 - 2.0.1",
       "description": "Sample playbooks for the \"Microsoft Purview eDiscovery\" connector. If you are planning to use the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
       "visible": true,
       "image": null,
-      "uuid": "83934636-8d5a-5155-af9e-bab46f05b005",
+      "uuid": "e636bf55-4524-526e-9648-9aa08ae2926b",
       "recordTags": [
         "microsoft-purview-ediscovery-v2",
         "Microsoft",
@@ -41,10 +41,10 @@
             "incident_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795878967,
-          "collection": "/api/3/workflow_collections/83934636-8d5a-5155-af9e-bab46f05b005",
+          "lastModifyDate": 1795888931,
+          "collection": "/api/3/workflow_collections/e636bf55-4524-526e-9648-9aa08ae2926b",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/078d8871-ca1e-5154-939f-2821e3f7506e",
+          "triggerStep": "/api/3/workflow_steps/47d82b84-0ef2-5a53-9d6a-65b6e2b5039a",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -131,7 +131,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "078d8871-ca1e-5154-939f-2821e3f7506e"
+              "uuid": "47d82b84-0ef2-5a53-9d6a-65b6e2b5039a"
             },
             {
               "@type": "WorkflowStep",
@@ -152,7 +152,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "68e84720-0a45-5a06-a5c9-067ee8abf9f4"
+              "uuid": "f4770e34-92a9-5a78-83ce-8ddf52431a13"
             },
             {
               "@type": "WorkflowStep",
@@ -166,7 +166,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "10f70241-ae9f-5f7d-beb8-f3d656348a9f"
+              "uuid": "b0f7034a-a7f5-5a6e-9406-594624767030"
             },
             {
               "@type": "WorkflowStep",
@@ -178,7 +178,7 @@
                 "config": "561cec65-739b-4395-a730-2c1086f0f7d2",
                 "params": {},
                 "mock_result": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"@odata.type\": \"microsoft.graph.security.ediscoveryCase\",\n        \"id\": \"00000000-0000-0000-0000-00000000c002\",\n        \"displayName\": \"Quarterly audit hold\",\n        \"description\": \"Standing legal hold for the quarterly audit.\",\n        \"status\": \"active\",\n        \"createdDateTime\": \"2026-11-03T08:00:00.0000000Z\",\n        \"lastModifiedDateTime\": \"2026-11-20T14:12:00.0000000Z\"\n      },\n      {\n        \"@odata.type\": \"microsoft.graph.security.ediscoveryCase\",\n        \"id\": \"00000000-0000-0000-0000-00000000c003\",\n        \"displayName\": \"HR investigation 2026\",\n        \"description\": \"HR investigation into data exfiltration.\",\n        \"status\": \"active\",\n        \"createdDateTime\": \"2026-11-10T10:00:00.0000000Z\",\n        \"lastModifiedDateTime\": \"2026-11-21T09:00:00.0000000Z\"\n      }\n    ],\n    \"count\": 2,\n    \"pages\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_cases\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "List Cases",
                 "step_variables": [],
@@ -189,7 +189,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5694e81f-2e9b-5a54-b5d9-041c9f7c436f"
+              "uuid": "8631d912-ec60-508d-b84c-5b1d58987bf1"
             },
             {
               "@type": "WorkflowStep",
@@ -203,7 +203,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "524515fd-0cfb-5a8b-b847-ec1746c9cfd1"
+              "uuid": "2080fdb8-3f33-5619-96b5-7816f041643b"
             },
             {
               "@type": "WorkflowStep",
@@ -214,13 +214,13 @@
                   {
                     "option": "Case found",
                     "condition": "{{ vars.case_id | default('', true) | length > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/acd37c83-43fa-555a-bc45-eefd9b471eca",
+                    "step_iri": "/api/3/workflow_steps/56734510-ae03-5e46-ab17-ee2a63b80412",
                     "step_name": "Adopt Case"
                   },
                   {
                     "option": "Create a new case",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/f066520f-5a5f-5f3a-a6d1-0f31295f74c2",
+                    "step_iri": "/api/3/workflow_steps/4ff212ce-513e-5ff5-8c96-845a7f1d7b8a",
                     "step_name": "Create Case"
                   }
                 ]
@@ -230,7 +230,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "a214d219-89c6-5836-b510-7875474432b2"
+              "uuid": "b7dca9ec-7dc9-52cc-ae8c-1d67d0aa9379"
             },
             {
               "@type": "WorkflowStep",
@@ -244,7 +244,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "acd37c83-43fa-555a-bc45-eefd9b471eca"
+              "uuid": "56734510-ae03-5e46-ab17-ee2a63b80412"
             },
             {
               "@type": "WorkflowStep",
@@ -259,7 +259,7 @@
                   "description": "Opened by the EDiscovery Multi Mailbox Search and Triage playbook for query {{ vars.kql_query }}."
                 },
                 "mock_result": "{\n  \"data\": {\n    \"@odata.type\": \"microsoft.graph.security.ediscoveryCase\",\n    \"id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"displayName\": \"Phishing incident response\",\n    \"description\": \"Opened by the EDiscovery Multi Mailbox Search and Triage playbook for query subject:\\\"payroll update\\\".\",\n    \"status\": \"active\",\n    \"createdDateTime\": \"2026-11-25T09:31:00.0000000Z\",\n    \"lastModifiedDateTime\": \"2026-11-25T09:31:00.0000000Z\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_case\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Create Case",
                 "step_variables": [],
@@ -270,7 +270,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "f066520f-5a5f-5f3a-a6d1-0f31295f74c2"
+              "uuid": "4ff212ce-513e-5ff5-8c96-845a7f1d7b8a"
             },
             {
               "@type": "WorkflowStep",
@@ -285,7 +285,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "351ae8df-b6ce-5d44-8500-ef137ab005fc"
+              "uuid": "ab9de3ea-4d01-521d-8ea0-9159d338c63f"
             },
             {
               "@type": "WorkflowStep",
@@ -301,7 +301,7 @@
                   "apply_hold_to_sources": true
                 },
                 "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"requested\": 2,\n    \"created_count\": 2,\n    \"exists_count\": 0,\n    \"failed_count\": 0,\n    \"results\": [\n      {\n        \"email\": \"alice@contoso.example\",\n        \"custodian_id\": \"00000000-0000-0000-0000-00000000d001\",\n        \"status\": \"created\"\n      },\n      {\n        \"email\": \"bob@contoso.example\",\n        \"custodian_id\": \"00000000-0000-0000-0000-00000000d002\",\n        \"status\": \"created\"\n      }\n    ],\n    \"custodian_ids\": \"00000000-0000-0000-0000-00000000d001,00000000-0000-0000-0000-00000000d002\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_custodians\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Create Custodians",
                 "step_variables": [],
@@ -312,7 +312,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "741f8bdc-715f-518d-8ad5-0a91bd49a3dd"
+              "uuid": "8a5bb391-469c-5932-a278-03860d659f9a"
             },
             {
               "@type": "WorkflowStep",
@@ -328,7 +328,7 @@
                   "email": "{{ vars.item.email }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"@odata.type\": \"microsoft.graph.security.userSource\",\n    \"id\": \"00000000-0000-0000-0000-00000000e001\",\n    \"email\": \"alice@contoso.example\",\n    \"displayName\": \"Alice mailbox\",\n    \"holdStatus\": \"notApplied\",\n    \"includedSources\": \"mailbox, site\",\n    \"createdDateTime\": \"2026-11-25T09:32:00.0000000Z\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_custodian_user_source\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Create Custodian User Source",
                 "step_variables": [],
@@ -344,7 +344,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "63088718-ac02-5fc2-8594-7621898409a1"
+              "uuid": "44d0eaff-0ebf-5dc3-988c-2cd8ad7cb2b7"
             },
             {
               "@type": "WorkflowStep",
@@ -358,7 +358,7 @@
                   "case_id": "{{ vars.case_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"00000000-0000-0000-0000-00000000f101\",\n        \"displayName\": \"Search One\",\n        \"description\": \"Sweep for the quarterly audit hold.\",\n        \"contentQuery\": \"subject:\\\"Quarterly Financials\\\"\",\n        \"dataSourceScopes\": \"none\",\n        \"createdDateTime\": \"2026-11-12T11:00:00.0000000Z\",\n        \"lastModifiedDateTime\": \"2026-11-12T11:05:00.0000000Z\"\n      },\n      {\n        \"id\": \"00000000-0000-0000-0000-00000000f102\",\n        \"displayName\": \"Search Two\",\n        \"description\": \"Tenant-wide malware attachment sweep.\",\n        \"contentQuery\": \"attachments:virus\",\n        \"dataSourceScopes\": \"allTenantMailboxes\",\n        \"createdDateTime\": \"2026-11-14T15:30:00.0000000Z\",\n        \"lastModifiedDateTime\": \"2026-11-14T15:31:00.0000000Z\"\n      }\n    ],\n    \"count\": 2,\n    \"pages\": 1\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"list_searches\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "List Searches",
                 "step_variables": [],
@@ -369,7 +369,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "31829657-2002-52c3-bf8f-87e1ab32616b"
+              "uuid": "f3f77672-5484-5d95-b02e-991515cdeff1"
             },
             {
               "@type": "WorkflowStep",
@@ -383,7 +383,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "b519196d-db22-5b64-b1c9-ba38ec58c0f5"
+              "uuid": "473b7196-5b00-5d64-b8f3-76e2ee918f38"
             },
             {
               "@type": "WorkflowStep",
@@ -394,13 +394,13 @@
                   {
                     "option": "Search found",
                     "condition": "{{ vars.search_id | default('', true) | length > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/3d41fe48-f7e2-54cf-b642-0c78a70911f3",
+                    "step_iri": "/api/3/workflow_steps/0cfa6464-1185-5328-b7e7-9f27e1768f10",
                     "step_name": "Adopt Search"
                   },
                   {
                     "option": "Create a new search",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/c4d303d1-f2ab-53d5-98f6-a6b6f9b4e4d6",
+                    "step_iri": "/api/3/workflow_steps/41344a49-4bf4-51b4-aa3e-6bb77a1812bf",
                     "step_name": "Create Search"
                   }
                 ]
@@ -410,7 +410,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "c476bc63-77fa-50f5-9961-088062f905e2"
+              "uuid": "6ded73f6-4687-52b7-a0f5-4fe095dc179a"
             },
             {
               "@type": "WorkflowStep",
@@ -424,7 +424,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "3d41fe48-f7e2-54cf-b642-0c78a70911f3"
+              "uuid": "0cfa6464-1185-5328-b7e7-9f27e1768f10"
             },
             {
               "@type": "WorkflowStep",
@@ -443,7 +443,7 @@
                   "custodian_ids": "{{ (vars.steps.Add_Custodians.data.results | default([], true)) | map(attribute='custodian_id') | select | join(',') }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"search\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f103\",\n      \"displayName\": \"Phishing incident response - search 2026-11-25 09:31:00\",\n      \"description\": \"Triage search opened by the EDiscovery Multi Mailbox Search and Triage playbook (query: subject:\\\"payroll update\\\").\",\n      \"contentQuery\": \"subject:\\\"payroll update\\\"\",\n      \"dataSourceScopes\": \"none\",\n      \"createdDateTime\": \"2026-11-25T09:33:00.0000000Z\",\n      \"lastModifiedDateTime\": \"2026-11-25T09:33:00.0000000Z\"\n    },\n    \"additional_sources\": []\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_search\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Create Search",
                 "step_variables": [],
@@ -454,7 +454,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "c4d303d1-f2ab-53d5-98f6-a6b6f9b4e4d6"
+              "uuid": "41344a49-4bf4-51b4-aa3e-6bb77a1812bf"
             },
             {
               "@type": "WorkflowStep",
@@ -469,7 +469,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "239d4957-c07a-5ce2-b034-9cf493a34a08"
+              "uuid": "f9aa4be7-3b9a-5ea1-bc36-d19a85b8ff0d"
             },
             {
               "@type": "WorkflowStep",
@@ -485,7 +485,7 @@
                   "timeout_seconds": 300
                 },
                 "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"search_id\": \"00000000-0000-0000-0000-00000000f103\",\n    \"estimated\": true,\n    \"kicked\": true,\n    \"elapsed_seconds\": 20.0,\n    \"operation\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f201\",\n      \"action\": \"estimateStatistics\",\n      \"status\": \"succeeded\",\n      \"percentProgress\": 100,\n      \"statisticsOptions\": \"includeRefiners, includeQueryStats, includeUnindexedStats, locationsWithoutHits\",\n      \"indexedItemCount\": 128,\n      \"indexedItemsSize\": 134217728,\n      \"unindexedItemCount\": 4,\n      \"unindexedItemsSize\": 1048576,\n      \"mailboxCount\": 2,\n      \"siteCount\": 0,\n      \"createdDateTime\": \"2026-11-25T09:33:10.0000000Z\",\n      \"completedDateTime\": \"2026-11-25T09:33:30.0000000Z\"\n    },\n    \"lastEstimateStatistics\": {\n      \"indexedItemCount\": 128,\n      \"indexedItemsSize\": 134217728,\n      \"unindexedItemCount\": 4,\n      \"unindexedItemsSize\": 1048576,\n      \"mailboxCount\": 2,\n      \"siteCount\": 0\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"wait_for_search_statistics\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Wait For Search Statistics",
                 "step_variables": [],
@@ -496,7 +496,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "f06e7817-33d8-5f09-8d49-b245207d8c28"
+              "uuid": "83c5244c-cb43-509d-a663-53df5175bb92"
             },
             {
               "@type": "WorkflowStep",
@@ -515,7 +515,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "44aa1f44-760b-5dee-ba77-47c49940f591"
+              "uuid": "19c80d4b-e49d-5c6f-8c37-6bb50aa08a04"
             },
             {
               "@type": "WorkflowStep",
@@ -529,7 +529,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "c756ffeb-3f5c-544e-ad73-e83d6345900e"
+              "uuid": "d3b9d38b-9521-5af8-b587-8a345b3e8eb6"
             },
             {
               "@type": "WorkflowStep",
@@ -540,13 +540,19 @@
                   {
                     "option": "Hits found",
                     "condition": "{{ vars.indexed_items | default(0, true) | int > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
+                    "step_iri": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
                     "step_name": "Response Mode"
+                  },
+                  {
+                    "option": "Recheck the index once",
+                    "condition": "{{ vars.unindexed_items | default(0, true) | int > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/b900febb-95d6-51dd-bd3d-9c92ec17009d",
+                    "step_name": "Recheck Index"
                   },
                   {
                     "option": "No hits",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/c43f1d58-ab37-5ebe-95fa-27f2d6092f9a",
+                    "step_iri": "/api/3/workflow_steps/adf195ec-6926-57fc-beac-401137786748",
                     "step_name": "Mark No Hits"
                   }
                 ]
@@ -556,7 +562,120 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "ccf99848-b6c9-5f8c-b253-de0414a3e09f"
+              "uuid": "c16f0edd-d680-5a8b-b3c4-f645a99470c3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Recheck Index",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-purview-ediscovery-v2",
+                "operation": "run_estimate_statistics",
+                "config": "561cec65-739b-4395-a730-2c1086f0f7d2",
+                "params": {
+                  "case_id": "{{ vars.case_id }}",
+                  "search_id": "{{ vars.search_id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-00000000f301\",\n    \"action\": \"estimateStatistics\",\n    \"status\": \"running\",\n    \"percentProgress\": 0,\n    \"createdDateTime\": \"2026-11-25T09:34:00.0000000Z\",\n    \"status_code\": 202\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"run_estimate_statistics\"\n}",
+                "version": "2.0.1",
+                "name": "Microsoft Purview eDiscovery v2",
+                "operationTitle": "Run Estimate Statistics",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "2590",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b900febb-95d6-51dd-bd3d-9c92ec17009d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Wait Recheck Index",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-purview-ediscovery-v2",
+                "operation": "wait_for_search_statistics",
+                "config": "561cec65-739b-4395-a730-2c1086f0f7d2",
+                "params": {
+                  "case_id": "{{ vars.case_id }}",
+                  "search_id": "{{ vars.search_id }}",
+                  "timeout_seconds": 300
+                },
+                "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"search_id\": \"00000000-0000-0000-0000-00000000f103\",\n    \"estimated\": true,\n    \"kicked\": false,\n    \"elapsed_seconds\": 75.0,\n    \"operation\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f301\",\n      \"action\": \"estimateStatistics\",\n      \"status\": \"succeeded\",\n      \"percentProgress\": 100,\n      \"createdDateTime\": \"2026-11-25T09:34:00.0000000Z\",\n      \"completedDateTime\": \"2026-11-25T09:35:15.0000000Z\",\n      \"indexedItemCount\": 0,\n      \"indexedItemsSize\": 0,\n      \"unindexedItemCount\": 3,\n      \"unindexedItemsSize\": 4096,\n      \"mailboxCount\": 2,\n      \"siteCount\": 0\n    },\n    \"lastEstimateStatistics\": {\n      \"indexedItemCount\": 0,\n      \"indexedItemsSize\": 0,\n      \"unindexedItemCount\": 3,\n      \"unindexedItemsSize\": 4096,\n      \"mailboxCount\": 2,\n      \"siteCount\": 0\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"wait_for_search_statistics\"\n}",
+                "version": "2.0.1",
+                "name": "Microsoft Purview eDiscovery v2",
+                "operationTitle": "Wait For Search Statistics",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "2720",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e09d21df-fdb8-5703-80ee-6a4a005e26de"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Recheck Summary",
+              "description": null,
+              "arguments": {
+                "index_rechecked": true,
+                "indexed_items": "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}",
+                "unindexed_items": "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.unindexedItemCount | default(0, true) }}",
+                "total_items": "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}",
+                "mailbox_count": "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.mailboxCount | default(0, true) }}",
+                "site_count": "{{ vars.steps.Wait_Recheck_Index.data.lastEstimateStatistics.siteCount | default(0, true) }}"
+              },
+              "status": null,
+              "top": "2850",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "819c9146-294c-5c33-9a08-d712c671b827"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarize Recheck",
+              "description": null,
+              "arguments": {
+                "stats_summary": "Search \"{{ vars.search_display_name }}\" matched {{ vars.indexed_items }} indexed item(s) across {{ vars.mailbox_count }} mailbox(es) after one recheck of the index; {{ vars.unindexed_items }} unindexed item(s) still could not be evaluated by the index and are not counted as hits."
+              },
+              "status": null,
+              "top": "2980",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1997bb42-0e3f-594a-9e51-fa5dbbdf4dbf"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Hits After Recheck",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Hits found after recheck",
+                    "condition": "{{ vars.indexed_items | default(0, true) | int > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
+                    "step_name": "Response Mode"
+                  },
+                  {
+                    "option": "No hits",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/adf195ec-6926-57fc-beac-401137786748",
+                    "step_name": "Mark No Hits"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "3110",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "10fe7f8c-b2f0-5755-8097-2aed254ce7f4"
             },
             {
               "@type": "WorkflowStep",
@@ -567,35 +686,35 @@
                   {
                     "option": "Preselected soft purge",
                     "condition": "{{ vars.purge_choice | default('none', true) == 'soft' }}",
-                    "step_iri": "/api/3/workflow_steps/3a881bf9-c0dd-57cf-a607-526533f2bd82",
+                    "step_iri": "/api/3/workflow_steps/68de6e91-fc7c-58ba-9b67-a2d5f8b92716",
                     "step_name": "Soft Purge"
                   },
                   {
                     "option": "Preselected hard purge",
                     "condition": "{{ vars.purge_choice | default('none', true) == 'hard' }}",
-                    "step_iri": "/api/3/workflow_steps/f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9",
+                    "step_iri": "/api/3/workflow_steps/845b9a7c-58cf-588a-82be-78f0a996f8b7",
                     "step_name": "Hard Purge"
                   },
                   {
                     "option": "Preselected export",
                     "condition": "{{ vars.purge_choice | default('none', true) == 'export' }}",
-                    "step_iri": "/api/3/workflow_steps/167e7dd2-b37f-563b-ae94-88439b93e689",
+                    "step_iri": "/api/3/workflow_steps/a0681d04-4828-5c29-aef1-61258f227206",
                     "step_name": "Export Results"
                   },
                   {
                     "option": "Ask the analyst",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
+                    "step_iri": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
                     "step_name": "Analyst Gate"
                   }
                 ]
               },
               "status": null,
-              "top": "2590",
+              "top": "3240",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "a5fe193e-4312-5462-b222-f0d25e182f67"
+              "uuid": "90447880-fbdf-5533-8aad-8a975e190c5a"
             },
             {
               "@type": "WorkflowStep",
@@ -628,19 +747,19 @@
                     {
                       "option": "soft purge",
                       "primary": true,
-                      "step_iri": "/api/3/workflow_steps/3a881bf9-c0dd-57cf-a607-526533f2bd82"
+                      "step_iri": "/api/3/workflow_steps/68de6e91-fc7c-58ba-9b67-a2d5f8b92716"
                     },
                     {
                       "option": "hard purge",
-                      "step_iri": "/api/3/workflow_steps/f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9"
+                      "step_iri": "/api/3/workflow_steps/845b9a7c-58cf-588a-82be-78f0a996f8b7"
                     },
                     {
                       "option": "export",
-                      "step_iri": "/api/3/workflow_steps/167e7dd2-b37f-563b-ae94-88439b93e689"
+                      "step_iri": "/api/3/workflow_steps/a0681d04-4828-5c29-aef1-61258f227206"
                     },
                     {
                       "option": "no action",
-                      "step_iri": "/api/3/workflow_steps/f2a64788-1fd0-57f6-a5a7-2c4f97d74347"
+                      "step_iri": "/api/3/workflow_steps/f657190b-47d0-52d2-9e39-898b0ed0fa66"
                     }
                   ],
                   "duplicateOption": false,
@@ -653,11 +772,11 @@
                 "external_channel_list": []
               },
               "status": null,
-              "top": "2720",
+              "top": "3370",
               "left": "1220",
               "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
               "group": null,
-              "uuid": "23f18f28-5f88-56d8-bce1-97dfecec6119"
+              "uuid": "fbcd4ddc-045b-5c5b-893f-693b6b3ffa60"
             },
             {
               "@type": "WorkflowStep",
@@ -674,18 +793,18 @@
                   "purge_areas": "mailboxes"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-00000000f202\",\n    \"action\": \"purgeData\",\n    \"status\": \"running\",\n    \"percentProgress\": 10,\n    \"createdDateTime\": \"2026-11-25T09:35:00.0000000Z\",\n    \"status_code\": 202\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"purge_data\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Purge Data",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "3500",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "3a881bf9-c0dd-57cf-a607-526533f2bd82"
+              "uuid": "68de6e91-fc7c-58ba-9b67-a2d5f8b92716"
             },
             {
               "@type": "WorkflowStep",
@@ -701,18 +820,18 @@
                   "timeout_seconds": 240
                 },
                 "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"operation_id\": \"00000000-0000-0000-0000-00000000f202\",\n    \"elapsed_seconds\": 20.0,\n    \"polls\": 2,\n    \"operation\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f202\",\n      \"action\": \"purgeData\",\n      \"status\": \"succeeded\",\n      \"percentProgress\": 100,\n      \"createdDateTime\": \"2026-11-25T09:35:00.0000000Z\",\n      \"completedDateTime\": \"2026-11-25T09:35:20.0000000Z\"\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"wait_for_operation\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Wait For Operation",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2980",
+              "top": "3630",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "5a5edf0a-f8a8-5a6d-95f6-e78f5b9c0c8e"
+              "uuid": "d123ed7f-18c1-53b9-a680-f97d5619eb79"
             },
             {
               "@type": "WorkflowStep",
@@ -726,11 +845,11 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "3110",
+              "top": "3760",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "bbf56e48-5028-55e1-af40-34c43b5ea2cf"
+              "uuid": "3f663ea0-9409-55b7-81ae-29018a047110"
             },
             {
               "@type": "WorkflowStep",
@@ -747,18 +866,18 @@
                   "purge_areas": "mailboxes"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-00000000f204\",\n    \"action\": \"purgeData\",\n    \"status\": \"running\",\n    \"percentProgress\": 10,\n    \"createdDateTime\": \"2026-11-25T09:35:00.0000000Z\",\n    \"status_code\": 202\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"purge_data\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Purge Data",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "3500",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9"
+              "uuid": "845b9a7c-58cf-588a-82be-78f0a996f8b7"
             },
             {
               "@type": "WorkflowStep",
@@ -774,18 +893,18 @@
                   "timeout_seconds": 240
                 },
                 "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"operation_id\": \"00000000-0000-0000-0000-00000000f204\",\n    \"elapsed_seconds\": 20.0,\n    \"polls\": 2,\n    \"operation\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f204\",\n      \"action\": \"purgeData\",\n      \"status\": \"succeeded\",\n      \"percentProgress\": 100,\n      \"createdDateTime\": \"2026-11-25T09:35:00.0000000Z\",\n      \"completedDateTime\": \"2026-11-25T09:35:20.0000000Z\"\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"wait_for_operation\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Wait For Operation",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2980",
+              "top": "3630",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "3907fd4a-ef42-5dac-93ae-3bd6b49dc2b5"
+              "uuid": "db7dccdd-6c77-56be-a824-1d95850e3467"
             },
             {
               "@type": "WorkflowStep",
@@ -799,11 +918,53 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "3110",
+              "top": "3760",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "9812367e-88f7-5fce-b494-81b473ff0c80"
+              "uuid": "5e386ea1-8fcd-5776-9eec-d196caeee8bd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Residual Check",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-purview-ediscovery-v2",
+                "operation": "residual_copies",
+                "config": "561cec65-739b-4395-a730-2c1086f0f7d2",
+                "params": {
+                  "case_id": "{{ vars.case_id }}",
+                  "search_id": "{{ vars.search_id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"search_id\": \"00000000-0000-0000-0000-00000000f103\",\n    \"content_query\": \"subject:\\\"payroll update\\\"\",\n    \"custodians\": [\n      {\n        \"custodian_id\": \"00000000-0000-0000-0000-00000000c101\",\n        \"email\": \"user-a@example.test\",\n        \"residual_copies\": 0\n      },\n      {\n        \"custodian_id\": \"00000000-0000-0000-0000-00000000c102\",\n        \"email\": \"user-b@example.test\",\n        \"residual_copies\": 0\n      }\n    ],\n    \"residual_total\": 0\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"residual_copies\"\n}",
+                "version": "2.0.1",
+                "name": "Microsoft Purview eDiscovery v2",
+                "operationTitle": "Residual Copies",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "3890",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "223f2fb7-8f12-5cf1-9d9b-68a67e192892"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Residual",
+              "description": null,
+              "arguments": {
+                "residual_copies": "{{ vars.steps.Residual_Check.data.residual_total | default(0, true) }}",
+                "residual_custodians": "{{ (vars.steps.Residual_Check.data.custodians | default([], true)) | selectattr('residual_copies', 'gt', 0) | map(attribute='email') | join(', ') }}",
+                "branch_outcome": "{{ 'purged_with_residual' if (vars.steps.Residual_Check.data.residual_total | default(0, true) | int) > 0 else vars.branch_outcome }}"
+              },
+              "status": null,
+              "top": "4020",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6db1bcf1-6fa3-576c-9811-4ee38bd4edd2"
             },
             {
               "@type": "WorkflowStep",
@@ -822,18 +983,18 @@
                   "export_location": "responsiveLocations"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-00000000f203\",\n    \"action\": \"exportResult\",\n    \"status\": \"running\",\n    \"percentProgress\": 0,\n    \"displayName\": \"Export of Phishing incident response\",\n    \"exportFormat\": \"pst\",\n    \"exportLocation\": \"responsiveLocations\",\n    \"cloudAttachmentVersion\": \"latest\",\n    \"documentVersion\": \"latest\",\n    \"createdDateTime\": \"2026-11-25T09:36:00.0000000Z\",\n    \"status_code\": 202\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"export_result\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Export Result",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "3500",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "167e7dd2-b37f-563b-ae94-88439b93e689"
+              "uuid": "a0681d04-4828-5c29-aef1-61258f227206"
             },
             {
               "@type": "WorkflowStep",
@@ -849,18 +1010,18 @@
                   "timeout_seconds": 240
                 },
                 "mock_result": "{\n  \"data\": {\n    \"case_id\": \"00000000-0000-0000-0000-00000000c009\",\n    \"operation_id\": \"00000000-0000-0000-0000-00000000f203\",\n    \"elapsed_seconds\": 30.0,\n    \"polls\": 3,\n    \"operation\": {\n      \"id\": \"00000000-0000-0000-0000-00000000f203\",\n      \"action\": \"exportResult\",\n      \"status\": \"succeeded\",\n      \"percentProgress\": 100,\n      \"displayName\": \"Export of Phishing incident response\",\n      \"exportFormat\": \"pst\",\n      \"exportLocation\": \"responsiveLocations\",\n      \"cloudAttachmentVersion\": \"latest\",\n      \"documentVersion\": \"latest\",\n      \"createdDateTime\": \"2026-11-25T09:36:00.0000000Z\",\n      \"completedDateTime\": \"2026-11-25T09:36:30.0000000Z\",\n      \"exportFileMetadata\": [\n        {\n          \"downloadUrl\": \"https://contoso.example/ediscovery-exports/export-1.zip\",\n          \"fileName\": \"export-1.zip\",\n          \"size\": 5242880\n        }\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"wait_for_operation\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Wait For Operation",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2980",
+              "top": "3630",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "b3b05968-b8c2-5784-a62b-b8934707204a"
+              "uuid": "c15d6d67-6077-5e90-8138-a6365de94ad7"
             },
             {
               "@type": "WorkflowStep",
@@ -874,11 +1035,11 @@
                 "download_url": "{{ ((vars.steps.Wait_For_Export.data.operation.exportFileMetadata | default([], true)) | first | default(none, true)).downloadUrl | default('', true) }}"
               },
               "status": null,
-              "top": "3110",
+              "top": "3760",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "0eeace6b-1d00-59e9-bc0a-956715997208"
+              "uuid": "43139eed-1c2e-54be-ab09-5d46570a1b04"
             },
             {
               "@type": "WorkflowStep",
@@ -892,11 +1053,11 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "2850",
+              "top": "3500",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "f2a64788-1fd0-57f6-a5a7-2c4f97d74347"
+              "uuid": "f657190b-47d0-52d2-9e39-898b0ed0fa66"
             },
             {
               "@type": "WorkflowStep",
@@ -910,11 +1071,11 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "2590",
-              "left": "540",
+              "top": "3240",
+              "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "c43f1d58-ab37-5ebe-95fa-27f2d6092f9a"
+              "uuid": "adf195ec-6926-57fc-beac-401137786748"
             },
             {
               "@type": "WorkflowStep",
@@ -930,18 +1091,18 @@
                   "search_id": "{{ vars.search_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status_code\": 204,\n    \"status\": \"success\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_search\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Delete Search",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2720",
-              "left": "540",
+              "top": "3370",
+              "left": "880",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "2d482567-c201-5490-86c6-9c88953ab22f"
+              "uuid": "e7eef206-81a2-506d-877a-244d9863b84d"
             },
             {
               "@type": "WorkflowStep",
@@ -957,18 +1118,18 @@
                   "search_id": "{{ vars.search_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status_code\": 204,\n    \"status\": \"success\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"delete_search\"\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Purview eDiscovery v2",
                 "operationTitle": "Delete Search",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "3240",
+              "top": "4150",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "7eca2915-0960-5d01-960b-ebd928c91e93"
+              "uuid": "9c7f9360-8848-59c6-b800-05e8a6018914"
             },
             {
               "@type": "WorkflowStep",
@@ -984,11 +1145,11 @@
                 "collection": "/api/3/incidents/{{ vars.incident_id }}"
               },
               "status": null,
-              "top": "3370",
-              "left": "540",
+              "top": "4280",
+              "left": "880",
               "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
               "group": null,
-              "uuid": "393d0498-c9a5-5927-a631-c3a64c3fb916"
+              "uuid": "6e539996-a0a1-5e15-8720-0cf292ccad0a"
             },
             {
               "@type": "WorkflowStep",
@@ -1011,473 +1172,563 @@
                 "download_url": "{{ vars.download_url }}"
               },
               "status": null,
-              "top": "3500",
-              "left": "540",
+              "top": "4410",
+              "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "ff38ddac-895a-5ccb-bc6d-d95b7b637c47"
+              "uuid": "a4e0f6bc-bb66-52d7-8c44-9f8193d2b0f3"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/68e84720-0a45-5a06-a5c9-067ee8abf9f4",
-              "sourceStep": "/api/3/workflow_steps/078d8871-ca1e-5154-939f-2821e3f7506e",
+              "targetStep": "/api/3/workflow_steps/f4770e34-92a9-5a78-83ce-8ddf52431a13",
+              "sourceStep": "/api/3/workflow_steps/47d82b84-0ef2-5a53-9d6a-65b6e2b5039a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d57694fd-81fb-5c67-a1f1-4fd16c1d4e58"
+              "uuid": "9e3d4e2c-63c9-57c5-a5f5-6f9fbfc7961f"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Stamp Search Name",
-              "targetStep": "/api/3/workflow_steps/10f70241-ae9f-5f7d-beb8-f3d656348a9f",
-              "sourceStep": "/api/3/workflow_steps/68e84720-0a45-5a06-a5c9-067ee8abf9f4",
+              "targetStep": "/api/3/workflow_steps/b0f7034a-a7f5-5a6e-9406-594624767030",
+              "sourceStep": "/api/3/workflow_steps/f4770e34-92a9-5a78-83ce-8ddf52431a13",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "90d107a1-0154-5988-84b9-298a0dfd5243"
+              "uuid": "2a77502d-3d68-52cc-beca-9255703d82b7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Stamp Search Name -> List Cases",
-              "targetStep": "/api/3/workflow_steps/5694e81f-2e9b-5a54-b5d9-041c9f7c436f",
-              "sourceStep": "/api/3/workflow_steps/10f70241-ae9f-5f7d-beb8-f3d656348a9f",
+              "targetStep": "/api/3/workflow_steps/8631d912-ec60-508d-b84c-5b1d58987bf1",
+              "sourceStep": "/api/3/workflow_steps/b0f7034a-a7f5-5a6e-9406-594624767030",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "8b7805c0-687a-5b71-9f08-68fa63a2c7f8"
+              "uuid": "ef666fa5-4b4e-5df0-bc34-df00a09a4f08"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Cases -> Find Case",
-              "targetStep": "/api/3/workflow_steps/524515fd-0cfb-5a8b-b847-ec1746c9cfd1",
-              "sourceStep": "/api/3/workflow_steps/5694e81f-2e9b-5a54-b5d9-041c9f7c436f",
+              "targetStep": "/api/3/workflow_steps/2080fdb8-3f33-5619-96b5-7816f041643b",
+              "sourceStep": "/api/3/workflow_steps/8631d912-ec60-508d-b84c-5b1d58987bf1",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e1390ce8-3b2a-5ce9-b9ad-29d6b3ff5a66"
+              "uuid": "cd892099-e208-53f7-9198-b92c8e97ec06"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Case -> Case Exists",
-              "targetStep": "/api/3/workflow_steps/a214d219-89c6-5836-b510-7875474432b2",
-              "sourceStep": "/api/3/workflow_steps/524515fd-0cfb-5a8b-b847-ec1746c9cfd1",
+              "targetStep": "/api/3/workflow_steps/b7dca9ec-7dc9-52cc-ae8c-1d67d0aa9379",
+              "sourceStep": "/api/3/workflow_steps/2080fdb8-3f33-5619-96b5-7816f041643b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fb2206b2-d4e3-5171-9689-67fb752c33a0"
+              "uuid": "7311863f-e198-5ce6-ac73-e5fa47b37435"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Case Exists -> Adopt Case",
-              "targetStep": "/api/3/workflow_steps/acd37c83-43fa-555a-bc45-eefd9b471eca",
-              "sourceStep": "/api/3/workflow_steps/a214d219-89c6-5836-b510-7875474432b2",
+              "targetStep": "/api/3/workflow_steps/56734510-ae03-5e46-ab17-ee2a63b80412",
+              "sourceStep": "/api/3/workflow_steps/b7dca9ec-7dc9-52cc-ae8c-1d67d0aa9379",
               "label": "Case found",
               "isExecuted": false,
               "group": null,
-              "uuid": "18f1a3de-27c2-5c8b-ad2e-e603711480fc"
+              "uuid": "a3023039-cb7f-5159-b60e-9979d7c842c6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Case Exists -> Create Case",
-              "targetStep": "/api/3/workflow_steps/f066520f-5a5f-5f3a-a6d1-0f31295f74c2",
-              "sourceStep": "/api/3/workflow_steps/a214d219-89c6-5836-b510-7875474432b2",
+              "targetStep": "/api/3/workflow_steps/4ff212ce-513e-5ff5-8c96-845a7f1d7b8a",
+              "sourceStep": "/api/3/workflow_steps/b7dca9ec-7dc9-52cc-ae8c-1d67d0aa9379",
               "label": "Create a new case",
               "isExecuted": false,
               "group": null,
-              "uuid": "348e43fd-567f-5e14-9782-429ac2d13b64"
+              "uuid": "af76c45e-86d3-5f1b-a369-4e4b090788ac"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Adopt Case -> Add Custodians",
-              "targetStep": "/api/3/workflow_steps/741f8bdc-715f-518d-8ad5-0a91bd49a3dd",
-              "sourceStep": "/api/3/workflow_steps/acd37c83-43fa-555a-bc45-eefd9b471eca",
+              "targetStep": "/api/3/workflow_steps/8a5bb391-469c-5932-a278-03860d659f9a",
+              "sourceStep": "/api/3/workflow_steps/56734510-ae03-5e46-ab17-ee2a63b80412",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "1fc841aa-4d23-5ff3-870c-e44de0a2ce04"
+              "uuid": "4a663493-486d-5f5c-917f-8165ccf7cfe4"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Case -> Case Created",
-              "targetStep": "/api/3/workflow_steps/351ae8df-b6ce-5d44-8500-ef137ab005fc",
-              "sourceStep": "/api/3/workflow_steps/f066520f-5a5f-5f3a-a6d1-0f31295f74c2",
+              "targetStep": "/api/3/workflow_steps/ab9de3ea-4d01-521d-8ea0-9159d338c63f",
+              "sourceStep": "/api/3/workflow_steps/4ff212ce-513e-5ff5-8c96-845a7f1d7b8a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "a7f0bd2c-4f98-5380-8fa2-3d343f988b44"
+              "uuid": "f24cc4c8-b3d6-5cc2-97a3-28842b6a78ca"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Case Created -> Add Custodians",
-              "targetStep": "/api/3/workflow_steps/741f8bdc-715f-518d-8ad5-0a91bd49a3dd",
-              "sourceStep": "/api/3/workflow_steps/351ae8df-b6ce-5d44-8500-ef137ab005fc",
+              "targetStep": "/api/3/workflow_steps/8a5bb391-469c-5932-a278-03860d659f9a",
+              "sourceStep": "/api/3/workflow_steps/ab9de3ea-4d01-521d-8ea0-9159d338c63f",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "6003fe9b-b020-57f7-8e5b-14e4018bb63e"
+              "uuid": "39ffec64-fa22-543f-b75c-798952d646d5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Add Custodians -> Create Mailbox Sources",
-              "targetStep": "/api/3/workflow_steps/63088718-ac02-5fc2-8594-7621898409a1",
-              "sourceStep": "/api/3/workflow_steps/741f8bdc-715f-518d-8ad5-0a91bd49a3dd",
+              "targetStep": "/api/3/workflow_steps/44d0eaff-0ebf-5dc3-988c-2cd8ad7cb2b7",
+              "sourceStep": "/api/3/workflow_steps/8a5bb391-469c-5932-a278-03860d659f9a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "bc33c9bd-c53f-59d4-a384-caef8df3ecbd"
+              "uuid": "53d861c9-f163-5663-b499-8a578b1756f1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Mailbox Sources -> List Searches",
-              "targetStep": "/api/3/workflow_steps/31829657-2002-52c3-bf8f-87e1ab32616b",
-              "sourceStep": "/api/3/workflow_steps/63088718-ac02-5fc2-8594-7621898409a1",
+              "targetStep": "/api/3/workflow_steps/f3f77672-5484-5d95-b02e-991515cdeff1",
+              "sourceStep": "/api/3/workflow_steps/44d0eaff-0ebf-5dc3-988c-2cd8ad7cb2b7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d0563d06-86b3-5ae5-b12d-34ec5da4ed32"
+              "uuid": "1dbf3967-de55-53d3-bea7-07105e77ee0a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Searches -> Find Search",
-              "targetStep": "/api/3/workflow_steps/b519196d-db22-5b64-b1c9-ba38ec58c0f5",
-              "sourceStep": "/api/3/workflow_steps/31829657-2002-52c3-bf8f-87e1ab32616b",
+              "targetStep": "/api/3/workflow_steps/473b7196-5b00-5d64-b8f3-76e2ee918f38",
+              "sourceStep": "/api/3/workflow_steps/f3f77672-5484-5d95-b02e-991515cdeff1",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "a249a984-541b-5433-93c7-ded1903409ca"
+              "uuid": "73ce1046-e5e9-5c1f-b5a6-d8ba8434cdd8"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Search -> Search Exists",
-              "targetStep": "/api/3/workflow_steps/c476bc63-77fa-50f5-9961-088062f905e2",
-              "sourceStep": "/api/3/workflow_steps/b519196d-db22-5b64-b1c9-ba38ec58c0f5",
+              "targetStep": "/api/3/workflow_steps/6ded73f6-4687-52b7-a0f5-4fe095dc179a",
+              "sourceStep": "/api/3/workflow_steps/473b7196-5b00-5d64-b8f3-76e2ee918f38",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ba14bb22-7492-54d9-96e3-a889b0205aa0"
+              "uuid": "c9310ca8-6a21-5e5c-ba83-95692c2bb8e1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Search Exists -> Adopt Search",
-              "targetStep": "/api/3/workflow_steps/3d41fe48-f7e2-54cf-b642-0c78a70911f3",
-              "sourceStep": "/api/3/workflow_steps/c476bc63-77fa-50f5-9961-088062f905e2",
+              "targetStep": "/api/3/workflow_steps/0cfa6464-1185-5328-b7e7-9f27e1768f10",
+              "sourceStep": "/api/3/workflow_steps/6ded73f6-4687-52b7-a0f5-4fe095dc179a",
               "label": "Search found",
               "isExecuted": false,
               "group": null,
-              "uuid": "df610c5b-a1b6-5cfe-9722-c9e5fa20b58c"
+              "uuid": "6f286a9f-591c-59b8-99c5-67f14321b54c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Search Exists -> Create Search",
-              "targetStep": "/api/3/workflow_steps/c4d303d1-f2ab-53d5-98f6-a6b6f9b4e4d6",
-              "sourceStep": "/api/3/workflow_steps/c476bc63-77fa-50f5-9961-088062f905e2",
+              "targetStep": "/api/3/workflow_steps/41344a49-4bf4-51b4-aa3e-6bb77a1812bf",
+              "sourceStep": "/api/3/workflow_steps/6ded73f6-4687-52b7-a0f5-4fe095dc179a",
               "label": "Create a new search",
               "isExecuted": false,
               "group": null,
-              "uuid": "193b9747-6054-5793-bf77-fc4e29aba253"
+              "uuid": "378c44dc-f1e8-5860-b7cd-2dea0a052624"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Adopt Search -> Wait For Statistics",
-              "targetStep": "/api/3/workflow_steps/f06e7817-33d8-5f09-8d49-b245207d8c28",
-              "sourceStep": "/api/3/workflow_steps/3d41fe48-f7e2-54cf-b642-0c78a70911f3",
+              "targetStep": "/api/3/workflow_steps/83c5244c-cb43-509d-a663-53df5175bb92",
+              "sourceStep": "/api/3/workflow_steps/0cfa6464-1185-5328-b7e7-9f27e1768f10",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "5db6623a-bb8c-56e3-837b-6ee984b94927"
+              "uuid": "2128f641-613f-57a5-9f50-e5ca0c3aa5b1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Create Search -> Search Created",
-              "targetStep": "/api/3/workflow_steps/239d4957-c07a-5ce2-b034-9cf493a34a08",
-              "sourceStep": "/api/3/workflow_steps/c4d303d1-f2ab-53d5-98f6-a6b6f9b4e4d6",
+              "targetStep": "/api/3/workflow_steps/f9aa4be7-3b9a-5ea1-bc36-d19a85b8ff0d",
+              "sourceStep": "/api/3/workflow_steps/41344a49-4bf4-51b4-aa3e-6bb77a1812bf",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "63c769d3-c288-54aa-a6ad-a2711460a238"
+              "uuid": "56deecc9-7701-5948-ab8b-575f357c3417"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Search Created -> Wait For Statistics",
-              "targetStep": "/api/3/workflow_steps/f06e7817-33d8-5f09-8d49-b245207d8c28",
-              "sourceStep": "/api/3/workflow_steps/239d4957-c07a-5ce2-b034-9cf493a34a08",
+              "targetStep": "/api/3/workflow_steps/83c5244c-cb43-509d-a663-53df5175bb92",
+              "sourceStep": "/api/3/workflow_steps/f9aa4be7-3b9a-5ea1-bc36-d19a85b8ff0d",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "3a3f1997-5499-5b99-ae56-3c49e872192d"
+              "uuid": "cdc450dd-649f-5853-96db-1552d7ed45a1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Wait For Statistics -> Statistics Summary",
-              "targetStep": "/api/3/workflow_steps/44aa1f44-760b-5dee-ba77-47c49940f591",
-              "sourceStep": "/api/3/workflow_steps/f06e7817-33d8-5f09-8d49-b245207d8c28",
+              "targetStep": "/api/3/workflow_steps/19c80d4b-e49d-5c6f-8c37-6bb50aa08a04",
+              "sourceStep": "/api/3/workflow_steps/83c5244c-cb43-509d-a663-53df5175bb92",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "77f60f8e-8354-56ed-aad0-073d2944e94f"
+              "uuid": "dda1b586-34a5-5089-8b36-005a1d89d9b5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Statistics Summary -> Summarize Statistics",
-              "targetStep": "/api/3/workflow_steps/c756ffeb-3f5c-544e-ad73-e83d6345900e",
-              "sourceStep": "/api/3/workflow_steps/44aa1f44-760b-5dee-ba77-47c49940f591",
+              "targetStep": "/api/3/workflow_steps/d3b9d38b-9521-5af8-b587-8a345b3e8eb6",
+              "sourceStep": "/api/3/workflow_steps/19c80d4b-e49d-5c6f-8c37-6bb50aa08a04",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ff291747-d15a-58b6-997f-a1756834cdd0"
+              "uuid": "14fea9b6-d1bf-5fac-a359-9f08ab4ac8df"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Summarize Statistics -> Hits Found",
-              "targetStep": "/api/3/workflow_steps/ccf99848-b6c9-5f8c-b253-de0414a3e09f",
-              "sourceStep": "/api/3/workflow_steps/c756ffeb-3f5c-544e-ad73-e83d6345900e",
+              "targetStep": "/api/3/workflow_steps/c16f0edd-d680-5a8b-b3c4-f645a99470c3",
+              "sourceStep": "/api/3/workflow_steps/d3b9d38b-9521-5af8-b587-8a345b3e8eb6",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "a306fc6e-794f-5b97-b6e8-c1659b50401f"
+              "uuid": "c63f3f4d-a3ce-5057-8769-2c1ab9b0fddb"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Hits Found -> Response Mode",
-              "targetStep": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
-              "sourceStep": "/api/3/workflow_steps/ccf99848-b6c9-5f8c-b253-de0414a3e09f",
+              "targetStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
+              "sourceStep": "/api/3/workflow_steps/c16f0edd-d680-5a8b-b3c4-f645a99470c3",
               "label": "Hits found",
               "isExecuted": false,
               "group": null,
-              "uuid": "7ee63948-fdf0-54d6-9dfc-6d6482ac3bd4"
+              "uuid": "50c19145-fd22-5e2a-97fd-f8d23a49f573"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Hits Found -> Recheck Index",
+              "targetStep": "/api/3/workflow_steps/b900febb-95d6-51dd-bd3d-9c92ec17009d",
+              "sourceStep": "/api/3/workflow_steps/c16f0edd-d680-5a8b-b3c4-f645a99470c3",
+              "label": "Recheck the index once",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c3935069-1b19-5e0c-b771-394d7f937c83"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Hits Found -> Mark No Hits",
-              "targetStep": "/api/3/workflow_steps/c43f1d58-ab37-5ebe-95fa-27f2d6092f9a",
-              "sourceStep": "/api/3/workflow_steps/ccf99848-b6c9-5f8c-b253-de0414a3e09f",
+              "targetStep": "/api/3/workflow_steps/adf195ec-6926-57fc-beac-401137786748",
+              "sourceStep": "/api/3/workflow_steps/c16f0edd-d680-5a8b-b3c4-f645a99470c3",
               "label": "No hits",
               "isExecuted": false,
               "group": null,
-              "uuid": "fff589f2-0d33-581b-9407-2e63540e7313"
+              "uuid": "8cdf4367-5ef2-5fc7-83d6-7cbc599c3dbb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Recheck Index -> Wait Recheck Index",
+              "targetStep": "/api/3/workflow_steps/e09d21df-fdb8-5703-80ee-6a4a005e26de",
+              "sourceStep": "/api/3/workflow_steps/b900febb-95d6-51dd-bd3d-9c92ec17009d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c9bccc2d-96fb-5880-a6e5-bed1848c5d53"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Wait Recheck Index -> Recheck Summary",
+              "targetStep": "/api/3/workflow_steps/819c9146-294c-5c33-9a08-d712c671b827",
+              "sourceStep": "/api/3/workflow_steps/e09d21df-fdb8-5703-80ee-6a4a005e26de",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "09093596-dada-53d5-a3cc-9b11787f2c1f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Recheck Summary -> Summarize Recheck",
+              "targetStep": "/api/3/workflow_steps/1997bb42-0e3f-594a-9e51-fa5dbbdf4dbf",
+              "sourceStep": "/api/3/workflow_steps/819c9146-294c-5c33-9a08-d712c671b827",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "28f263f9-0165-54db-8dd3-c35c4ac0e23e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Recheck -> Hits After Recheck",
+              "targetStep": "/api/3/workflow_steps/10fe7f8c-b2f0-5755-8097-2aed254ce7f4",
+              "sourceStep": "/api/3/workflow_steps/1997bb42-0e3f-594a-9e51-fa5dbbdf4dbf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8613919d-6ce7-52a1-90bd-2b25980a3247"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Hits After Recheck -> Response Mode",
+              "targetStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
+              "sourceStep": "/api/3/workflow_steps/10fe7f8c-b2f0-5755-8097-2aed254ce7f4",
+              "label": "Hits found after recheck",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c4dd2da9-e757-52f8-bb27-08bccd93f0f5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Hits After Recheck -> Mark No Hits",
+              "targetStep": "/api/3/workflow_steps/adf195ec-6926-57fc-beac-401137786748",
+              "sourceStep": "/api/3/workflow_steps/10fe7f8c-b2f0-5755-8097-2aed254ce7f4",
+              "label": "No hits",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "130157bc-1754-5f0c-a5ca-6e745c60d50c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Response Mode -> Soft Purge",
-              "targetStep": "/api/3/workflow_steps/3a881bf9-c0dd-57cf-a607-526533f2bd82",
-              "sourceStep": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
+              "targetStep": "/api/3/workflow_steps/68de6e91-fc7c-58ba-9b67-a2d5f8b92716",
+              "sourceStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
               "label": "Preselected soft purge",
               "isExecuted": false,
               "group": null,
-              "uuid": "832d9be4-baf1-5581-9b7f-b9607aa5e75d"
+              "uuid": "2265be16-8234-5fa5-8b7a-d5a01cb5f9cd"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Response Mode -> Hard Purge",
-              "targetStep": "/api/3/workflow_steps/f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9",
-              "sourceStep": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
+              "targetStep": "/api/3/workflow_steps/845b9a7c-58cf-588a-82be-78f0a996f8b7",
+              "sourceStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
               "label": "Preselected hard purge",
               "isExecuted": false,
               "group": null,
-              "uuid": "3bfac839-9f15-58f0-8724-4cfb4bb44d85"
+              "uuid": "e5dae141-7eb5-5e0f-b411-6059ecd5e3b6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Response Mode -> Export Results",
-              "targetStep": "/api/3/workflow_steps/167e7dd2-b37f-563b-ae94-88439b93e689",
-              "sourceStep": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
+              "targetStep": "/api/3/workflow_steps/a0681d04-4828-5c29-aef1-61258f227206",
+              "sourceStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
               "label": "Preselected export",
               "isExecuted": false,
               "group": null,
-              "uuid": "75e5361a-4382-5164-b8a6-1bcc403b93f3"
+              "uuid": "ca728b17-1b2a-5a4d-ac96-07c702efa8f0"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Response Mode -> Analyst Gate",
-              "targetStep": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
-              "sourceStep": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
+              "targetStep": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
+              "sourceStep": "/api/3/workflow_steps/90447880-fbdf-5533-8aad-8a975e190c5a",
               "label": "Ask the analyst",
               "isExecuted": false,
               "group": null,
-              "uuid": "022c9e14-2537-5383-8dcb-7d4ef5665154"
+              "uuid": "74e6d8e2-6e64-5959-a238-862c1e44f5e5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Analyst Gate -> Soft Purge",
-              "targetStep": "/api/3/workflow_steps/3a881bf9-c0dd-57cf-a607-526533f2bd82",
-              "sourceStep": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
+              "targetStep": "/api/3/workflow_steps/68de6e91-fc7c-58ba-9b67-a2d5f8b92716",
+              "sourceStep": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
               "label": "soft purge",
               "isExecuted": false,
               "group": null,
-              "uuid": "5f19ee8f-13e2-5702-917e-087ba24d45d4"
+              "uuid": "2301092f-8bec-5366-b680-1c63bcbef38a"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Analyst Gate -> Hard Purge",
-              "targetStep": "/api/3/workflow_steps/f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9",
-              "sourceStep": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
+              "targetStep": "/api/3/workflow_steps/845b9a7c-58cf-588a-82be-78f0a996f8b7",
+              "sourceStep": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
               "label": "hard purge",
               "isExecuted": false,
               "group": null,
-              "uuid": "564ed119-6fde-5d8e-8522-2d8bf3bfb77b"
+              "uuid": "e9f04f17-098d-53ba-b291-014145ef447e"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Analyst Gate -> Export Results",
-              "targetStep": "/api/3/workflow_steps/167e7dd2-b37f-563b-ae94-88439b93e689",
-              "sourceStep": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
+              "targetStep": "/api/3/workflow_steps/a0681d04-4828-5c29-aef1-61258f227206",
+              "sourceStep": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
               "label": "export",
               "isExecuted": false,
               "group": null,
-              "uuid": "d938fde2-0860-5249-9082-5c207b94b009"
+              "uuid": "d90d6eb7-6047-5481-bec1-3b04d71efd6e"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Analyst Gate -> No Action",
-              "targetStep": "/api/3/workflow_steps/f2a64788-1fd0-57f6-a5a7-2c4f97d74347",
-              "sourceStep": "/api/3/workflow_steps/23f18f28-5f88-56d8-bce1-97dfecec6119",
+              "targetStep": "/api/3/workflow_steps/f657190b-47d0-52d2-9e39-898b0ed0fa66",
+              "sourceStep": "/api/3/workflow_steps/fbcd4ddc-045b-5c5b-893f-693b6b3ffa60",
               "label": "no action",
               "isExecuted": false,
               "group": null,
-              "uuid": "e8a1c75b-2245-5f87-a07c-d7f715fe70cb"
+              "uuid": "50314896-2866-59f2-a4a4-a119a0f1a706"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Soft Purge -> Wait Soft Purge",
-              "targetStep": "/api/3/workflow_steps/5a5edf0a-f8a8-5a6d-95f6-e78f5b9c0c8e",
-              "sourceStep": "/api/3/workflow_steps/3a881bf9-c0dd-57cf-a607-526533f2bd82",
+              "targetStep": "/api/3/workflow_steps/d123ed7f-18c1-53b9-a680-f97d5619eb79",
+              "sourceStep": "/api/3/workflow_steps/68de6e91-fc7c-58ba-9b67-a2d5f8b92716",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "f52b4bd1-a859-5a25-8320-1af971287a31"
+              "uuid": "c85060c8-dd57-5e58-b128-3015b8ea4124"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Wait Soft Purge -> Mark Soft Purge",
-              "targetStep": "/api/3/workflow_steps/bbf56e48-5028-55e1-af40-34c43b5ea2cf",
-              "sourceStep": "/api/3/workflow_steps/5a5edf0a-f8a8-5a6d-95f6-e78f5b9c0c8e",
+              "targetStep": "/api/3/workflow_steps/3f663ea0-9409-55b7-81ae-29018a047110",
+              "sourceStep": "/api/3/workflow_steps/d123ed7f-18c1-53b9-a680-f97d5619eb79",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "76647116-99cc-5d57-91a4-ab799cae6725"
+              "uuid": "42794b5b-d5d8-5c84-9edf-a0baf180a9ec"
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Mark Soft Purge -> Cleanup Search",
-              "targetStep": "/api/3/workflow_steps/7eca2915-0960-5d01-960b-ebd928c91e93",
-              "sourceStep": "/api/3/workflow_steps/bbf56e48-5028-55e1-af40-34c43b5ea2cf",
+              "name": "Mark Soft Purge -> Residual Check",
+              "targetStep": "/api/3/workflow_steps/223f2fb7-8f12-5cf1-9d9b-68a67e192892",
+              "sourceStep": "/api/3/workflow_steps/3f663ea0-9409-55b7-81ae-29018a047110",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "742ad5d3-c22e-51cc-a4a4-47410416d6e2"
+              "uuid": "89143b3c-fc9f-51dd-8f89-51221e5cc779"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Hard Purge -> Wait Hard Purge",
-              "targetStep": "/api/3/workflow_steps/3907fd4a-ef42-5dac-93ae-3bd6b49dc2b5",
-              "sourceStep": "/api/3/workflow_steps/f9ad7f13-17d9-50c7-b9a4-ea38d01f6bf9",
+              "targetStep": "/api/3/workflow_steps/db7dccdd-6c77-56be-a824-1d95850e3467",
+              "sourceStep": "/api/3/workflow_steps/845b9a7c-58cf-588a-82be-78f0a996f8b7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "4da4edb9-ca0e-592a-bc19-0d24c974e98f"
+              "uuid": "1f83c836-fa22-5395-ba25-45e6d8be5b11"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Wait Hard Purge -> Mark Hard Purge",
-              "targetStep": "/api/3/workflow_steps/9812367e-88f7-5fce-b494-81b473ff0c80",
-              "sourceStep": "/api/3/workflow_steps/3907fd4a-ef42-5dac-93ae-3bd6b49dc2b5",
+              "targetStep": "/api/3/workflow_steps/5e386ea1-8fcd-5776-9eec-d196caeee8bd",
+              "sourceStep": "/api/3/workflow_steps/db7dccdd-6c77-56be-a824-1d95850e3467",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fb7045ec-ab1e-5ac2-9911-b5975d45f8a3"
+              "uuid": "a3b78bc8-f7ec-583c-bd71-462ea4284ded"
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Mark Hard Purge -> Cleanup Search",
-              "targetStep": "/api/3/workflow_steps/7eca2915-0960-5d01-960b-ebd928c91e93",
-              "sourceStep": "/api/3/workflow_steps/9812367e-88f7-5fce-b494-81b473ff0c80",
+              "name": "Mark Hard Purge -> Residual Check",
+              "targetStep": "/api/3/workflow_steps/223f2fb7-8f12-5cf1-9d9b-68a67e192892",
+              "sourceStep": "/api/3/workflow_steps/5e386ea1-8fcd-5776-9eec-d196caeee8bd",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fa46421d-7ae1-5e29-a9a5-f72654583a5b"
+              "uuid": "430049d9-6449-5003-93d8-4739cea2f125"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Residual Check -> Verify Residual",
+              "targetStep": "/api/3/workflow_steps/6db1bcf1-6fa3-576c-9811-4ee38bd4edd2",
+              "sourceStep": "/api/3/workflow_steps/223f2fb7-8f12-5cf1-9d9b-68a67e192892",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c696972a-7b62-5e27-bd4d-45728d860613"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Residual -> Cleanup Search",
+              "targetStep": "/api/3/workflow_steps/9c7f9360-8848-59c6-b800-05e8a6018914",
+              "sourceStep": "/api/3/workflow_steps/6db1bcf1-6fa3-576c-9811-4ee38bd4edd2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6789b97e-0603-545b-9fc0-e2744f0d0c37"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Export Results -> Wait For Export",
-              "targetStep": "/api/3/workflow_steps/b3b05968-b8c2-5784-a62b-b8934707204a",
-              "sourceStep": "/api/3/workflow_steps/167e7dd2-b37f-563b-ae94-88439b93e689",
+              "targetStep": "/api/3/workflow_steps/c15d6d67-6077-5e90-8138-a6365de94ad7",
+              "sourceStep": "/api/3/workflow_steps/a0681d04-4828-5c29-aef1-61258f227206",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "a5558571-9288-57e9-9db1-816f1d916a53"
+              "uuid": "2f2bf493-48e0-5de9-8bbc-6b076ba4bf24"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Wait For Export -> Record Export",
-              "targetStep": "/api/3/workflow_steps/0eeace6b-1d00-59e9-bc0a-956715997208",
-              "sourceStep": "/api/3/workflow_steps/b3b05968-b8c2-5784-a62b-b8934707204a",
+              "targetStep": "/api/3/workflow_steps/43139eed-1c2e-54be-ab09-5d46570a1b04",
+              "sourceStep": "/api/3/workflow_steps/c15d6d67-6077-5e90-8138-a6365de94ad7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "bbdee293-705d-5ab5-9053-cd96510d165f"
+              "uuid": "2789eea9-7c7e-5b4c-8926-b295cd75754d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Record Export -> Cleanup Search",
-              "targetStep": "/api/3/workflow_steps/7eca2915-0960-5d01-960b-ebd928c91e93",
-              "sourceStep": "/api/3/workflow_steps/0eeace6b-1d00-59e9-bc0a-956715997208",
+              "targetStep": "/api/3/workflow_steps/9c7f9360-8848-59c6-b800-05e8a6018914",
+              "sourceStep": "/api/3/workflow_steps/43139eed-1c2e-54be-ab09-5d46570a1b04",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "0a8f799e-f41f-5342-a3e7-f8d28eb5b42c"
+              "uuid": "7c5bf590-6a34-56f4-a8ff-0b4e9d727a1d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "No Action -> Cleanup Search",
-              "targetStep": "/api/3/workflow_steps/7eca2915-0960-5d01-960b-ebd928c91e93",
-              "sourceStep": "/api/3/workflow_steps/f2a64788-1fd0-57f6-a5a7-2c4f97d74347",
+              "targetStep": "/api/3/workflow_steps/9c7f9360-8848-59c6-b800-05e8a6018914",
+              "sourceStep": "/api/3/workflow_steps/f657190b-47d0-52d2-9e39-898b0ed0fa66",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c78ce207-b0e4-5039-9aa4-e514b9df0538"
+              "uuid": "a8feeaa8-7a14-594d-85bf-f354f4835df5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark No Hits -> No Hits Cleanup",
-              "targetStep": "/api/3/workflow_steps/2d482567-c201-5490-86c6-9c88953ab22f",
-              "sourceStep": "/api/3/workflow_steps/c43f1d58-ab37-5ebe-95fa-27f2d6092f9a",
+              "targetStep": "/api/3/workflow_steps/e7eef206-81a2-506d-877a-244d9863b84d",
+              "sourceStep": "/api/3/workflow_steps/adf195ec-6926-57fc-beac-401137786748",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "61068dd5-b1e1-5e63-98c3-22eafdd0127b"
+              "uuid": "349f90f1-86f8-505a-8a3a-5e0fe86e041c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "No Hits Cleanup -> Record Case File",
-              "targetStep": "/api/3/workflow_steps/393d0498-c9a5-5927-a631-c3a64c3fb916",
-              "sourceStep": "/api/3/workflow_steps/2d482567-c201-5490-86c6-9c88953ab22f",
+              "targetStep": "/api/3/workflow_steps/6e539996-a0a1-5e15-8720-0cf292ccad0a",
+              "sourceStep": "/api/3/workflow_steps/e7eef206-81a2-506d-877a-244d9863b84d",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "6f29feda-fa60-5b09-a5ea-2779542bb23f"
+              "uuid": "e9108338-f31a-5192-96ae-51bb000c5482"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Cleanup Search -> Record Case File",
-              "targetStep": "/api/3/workflow_steps/393d0498-c9a5-5927-a631-c3a64c3fb916",
-              "sourceStep": "/api/3/workflow_steps/7eca2915-0960-5d01-960b-ebd928c91e93",
+              "targetStep": "/api/3/workflow_steps/6e539996-a0a1-5e15-8720-0cf292ccad0a",
+              "sourceStep": "/api/3/workflow_steps/9c7f9360-8848-59c6-b800-05e8a6018914",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "8af75943-d342-5176-b8f5-58a5587ef9c0"
+              "uuid": "05cca51c-cd0f-52bc-893c-3a08c21bf5b7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Record Case File -> Summarize Run",
-              "targetStep": "/api/3/workflow_steps/ff38ddac-895a-5ccb-bc6d-d95b7b637c47",
-              "sourceStep": "/api/3/workflow_steps/393d0498-c9a5-5927-a631-c3a64c3fb916",
+              "targetStep": "/api/3/workflow_steps/a4e0f6bc-bb66-52d7-8c44-9f8193d2b0f3",
+              "sourceStep": "/api/3/workflow_steps/6e539996-a0a1-5e15-8720-0cf292ccad0a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "efe0375c-66a7-57c8-b0df-4de84250277a"
+              "uuid": "68efbb0a-e1b7-518c-93d1-b7835a623c9b"
             }
           ],
           "groups": [
@@ -1495,7 +1746,7 @@
               "left": "540",
               "height": "116",
               "width": "440",
-              "uuid": "7a7a8be6-efaf-597b-9e0a-9074c4bc3a5b",
+              "uuid": "a85b5a59-e36c-52fc-a7f2-7f77916d0cba",
               "recordTags": []
             },
             {
@@ -1512,7 +1763,7 @@
               "left": "540",
               "height": "116",
               "width": "440",
-              "uuid": "a1afd1fa-6e0d-5d50-b6e2-aab0f598d743",
+              "uuid": "a2f0e04c-6d43-576f-b683-7f7c795ac77c",
               "recordTags": []
             },
             {
@@ -1529,7 +1780,7 @@
               "left": "880",
               "height": "116",
               "width": "440",
-              "uuid": "e40c3eae-d509-5d37-802c-b76b64da8d9f",
+              "uuid": "356ffa51-29de-5bba-8d3c-8012b2ded3ed",
               "recordTags": []
             },
             {
@@ -1546,7 +1797,7 @@
               "left": "540",
               "height": "182",
               "width": "440",
-              "uuid": "8c422894-fac7-5008-afaa-3ca3601c570f",
+              "uuid": "b67765c9-1c14-5d5b-b401-78283eca617f",
               "recordTags": []
             },
             {
@@ -1563,7 +1814,7 @@
               "left": "540",
               "height": "116",
               "width": "440",
-              "uuid": "3b2a0985-2e56-51e3-8a65-6af6a51831ca",
+              "uuid": "497b35b7-caef-5ce0-8b90-7d3637654834",
               "recordTags": []
             },
             {
@@ -1580,7 +1831,7 @@
               "left": "880",
               "height": "138",
               "width": "440",
-              "uuid": "37902107-0016-599d-981a-932293a1fe4e",
+              "uuid": "f8b7cb93-fb2d-5cc9-95fd-56271c885046",
               "recordTags": []
             },
             {
@@ -1597,7 +1848,7 @@
               "left": "880",
               "height": "160",
               "width": "440",
-              "uuid": "9d6e6767-7d11-5cd9-a866-1e0b65a4ffce",
+              "uuid": "5b06150b-e774-53ed-ac17-ee3afda73d54",
               "recordTags": []
             },
             {
@@ -1614,7 +1865,24 @@
               "left": "880",
               "height": "138",
               "width": "440",
-              "uuid": "1e622fe7-7359-5215-8cbd-aa9dab3a9364",
+              "uuid": "de2daaff-a0c2-591c-ad6c-a3934de2ae12",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
+              "name": "Note: Verify Residual",
+              "description": "Any copy the search still finds in a custodian's mail folders after the purge makes the outcome purged_with_residual; the list names the custodians that still hold one.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "4020",
+              "left": "2580",
+              "height": "116",
+              "width": "440",
+              "uuid": "8e2d3f3d-41e6-59a3-8969-55fa16417e8c",
               "recordTags": []
             },
             {
@@ -1627,11 +1895,11 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "2850",
+              "top": "3500",
               "left": "2580",
               "height": "116",
               "width": "440",
-              "uuid": "c4dc6c97-a23f-5058-ae79-4b329369e70d",
+              "uuid": "f8d3680c-87cb-55d6-9c38-1e0c704c0030",
               "recordTags": []
             },
             {
@@ -1644,18 +1912,18 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "2590",
+              "top": "3240",
               "left": "2580",
               "height": "204",
               "width": "440",
-              "uuid": "48c0bbe4-9a8d-59ef-bfc2-12309a2becf5",
+              "uuid": "f39c55f9-1ac0-5234-aa52-d945abea9e15",
               "recordTags": []
             }
           ],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "524dd775-1f7e-53f5-9053-f249b639a446",
+          "uuid": "5fac67af-8a1f-5d61-a361-8e69c58896f8",
           "owners": [],
           "isPrivate": false
         }
