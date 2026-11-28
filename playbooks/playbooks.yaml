@@ -479,26 +479,40 @@ playbooks:
       # rendering as "None items" - it renders as a zero-hit search instead.
       - name: Statistics Summary
         type: set_variable
-        next: Hits Found
+        next: Summarize Statistics
         vars:
           indexed_items: "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}"
           unindexed_items: "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true) }}"
-          total_items: "{{ (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true)) }}"
-          total_size_mb: "{{ ((vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemsSize | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemsSize | default(0, true))) / 1048576 | round(2) }}"
+          total_items: "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}"
+          total_size_mb: "{{ (((vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemsSize | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemsSize | default(0, true))) / 1048576) | round(2) }}"
           mailbox_count: "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.mailboxCount | default(0, true) }}"
           site_count: "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.siteCount | default(0, true) }}"
+
+      # The summary text is its own step: a set_variable step renders its
+      # templates against the variables set by EARLIER steps, so the figures it
+      # quotes must already be committed. Inside the step above, the unindexed
+      # count and size rendered blank in the analyst card when caught live.
+      - name: Summarize Statistics
+        type: set_variable
+        next: Hits Found
+        comment: >-
+          Unindexed items are reported but not counted as hits: Purview
+          cannot evaluate them against the query, so an estimate with zero
+          indexed matches is a no-hits result even when unindexed items exist.
+        vars:
           stats_summary: >-
             Search "{{ vars.search_display_name }}" matched
-            {{ vars.total_items }} item(s) (indexed {{ vars.indexed_items }},
-            unindexed {{ vars.unindexed_items }}, about
-            {{ vars.total_size_mb }} MB) across {{ vars.mailbox_count }}
-            mailbox(es) and {{ vars.site_count }} site(s).
+            {{ vars.indexed_items }} indexed item(s) across
+            {{ vars.mailbox_count }} mailbox(es) and {{ vars.site_count }}
+            site(s); {{ vars.unindexed_items }} unindexed item(s) (about
+            {{ vars.total_size_mb }} MB in total) could not be evaluated by the
+            index and are not counted as hits.
 
       - name: Hits Found
         type: decision
         conditions:
           - display: Hits found
-            when: "{{ (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true)) > 0 }}"
+            when: "{{ vars.indexed_items | default(0, true) | int > 0 }}"
             next: Response Mode
           - display: No hits
             default: true
@@ -796,16 +810,12 @@ playbooks:
           The estimate is done and it matched nothing: no card is sent,
           nothing is purged or exported. The zero-hit answer is itself the
           triage result - it usually means the campaign text never reached
-          these mailboxes. The item counts are pinned to zero here so the
-          close-out agrees with the outcome (the mailbox/site counts stay as
-          the estimate reported them - an in-scope mailbox with no hits is
-          the normal shape).
+          these mailboxes. Reaching this step means zero INDEXED matches; the
+          unindexed count is kept as the estimate reported it, so the close-out
+          shows what the index could not evaluate.
         vars:
           branch_outcome: no_hits
           action: none
-          indexed_items: 0
-          unindexed_items: 0
-          total_items: 0
           operation_id: ''
           export_files: ''
           download_url: ''
@@ -864,10 +874,10 @@ playbooks:
           description: >-
             eDiscovery triage complete: case "{{ vars.case_name }}"
             ({{ vars.case_id }}), search "{{ vars.search_display_name }}"
-            ({{ vars.search_id }}) matched {{ vars.total_items }} item(s)
-            (indexed {{ vars.indexed_items }}, unindexed
-            {{ vars.unindexed_items }}) across {{ vars.mailbox_count }}
-            mailbox(es). Response: {{ vars.action }}.
+            ({{ vars.search_id }}) matched {{ vars.indexed_items }} indexed
+            item(s) across {{ vars.mailbox_count }} mailbox(es), with
+            {{ vars.unindexed_items }} unindexed item(s) not evaluated.
+            Response: {{ vars.action }}.
 
       # The single close-out every branch reaches. Each branch leaves its
       # contribution in vars (branch_outcome, action, operation_id, export

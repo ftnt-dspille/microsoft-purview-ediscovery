@@ -41,7 +41,7 @@
             "incident_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795816127,
+          "lastModifyDate": 1795878967,
           "collection": "/api/3/workflow_collections/83934636-8d5a-5155-af9e-bab46f05b005",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/078d8871-ca1e-5154-939f-2821e3f7506e",
@@ -505,11 +505,10 @@
               "arguments": {
                 "indexed_items": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}",
                 "unindexed_items": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true) }}",
-                "total_items": "{{ (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true)) }}",
-                "total_size_mb": "{{ ((vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemsSize | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemsSize | default(0, true))) / 1048576 | round(2) }}",
+                "total_items": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true) }}",
+                "total_size_mb": "{{ (((vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemsSize | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemsSize | default(0, true))) / 1048576) | round(2) }}",
                 "mailbox_count": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.mailboxCount | default(0, true) }}",
-                "site_count": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.siteCount | default(0, true) }}",
-                "stats_summary": "Search \"{{ vars.search_display_name }}\" matched {{ vars.total_items }} item(s) (indexed {{ vars.indexed_items }}, unindexed {{ vars.unindexed_items }}, about {{ vars.total_size_mb }} MB) across {{ vars.mailbox_count }} mailbox(es) and {{ vars.site_count }} site(s)."
+                "site_count": "{{ vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.siteCount | default(0, true) }}"
               },
               "status": null,
               "top": "2200",
@@ -520,13 +519,27 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Summarize Statistics",
+              "description": null,
+              "arguments": {
+                "stats_summary": "Search \"{{ vars.search_display_name }}\" matched {{ vars.indexed_items }} indexed item(s) across {{ vars.mailbox_count }} mailbox(es) and {{ vars.site_count }} site(s); {{ vars.unindexed_items }} unindexed item(s) (about {{ vars.total_size_mb }} MB in total) could not be evaluated by the index and are not counted as hits."
+              },
+              "status": null,
+              "top": "2330",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c756ffeb-3f5c-544e-ad73-e83d6345900e"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Hits Found",
               "description": null,
               "arguments": {
                 "conditions": [
                   {
                     "option": "Hits found",
-                    "condition": "{{ (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.indexedItemCount | default(0, true)) + (vars.steps.Wait_For_Statistics.data.lastEstimateStatistics.unindexedItemCount | default(0, true)) > 0 }}",
+                    "condition": "{{ vars.indexed_items | default(0, true) | int > 0 }}",
                     "step_iri": "/api/3/workflow_steps/a5fe193e-4312-5462-b222-f0d25e182f67",
                     "step_name": "Response Mode"
                   },
@@ -539,7 +552,7 @@
                 ]
               },
               "status": null,
-              "top": "2330",
+              "top": "2460",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -578,7 +591,7 @@
                 ]
               },
               "status": null,
-              "top": "2460",
+              "top": "2590",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -640,7 +653,7 @@
                 "external_channel_list": []
               },
               "status": null,
-              "top": "2590",
+              "top": "2720",
               "left": "1220",
               "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
               "group": null,
@@ -668,7 +681,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2720",
+              "top": "2850",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -695,7 +708,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "2980",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -713,7 +726,7 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "2980",
+              "top": "3110",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -741,7 +754,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2720",
+              "top": "2850",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -768,7 +781,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "2980",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -786,7 +799,7 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "2980",
+              "top": "3110",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -816,7 +829,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2720",
+              "top": "2850",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -843,7 +856,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2850",
+              "top": "2980",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -861,7 +874,7 @@
                 "download_url": "{{ ((vars.steps.Wait_For_Export.data.operation.exportFileMetadata | default([], true)) | first | default(none, true)).downloadUrl | default('', true) }}"
               },
               "status": null,
-              "top": "2980",
+              "top": "3110",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -879,7 +892,7 @@
                 "download_url": ""
               },
               "status": null,
-              "top": "2720",
+              "top": "2850",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -892,15 +905,12 @@
               "arguments": {
                 "branch_outcome": "no_hits",
                 "action": "none",
-                "indexed_items": 0,
-                "unindexed_items": 0,
-                "total_items": 0,
                 "operation_id": "",
                 "export_files": "",
                 "download_url": ""
               },
               "status": null,
-              "top": "2460",
+              "top": "2590",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -927,7 +937,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2590",
+              "top": "2720",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -954,7 +964,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "3110",
+              "top": "3240",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -968,13 +978,13 @@
                 "when": "{{ vars.incident_id | default('', true) | length > 0 }}",
                 "operation": "Append",
                 "resource": {
-                  "description": "eDiscovery triage complete: case \"{{ vars.case_name }}\" ({{ vars.case_id }}), search \"{{ vars.search_display_name }}\" ({{ vars.search_id }}) matched {{ vars.total_items }} item(s) (indexed {{ vars.indexed_items }}, unindexed {{ vars.unindexed_items }}) across {{ vars.mailbox_count }} mailbox(es). Response: {{ vars.action }}."
+                  "description": "eDiscovery triage complete: case \"{{ vars.case_name }}\" ({{ vars.case_id }}), search \"{{ vars.search_display_name }}\" ({{ vars.search_id }}) matched {{ vars.indexed_items }} indexed item(s) across {{ vars.mailbox_count }} mailbox(es), with {{ vars.unindexed_items }} unindexed item(s) not evaluated. Response: {{ vars.action }}."
                 },
                 "collectionType": "/api/3/incidents",
                 "collection": "/api/3/incidents/{{ vars.incident_id }}"
               },
               "status": null,
-              "top": "3240",
+              "top": "3370",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
               "group": null,
@@ -1001,7 +1011,7 @@
                 "download_url": "{{ vars.download_url }}"
               },
               "status": null,
-              "top": "3370",
+              "top": "3500",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -1211,13 +1221,23 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Statistics Summary -> Hits Found",
-              "targetStep": "/api/3/workflow_steps/ccf99848-b6c9-5f8c-b253-de0414a3e09f",
+              "name": "Statistics Summary -> Summarize Statistics",
+              "targetStep": "/api/3/workflow_steps/c756ffeb-3f5c-544e-ad73-e83d6345900e",
               "sourceStep": "/api/3/workflow_steps/44aa1f44-760b-5dee-ba77-47c49940f591",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "76e4ccfb-4a54-5d1c-ad6f-560aceb9357f"
+              "uuid": "ff291747-d15a-58b6-997f-a1756834cdd0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarize Statistics -> Hits Found",
+              "targetStep": "/api/3/workflow_steps/ccf99848-b6c9-5f8c-b253-de0414a3e09f",
+              "sourceStep": "/api/3/workflow_steps/c756ffeb-3f5c-544e-ad73-e83d6345900e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a306fc6e-794f-5b97-b6e8-c1659b50401f"
             },
             {
               "@type": "WorkflowRoute",
@@ -1582,6 +1602,23 @@
             },
             {
               "@type": "WorkflowGroup",
+              "name": "Note: Summarize Statistics",
+              "description": "Unindexed items are reported but not counted as hits: Purview cannot evaluate them against the query, so an estimate with zero indexed matches is a no-hits result even when unindexed items exist.",
+              "type": "note",
+              "isCollapsed": false,
+              "hasTriggerStep": false,
+              "hideInLogs": true,
+              "metadata": [],
+              "reusable": false,
+              "top": "2330",
+              "left": "880",
+              "height": "138",
+              "width": "440",
+              "uuid": "1e622fe7-7359-5215-8cbd-aa9dab3a9364",
+              "recordTags": []
+            },
+            {
+              "@type": "WorkflowGroup",
               "name": "Note: No Action",
               "description": "The analyst chose to change nothing: the case and the search stay available for review in the Purview portal, and only a search this run created is removed again.",
               "type": "note",
@@ -1590,7 +1627,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "2720",
+              "top": "2850",
               "left": "2580",
               "height": "116",
               "width": "440",
@@ -1600,16 +1637,16 @@
             {
               "@type": "WorkflowGroup",
               "name": "Note: Mark No Hits",
-              "description": "The estimate is done and it matched nothing: no card is sent, nothing is purged or exported. The zero-hit answer is itself the triage result - it usually means the campaign text never reached these mailboxes. The item counts are pinned to zero here so the close-out agrees with the outcome (the mailbox/site counts stay as the estimate reported them - an in-scope mailbox with no hits is the normal shape).",
+              "description": "The estimate is done and it matched nothing: no card is sent, nothing is purged or exported. The zero-hit answer is itself the triage result - it usually means the campaign text never reached these mailboxes. Reaching this step means zero INDEXED matches; the unindexed count is kept as the estimate reported it, so the close-out shows what the index could not evaluate.",
               "type": "note",
               "isCollapsed": false,
               "hasTriggerStep": false,
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "2460",
+              "top": "2590",
               "left": "2580",
-              "height": "226",
+              "height": "204",
               "width": "440",
               "uuid": "48c0bbe4-9a8d-59ef-bfc2-12309a2becf5",
               "recordTags": []

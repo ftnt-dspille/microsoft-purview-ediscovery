@@ -174,7 +174,7 @@ _BRANCH_CASES = [
             "case_id": "00000000-0000-0000-0000-00000000c009",
             "search_id": "00000000-0000-0000-0000-00000000f103",
             "action": "soft purge (recoverable items folder)",
-            "total_items": 132,
+            "total_items": 128,
         },
     },
     {
@@ -234,7 +234,9 @@ _BRANCH_CASES = [
         "absent": ["Response Mode", "Analyst Gate", "Soft Purge",
                    "Cleanup Search"],
         "outcome": "no_hits",
-        "terminal_extra": {"total_items": 0, "action": "none"},
+        # Forced branch: the mock estimate still reports 128 indexed items, and
+        # the no-hits close-out keeps the unindexed count as reported (4).
+        "terminal_extra": {"unindexed_items": 4, "action": "none"},
     },
     {
         # A search by this exact name already exists: it is reused and the
