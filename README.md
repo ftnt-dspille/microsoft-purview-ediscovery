@@ -144,3 +144,39 @@ Location guard and the id-segment validation.
 (single top-level `microsoft-purview-ediscovery-v2/` directory). Prefers
 git-tracked files, falls back to the working tree excluding tests / scripts /
 dist / caches.
+
+## Setting up a test environment
+
+1. Tenant and licences. App-only use of eDiscovery (Premium) needs an E5-class licence, or Purview pay-as-you-go
+   billing. The lab used a Microsoft 365 E5 trial and assigned the E5 licence to each test user. Licence
+   propagation into the eDiscovery service took several hours; until then every call returned 401 with an
+   empty `UnknownError`, even with the right permissions.
+2. Test data. Create two or three test mailboxes with mail. `tools/seed_mailboxes.py` in microsoft-graph-mail
+   sends a themed campaign with a run tag, so your searches have known hits.
+3. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client
+   secret. API permissions > Microsoft Graph > Application permissions: `eDiscovery.ReadWrite.All` for writes
+   (cases, custodians, searches, review sets, exports and purge) and `eDiscovery.Read.All` for reads. Grant
+   admin consent.
+4. Give the app eDiscovery rights in Exchange Online PowerShell (run it in Cloud Shell or any admin shell with
+   the ExchangeOnlineManagement module). Create the service principal for the app, add it to the eDiscovery
+   Manager role group, and add a human administrator as a case admin so that you can see cases the app creates:
+   `New-ServicePrincipal -AppId <client-id> -ObjectId <service-principal-object-id>`,
+   `Add-RoleGroupMember "eDiscovery Manager" -Member <service-principal-object-id>`, and
+   `Add-eDiscoveryCaseAdmin -User <admin-upn>`. Without the role group, cases are created but invisible to people.
+5. Configure the connector with Tenant ID, Client ID, Client Secret and Verify SSL on, then run Health Check.
+   Use Graph Host and Authority Host only for a national cloud.
+6. Seed a case. Create a case, add the mailboxes as custodians (with hold, if you want the hold path), run a KQL
+   search such as `"Project Falcon" OR "FY27 headcount"`, and run the estimate. Expect hits in each custodian's
+   mailbox, matching the seeded campaign.
+7. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements-dev.txt`, then
+   `.venv/bin/python -m pytest -q tests`. The suite runs the MSAL flow against a loopback fake; one test skips
+   in an offline run.
+8. Live runs: `tools/purview_sweep.py` runs the operations against the installed connector, and
+   `tools/purview_branches.py` runs the playbook branches. The operations' captured fixtures are in `fixtures/`.
+9. Known limits. Purge is destructive: Graph allows 100 items per location, and Teams messages are permanently
+   deleted for both purge types. In the lab, purge operations reported success, but the per-item outcome was not
+   visible in the Purview portal or the audit log, and a soft purge left a residual copy. The branch that handles
+   residual copies has no live run. Graph `$search` does not reach recoverable-items folders, so check those
+   with folder listings after a purge, not with search counts.
+
+If the framework pin in `requirements-dev.txt` cannot be fetched from git (the pinned `fsrpb` line failed in our check), install the other requirements, then the framework package from a local checkout: `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks`.
