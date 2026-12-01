@@ -121,6 +121,19 @@ Health Check acquires a token and reads one page of eDiscovery cases.
   userSources and siteSources; a custodian added without sources yet
   contributes nothing to the bind list.
 
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
+- `make seed INSTANCE=<alias> LIVE_ENV=<envrun file>`: resolves or creates one scratch case, two test custodians
+  (alicia and cara, on the domain of `M365_TEST_USER_UPN`), one search and one adopt search, into
+  `scratch/seed.json` (gitignored). It is idempotent and refuses protected prefixes (bob is always protected).
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: sends one probe mail per destructive branch to the test
+  custodian (`tools/live_probe.py`, waits `PURVIEW_PROBE_WAIT` seconds for the index), then runs `live.yaml`
+  through `python -m pyfsr.connector_live`. The harness writes `docs/live-record.json`.
+- Gate branches and the create-then-act chain stay in scripts that `live.yaml` lists as not live-testable:
+  `tools/purview_branches.py --instance <alias>` (analyst gate answered by label) and
+  `tools/purview_sweep.py --instance <alias>` (create, act, delete chains; local record only).
+
 ## Tests
 
 ```
@@ -171,8 +184,7 @@ dist / caches.
 7. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements-dev.txt`, then
    `.venv/bin/python -m pytest -q tests`. The suite runs the MSAL flow against a loopback fake; one test skips
    in an offline run.
-8. Live runs: `tools/purview_sweep.py` runs the operations against the installed connector, and
-   `tools/purview_branches.py` runs the playbook branches. The operations' captured fixtures are in `fixtures/`.
+8. Live runs: see "Make targets" above. The operations' captured fixtures are in `fixtures/`.
 9. Known limits. Purge is destructive: Graph allows 100 items per location, and Teams messages are permanently
    deleted for both purge types. In the lab, purge operations reported success, but the per-item outcome was not
    visible in the Purview portal or the audit log, and a soft purge left a residual copy. The branch that handles

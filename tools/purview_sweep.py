@@ -8,16 +8,16 @@ a scratch review set and searches) and on probe mail this run sends. The purge
 is destructive and runs only against a search whose content query matches the
 run's own probe message.
 
-Writes:
-  docs/live-record.json                         tracked: op, version, status, ref
-  scratch/live-record-microsoft-purview-ediscovery.json   local: adds timestamps
+Writes only the local record scratch/live-record-microsoft-purview-ediscovery.json (gitignored). The
+tracked record docs/live-record.json belongs to the shared harness (python -m pyfsr.connector_live).
+This script covers the create-then-act chain that live.yaml cannot express (no id chaining).
 
 Credentials come from fortisoar/scratch/.env.m365 (run with envrun). Nothing
 secret, tenant name or object id is printed or written to a tracked file.
 
-Usage (from the Miscellaneous checkout):
-  envrun fortisoar/scratch/.env.m365 -- <pyfsr-python> -W ignore \
-      ~/PycharmProjects/ConnectorsV2/microsoft-purview-ediscovery/tools/purview_sweep.py
+Usage (repo root, credentials injected by envrun):
+  envrun ~/PycharmProjects/Miscellaneous/fortisoar/scratch/.env.m365 -- \
+      .venv/bin/python tools/purview_sweep.py --instance <pyfsr-alias>
 """
 
 from __future__ import annotations
@@ -34,7 +34,6 @@ import requests
 
 CONNECTOR = 'microsoft-purview-ediscovery-v2'
 REPO = pathlib.Path(__file__).resolve().parent.parent
-TRACKED = REPO / 'docs' / 'live-record.json'
 LOCAL = pathlib.Path.home() / 'PycharmProjects/Miscellaneous/fortisoar/scratch/live-record-microsoft-purview-ediscovery.json'
 GRAPH = 'https://graph.microsoft.com/v1.0'
 MISC = pathlib.Path.home() / 'PycharmProjects/Miscellaneous'
@@ -306,13 +305,6 @@ def _find_op_id(data):
 
 
 def write_records():
-    TRACKED.parent.mkdir(exist_ok=True)
-    tracked = [{'op': r['op'], 'version': r['version'], 'status': r['status'], 'ref': r['ref'],
-                'outcome': r['note'][:160]} for r in RECORD]
-    # Outcome text is sanitised to status classes; drop anything that looks like an id or host.
-    for row in tracked:
-        row['outcome'] = _sanitise(row['outcome'])
-    TRACKED.write_text(json.dumps(tracked, indent=2) + '\n')
     LOCAL.parent.mkdir(parents=True, exist_ok=True)
     LOCAL.write_text(json.dumps(RECORD, indent=2) + '\n')
 
@@ -326,9 +318,10 @@ def _sanitise(text):
     return text
 
 
-def main():
+def main(argv):
     from pyfsr.instances import InstanceRegistry
-    c = InstanceRegistry.load().client('159')
+    instance = _instance(argv)
+    c = InstanceRegistry.load().client(instance)
     c.timeout = 900  # the connector's waits run longer than pyfsr's 30 s default
     sw = Sweep(c)
     print('scratch case tag', sw.tag, flush=True)
@@ -345,9 +338,19 @@ def main():
     (LOCAL.parent / 'live-record-ed-ids.json').write_text(json.dumps(sw.ids, indent=2))
 
 
+def _instance(argv):
+    """The box alias: --instance <alias>, or PYFSR_INSTANCE. There is no default box."""
+    if len(argv) >= 2 and argv[0] == '--instance':
+        return argv[1]
+    alias = os.environ.get('PYFSR_INSTANCE', '')
+    if not alias:
+        raise SystemExit('needs --instance <alias> or PYFSR_INSTANCE (no default box)')
+    return alias
+
+
 def _is_main():
     return __name__ == '__main__'
 
 
 if _is_main():
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

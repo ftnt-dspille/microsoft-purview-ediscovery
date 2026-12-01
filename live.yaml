@@ -1,0 +1,170 @@
+# Live test for microsoft-purview-ediscovery-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The scratch case, custodians and searches come from
+# scratch/seed.json (written by `make seed`); the per-run probe mail and run tag come from
+# scratch/seed.json as well (written by tools/live_probe.py just before the harness). No tenant
+# value, user name or object id is in this file.
+connector: microsoft-purview-ediscovery-v2
+config: "M365 Lab"
+ops:
+  - op: health_check
+    note: "app token and Graph reachable"
+  - op: list_cases
+    params: {status: active, limit: 5}
+  - op: get_case
+    params: {case_id: "${seed:case_id}"}
+  - op: get_case
+    id: get_case_missing
+    params: {case_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    expect_error: {status: 400, contains: "Not found or not accessible"}
+    note: "Graph answers 400 'Not found or not accessible (HTTP 401 UnknownError)' for an unknown case id"
+  - op: list_custodians
+    params: {case_id: "${seed:case_id}"}
+  - op: get_custodian
+    params: {case_id: "${seed:case_id}", custodian_id: "${seed:alicia_custodian_id}"}
+  - op: get_custodian
+    id: get_custodian_missing
+    params: {case_id: "${seed:case_id}", custodian_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    expect_error: {status: 400, contains: "Can't find a source container by Id"}
+    note: "Graph answers 400 BadRequest for an unknown custodian id"
+  - op: list_custodian_user_sources
+    params: {case_id: "${seed:case_id}", custodian_id: "${seed:alicia_custodian_id}"}
+  - op: list_custodian_site_sources
+    params: {case_id: "${seed:case_id}", custodian_id: "${seed:alicia_custodian_id}"}
+  - op: list_noncustodial_data_sources
+    params: {case_id: "${seed:case_id}"}
+  # Hold and release on the second scratch custodian only; each pair restores the state.
+  - op: release_custodian
+    params: {case_id: "${seed:case_id}", custodian_id: "${seed:cara_custodian_id}"}
+    note: "scratch custodian"
+  - op: activate_custodian
+    params: {case_id: "${seed:case_id}", custodian_id: "${seed:cara_custodian_id}"}
+    note: "restore"
+  - op: apply_hold
+    params: {case_id: "${seed:case_id}", custodian_ids: "${seed:cara_custodian_id}"}
+    note: "scratch custodian"
+  - op: remove_hold
+    params: {case_id: "${seed:case_id}", custodian_ids: "${seed:cara_custodian_id}"}
+    note: "restore"
+  - op: list_searches
+    params: {case_id: "${seed:case_id}", limit: 5}
+  - op: get_search
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}"}
+  - op: update_search
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}", content_query: "${seed:search_kql}", description: "live harness"}
+  - op: run_estimate_statistics
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}", statistics_options: "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits"}
+  - op: get_search_statistics
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}"}
+  - op: wait_for_search_statistics
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}", timeout_seconds: 600, poll_seconds: 10}
+    note: "the estimate can take minutes on a busy tenant"
+  - op: residual_copies
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}"}
+  - op: list_case_operations
+    params: {case_id: "${seed:case_id}"}
+  - op: list_case_operations
+    id: list_case_operations_search_filter
+    params: {case_id: "${seed:case_id}", search_id: "${seed:search_id}"}
+    expect: error
+    expect_error: {status: 400, contains: "Search ID filtering is not available"}
+    note: "refused by design: Graph v1.0 case operations carry no search id"
+  - op: list_review_sets
+    params: {case_id: "${seed:case_id}"}
+  - op: execute_api_request
+    params: {method: GET, path: ediscoveryCases, query: '{"$top": 1}'}
+  # Close and reopen the scratch case in order; the branches below need it open.
+  - op: close_case
+    params: {case_id: "${seed:case_id}"}
+    note: "scratch case"
+  - op: reopen_case
+    params: {case_id: "${seed:case_id}"}
+    note: "restore"
+branches:
+  - name: purged_recoverable
+    playbook: "EDiscovery Multi Mailbox Search and Triage"
+    collection: "Sample - Microsoft Purview eDiscovery v2 - 2.0.1"
+    env:
+      approver: "${seed:approver}"
+      case_name: "${seed:case_name}"
+      user_upns: "${seed:alicia_upn}"
+      kql_query: 'subject:"${seed:tok_soft}"'
+      search_display_name: "${seed:run_tag}-soft"
+      purge_choice: soft
+      incident_id: ""
+    expect_step: "Mark Soft Purge"
+    expect_outcome: purged_recoverable
+    timeout: 900
+  - name: purged_permanent
+    playbook: "EDiscovery Multi Mailbox Search and Triage"
+    collection: "Sample - Microsoft Purview eDiscovery v2 - 2.0.1"
+    env:
+      approver: "${seed:approver}"
+      case_name: "${seed:case_name}"
+      user_upns: "${seed:alicia_upn}"
+      kql_query: 'subject:"${seed:tok_hard}"'
+      search_display_name: "${seed:run_tag}-hard"
+      purge_choice: hard
+      incident_id: ""
+    expect_step: "Mark Hard Purge"
+    expect_outcome: purged_permanent
+    timeout: 900
+  - name: exported
+    playbook: "EDiscovery Multi Mailbox Search and Triage"
+    collection: "Sample - Microsoft Purview eDiscovery v2 - 2.0.1"
+    env:
+      approver: "${seed:approver}"
+      case_name: "${seed:case_name}"
+      user_upns: "${seed:alicia_upn}"
+      kql_query: 'subject:"${seed:tok_export}"'
+      search_display_name: "${seed:run_tag}-export"
+      purge_choice: export
+      incident_id: ""
+    expect_step: "Record Export"
+    expect_outcome: exported
+    timeout: 1200
+  - name: no_hits
+    playbook: "EDiscovery Multi Mailbox Search and Triage"
+    collection: "Sample - Microsoft Purview eDiscovery v2 - 2.0.1"
+    env:
+      approver: "${seed:approver}"
+      case_name: "${seed:case_name}"
+      user_upns: "${seed:alicia_upn}"
+      kql_query: 'subject:"${seed:run_tag}-nohit"'
+      search_display_name: "${seed:run_tag}-nohit"
+      purge_choice: none
+      incident_id: ""
+    expect_step: "Mark No Hits"
+    expect_outcome: no_hits
+    timeout: 600
+  - name: adopt_case_and_search
+    playbook: "EDiscovery Multi Mailbox Search and Triage"
+    collection: "Sample - Microsoft Purview eDiscovery v2 - 2.0.1"
+    env:
+      approver: "${seed:approver}"
+      case_name: "${seed:case_name}"
+      user_upns: "${seed:alicia_upn}"
+      kql_query: 'subject:"${seed:run_tag}-adopt"'
+      search_display_name: "${seed:adopt_search_name}"
+      purge_choice: none
+      incident_id: ""
+    expect_step: "Mark No Hits"
+    expect_outcome: no_hits
+    timeout: 600
+    note: "adopts the existing case and the seeded search, which the run must keep"
+not_live_testable:
+  - item: "create_case, delete_case, create_custodian, create_custodians, create_custodian_user_source, create_custodian_site_source, create_noncustodial_data_source, create_search, delete_search, create_review_set, add_to_review_set, export_result"
+    reason: "each creates or deletes an object per run and chains its id into the next call, which the harness cannot do; tools/purview_sweep.py runs that chain and writes only a local record"
+  - item: "purge_data (direct call)"
+    reason: "destructive; it runs only inside the purged_* branches against the run's own probe mail, and tools/purview_sweep.py runs it against its own search"
+  - item: "wait_for_operation"
+    reason: "needs an operation id from a create or purge call; the playbook branches wait on their own operations, and tools/purview_sweep.py calls it on its own ids"
+  - item: "gate branches: no_action, gate_export, gate_soft, gate_hard, recheck"
+    reason: "the analyst gate title embeds the search name and item count, and pyfsr auto-answers only an exact title or an input name; tools/purview_branches.py answers the gate by option label"
+  - item: "purged_recoverable_settled (probe indexed 15 minutes before the run)"
+    reason: "a 15 minute wait per run; tools/purview_branches.py covers it"
+  - item: "purged_with_residual (second probe sent seconds before the purge)"
+    reason: "needs a probe unindexed at the purge, which the harness cannot sequence; the residual copy is still open item E-1 in the trial plan; tools/purview_branches.py covers it"
+  - item: "401 and 403 from a token without the scope"
+    reason: "needs a configuration with a wrong client secret; not part of this box's lab configuration"

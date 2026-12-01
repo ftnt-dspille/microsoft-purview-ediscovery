@@ -10,12 +10,16 @@ destructive branches is sent by this run and matches only its own token.
 Branch outcomes (playbook outcome variable): purged_recoverable,
 purged_permanent, purged_with_residual, exported, no_action, no_hits.
 
-Appends to scratch/live-branch-runs.json (local, never tracked). The tracked
-docs/live-record.json gets one row per branch: branch, status, run pk, outcome.
+Scope: the branches whose analyst gate is answered by option label. The gate's prompt title
+embeds the search name and item count, and pyfsr's auto-answer matches only an exact title or an
+input name, so these branches cannot be declared in live.yaml. The preselected branches live in
+live.yaml; the probe mail they need comes from tools/live_probe.py.
 
-Usage (from the Miscellaneous checkout):
-  envrun fortisoar/scratch/.env.m365 -- <pyfsr-python> -W ignore \
-      ~/PycharmProjects/ConnectorsV2/microsoft-purview-ediscovery/tools/purview_branches.py [branch ...]
+Appends to scratch/live-branch-runs.json (local, gitignored). It writes nothing tracked.
+
+Usage (repo root, credentials injected by envrun):
+  envrun ~/PycharmProjects/Miscellaneous/fortisoar/scratch/.env.m365 -- \
+      .venv/bin/python tools/purview_branches.py --instance <pyfsr-alias> [branch ...]
 """
 
 from __future__ import annotations
@@ -131,7 +135,9 @@ def inputs_for(case, search, kql, purge='none', approver='soc-oncall@example.tes
 
 def main(argv):
     from pyfsr.instances import InstanceRegistry
-    c = InstanceRegistry.load().client('159')
+    instance = ls._instance(argv)
+    argv = argv[2:] if len(argv) >= 2 and argv[0] == '--instance' else argv
+    c = InstanceRegistry.load().client(instance)
     c.timeout = 900
     pb = playbook_uuid(c)
     print('playbook uuid resolved', flush=True)
@@ -227,27 +233,7 @@ def main(argv):
                    gate_option='no action', probe_token=t, wait_index=0,
                    expect='no_action or no_hits')
     print('branch runs recorded: %d' % len(RESULTS), flush=True)
-    merge_tracked()
-
-
-def merge_tracked():
-    """Rewrite the branch rows of docs/live-record.json from the local run log (no timestamps)."""
-    tracked = ls.TRACKED
-    rows = json.loads(tracked.read_text()) if tracked.exists() else []
-    rows = [r for r in rows if not str(r.get('op', '')).startswith('playbook:')]
-    runs = json.loads(LOCAL.read_text()) if LOCAL.exists() else []
-    for rec in runs:
-        rows.append({'op': 'playbook:' + PLAYBOOK_NAME, 'version': ls.VERSION,
-                     'status': rec['status'], 'ref': 'run %s' % rec['run_pk'],
-                     'outcome': 'branch %s: %s' % (rec['branch'], rec['outcome'])})
-    for r in rows:
-        r['outcome'] = ls._sanitise(str(r.get('outcome', '')))
-    tracked.write_text(json.dumps(rows, indent=2) + '\n')
-    print('tracked rows: %d' % len(rows), flush=True)
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--merge']:
-        merge_tracked()
-    else:
-        main(sys.argv[1:])
+    main(sys.argv[1:])
