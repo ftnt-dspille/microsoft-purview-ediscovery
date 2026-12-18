@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.0.2
+
+- Sample playbook collection "Sample - Microsoft Purview eDiscovery" (playbooks/playbooks.yaml, compiled to playbooks/playbooks.json): nine use-case jobs that chain the connector's 38 operations. Open a case with custodians and a hold; estimate a search and stage it to a review set; export behind an analyst approval; permanent purge behind an approval with a residual check; release a custodian and close the case; reopen, reactivate, update and delete a search; delete a closed case; attach mailbox, OneDrive, SharePoint and non-custodial sources; a read-only inventory. Each refuses missing input, duplicates, unknown cases and declined gates, and reads back what it changed.
+- Docs: docs/use-cases.md (operation coverage matrix) and the per-operation permission table in README.md.
+
 ## 2.0.1
 
 - New operation Residual Copies: after a purge, counts the mail copies a search's content query still matches in each custodian's mail folders (Graph messages search, ConsistencyLevel eventual; needs Mail.Read with admin consent). Copies a purge moved to Recoverable Items are not counted.
