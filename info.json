@@ -1,7 +1,7 @@
 {
   "name": "microsoft-purview-ediscovery-v2",
   "label": "Microsoft Purview eDiscovery v2",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Microsoft Purview eDiscovery (Premium) connector on the Microsoft Graph v1.0 security namespace. Manage the full case workflow from playbooks: create, inspect, close, reopen and delete eDiscovery cases; add custodians one at a time or as a comma-separated batch (with per-address results) with their mailboxes, OneDrives and SharePoint sites; hold and release custodians and non-custodial data sources; create and edit KQL searches; run estimate statistics and read the indexed and unindexed counts and sizes, waiting for an estimate to finish before the numbers are read; wait for any long-running case operation to reach a terminal status; add search results to review sets; export results with file download metadata; and purge mailbox items or Teams messages matched by a search. Authentication is application-only (client credentials) through MSAL with a client secret; the app registration needs eDiscovery.Read.All or eDiscovery.ReadWrite.All with admin consent, and per Microsoft documentation the eDiscovery APIs with application permissions require an organization that is licensed for the relevant Microsoft Purview subscription.",
   "publisher": "Fortinet",
   "category": "Investigation",

@@ -94,17 +94,80 @@ China clouds are mapped).
 
 ## Configuration
 
-| Field | Type | Notes |
-|---|---|---|
-| Tenant ID | text | Entra ID tenant (directory) ID or domain |
-| Client ID | text | Application (client) ID |
-| Client Secret | password | Client secret of the app registration |
-| Graph Host | text | Default `https://graph.microsoft.com`; national clouds use their own |
-| Authority Host | text | Default `https://login.microsoftonline.com`; empty derives it from the Graph host |
-| Verify SSL | checkbox | Default on |
-| Request Timeout (seconds) | text | Default 60, applied to token and Graph calls |
+| Field | Type | Where to find it (Microsoft Entra admin center) | Notes |
+|---|---|---|---|
+| Tenant ID | text | Entra ID > Overview > Tenant ID | Directory ID or the primary domain |
+| Client ID | text | Entra ID > App registrations > your app > Overview > Application (client) ID | |
+| Client Secret | password | App registration > Certificates & secrets > Client secrets > Value (copy when created) | Store it only in the connector configuration |
+| Graph Host | text | fixed value in the commercial cloud | Default `https://graph.microsoft.com`; national clouds use their own |
+| Authority Host | text | fixed value in the commercial cloud | Default `https://login.microsoftonline.com`; empty derives it from the Graph host |
+| Verify SSL | checkbox | not in the portal | Default on. Keep it on; see "Lab networks" below |
+| Request Timeout (seconds) | text | not in the portal | Default 60, applied to token and Graph calls |
 
 Health Check acquires a token and reads one page of eDiscovery cases.
+
+## Permissions per operation
+
+Every operation calls one Microsoft Graph v1.0 endpoint under
+`/v1.0/security/cases/ediscoveryCases`, all with application permissions that the
+admin consents to. Grant **eDiscovery.ReadWrite.All** if the playbooks write
+(they do), or **eDiscovery.Read.All** for a read-only connector.
+
+Setup also needs the Exchange Online RBAC grant: the app's service principal in the
+**eDiscovery Manager** role group, and `Add-eDiscoveryCaseAdmin` for a human who
+must see the cases. Without the role group the cases are created but not visible
+to people. That grant applies to every operation below and is not repeated per row.
+
+| Operation | Kind | Graph application permission | Also needed | Basis |
+|---|---|---|---|---|
+| Health Check | read | eDiscovery.Read.All | | connector-level grant (README) |
+| List Cases | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Create Case | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Get Case | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Close Case | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Reopen Case | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Delete Case | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Create Custodian | write | eDiscovery.ReadWrite.All | | inferred; also applies hold when asked |
+| Create Custodians | write | eDiscovery.ReadWrite.All | | inferred; reads the case custodians first |
+| List Custodians | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Get Custodian | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Release Custodian | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Activate Custodian | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Apply Hold | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Remove Hold | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Create Custodian User Source | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Create Custodian Site Source | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| List Custodian User Sources | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| List Custodian Site Sources | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Create Non-Custodial Data Source | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| List Non-Custodial Data Sources | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Create Search | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Update Search | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| List Searches | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Get Search | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Delete Search | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Run Estimate Statistics | write (starts an estimate operation) | eDiscovery.ReadWrite.All | | inferred from the action endpoint |
+| Get Search Statistics | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Wait For Search Statistics | write when the search has no estimate yet (starts one), otherwise read | eDiscovery.ReadWrite.All | | inferred from the code path |
+| Residual Copies | read | eDiscovery.Read.All plus a mailbox read permission: Mail.Read or Mail.ReadWrite (application) | Exchange ApplicationAccessPolicy, if the tenant uses one | inferred from `GET /users/{id}/messages` (operations.py, residual_copies) |
+| Wait For Operation | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| List Case Operations | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Create Review Set | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| List Review Sets | read | eDiscovery.Read.All | | inferred (endpoint, method) |
+| Add To Review Set | write | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Export Result | write (starts an export; the download is then readable) | eDiscovery.ReadWrite.All | | inferred (endpoint, method) |
+| Purge Data | write, destructive | eDiscovery.ReadWrite.All | | inferred; purge uses the same grant, so treat ReadWrite as purge rights |
+| Execute API Request | read for GET, write for POST, PATCH, DELETE | eDiscovery.Read.All for GET; eDiscovery.ReadWrite.All for the others | | inferred from the method list |
+
+The read and write split is the connector's own. The README names
+eDiscovery.Read.All and eDiscovery.ReadWrite.All as the connector-level grants. Each row's
+mapping to one of them comes from the endpoint and its method, so every row is inferred
+until a live 403 or a vendor table confirms it. No live 403 has been recorded for this
+connector yet. When one is, record the permission that fixed it in the table.
+
+Live check, lab tenant (2.0.2): the app registration returns Graph 200 on the case
+list with eDiscovery.ReadWrite.All and eDiscovery.Read.All consented. The
+licence and role-group grants are not checked by that call.
 
 ## Notes for playbooks
 
@@ -133,6 +196,27 @@ Health Check acquires a token and reads one page of eDiscovery cases.
 - Gate branches and the create-then-act chain stay in scripts that `live.yaml` lists as not live-testable:
   `tools/purview_branches.py --instance <alias>` (analyst gate answered by label) and
   `tools/purview_sweep.py --instance <alias>` (create, act, delete chains; local record only).
+
+## Sample playbooks
+
+The collection "Sample - Microsoft Purview eDiscovery" ships in `playbooks/`
+(source `playbooks/playbooks.yaml`, compiled to `playbooks/playbooks.json`). Nine
+use-case jobs chain the 38 operations. Each refuses missing input, duplicates, unknown
+cases and declined gates, reads back what it changed, and ends with a plain-language
+`summary`. The purge, delete and close steps sit behind an analyst gate. The use-case
+descriptions, the operation coverage matrix and the proof status are in
+`docs/use-cases.md`.
+
+Status: the playbooks are validated offline (wiring, reachability and the 38-operation coverage),
+not yet proven on a live box. See the proof status in `docs/use-cases.md`.
+
+## Lab networks
+
+Some lab networks re-sign Microsoft's certificates with a private CA. Then the
+connector's token call fails with a certificate verification error. Add that CA to the
+trust the box uses for outbound HTTPS. Turning Verify SSL off sends the client secret over
+an unverified connection, so use it only for a short test, never in a configuration that
+holds a real secret.
 
 ## Tests
 
