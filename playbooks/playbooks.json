@@ -30,7 +30,7 @@
             "other_emails"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/c45cb394-9f94-5a44-8902-eeb284925f86",
@@ -670,7 +670,7 @@
             "review_set_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9553eb9d-b1c4-5cb3-a680-48036d2f698f",
@@ -1277,7 +1277,7 @@
               "name": "Summarize Search",
               "description": null,
               "arguments": {
-                "summary": "{%- set s = vars.steps.Read_Statistics.data.lastEstimateStatistics -%}\n{%- set listed = vars.steps.Read_Review_Sets.data['items'] | selectattr('displayName', 'equalto', vars.review_set_name) | list -%}\nSearch '{{ vars.search_name }}' in case '{{ vars.steps.Read_Case.data.displayName }}': estimate {{ 'finished' }}.\nIndexed items: {{ s.indexedItemCount | default('n/a') }} ({{ s.indexedItemsSize | default('n/a') }} bytes); unindexed items: {{ s.unindexedItemCount | default('n/a') }}.\nMailboxes with hits: {{ s.mailboxCount | default('n/a') }}; sites with hits: {{ s.siteCount | default('n/a') }}.\nReview set '{{ vars.review_set_name }}' {{ 'exists in the case (read back)' if listed | length > 0 else 'was NOT found in the read-back list; check the case' }}.\nAdd to review set: {{ vars.steps.Wait_For_Add.data.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\n"
+                "summary": "{%- set s = vars.steps.Read_Statistics.data.lastEstimateStatistics -%}\n{%- set listed = vars.steps.Read_Review_Sets.data['items'] | selectattr('displayName', 'equalto', vars.review_set_name) | list -%}\nSearch '{{ vars.search_name }}' in case '{{ vars.steps.Read_Case.data.displayName }}': estimate {{ 'finished' }}.\nIndexed items: {{ s.indexedItemCount | default('n/a') }} ({{ s.indexedItemsSize | default('n/a') }} bytes); unindexed items: {{ s.unindexedItemCount | default('n/a') }}.\nMailboxes with hits: {{ s.mailboxCount | default('n/a') }}; sites with hits: {{ s.siteCount | default('n/a') }}.\nReview set '{{ vars.review_set_name }}' {{ 'exists in the case (read back)' if listed | length > 0 else 'was NOT found in the read-back list; check the case' }}.\nAdd to review set: {{ vars.steps.Wait_For_Add.data.operation.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\n"
               },
               "status": null,
               "top": "2330",
@@ -1638,7 +1638,7 @@
             "description"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/aa0c6320-1fdb-5f3d-8f7c-1f7ba77c9152",
@@ -2141,7 +2141,7 @@
               "name": "Summarize Export",
               "description": null,
               "arguments": {
-                "summary": "{%- set w = vars.steps.Wait_For_Export.data -%}\n{%- set files = (w.exportFileMetadata | default([], true)) if w is mapping else [] -%}\n{%- set ops = vars.steps.Read_Case_Operations.data['items'] | default([], true) -%}\n{%- set mine = ops | selectattr('id', 'equalto', vars.steps.Export_Result.data.id) | list -%}\nExport '{{ vars.export_name }}' ({{ vars.export_format }}) from search '{{ vars.steps.Read_Search.data.displayName }}'.\nExport operation {{ vars.steps.Export_Result.data.id }}: {{ w.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\nCase operations read back: {% if mine | length > 0 %}the export is listed ({{ mine[0].status }}).{% else %}the export is NOT in the read-back list yet.{% endif %}\nFiles: {% if files | length == 0 %}no export file metadata yet; check the export in Purview.{% else %}{% for f in files %}{{ f.fileName }} ({{ f.size }} bytes); {% endfor %}{% endif %}\nThe download link is in this step's OUTPUT and expires; it is not copied here.\n"
+                "summary": "{%- set w = vars.steps.Wait_For_Export.data.operation if (vars.steps.Wait_For_Export.data is mapping) else none -%}\n{%- set files = (w.exportFileMetadata | default([], true)) if w is mapping else [] -%}\n{%- set ops = vars.steps.Read_Case_Operations.data['items'] | default([], true) -%}\n{%- set mine = ops | selectattr('id', 'equalto', vars.steps.Export_Result.data.id) | list -%}\nExport '{{ vars.export_name }}' ({{ vars.export_format }}) from search '{{ vars.steps.Read_Search.data.displayName }}'.\nExport operation {{ vars.steps.Export_Result.data.id }}: {{ w.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\nCase operations read back: {% if mine | length > 0 %}the export is listed ({{ mine[0].status }}).{% else %}the export is NOT in the read-back list yet.{% endif %}\nFiles: {% if files | length == 0 %}no export file metadata yet; check the export in Purview.{% else %}{% for f in files %}{{ f.fileName }} ({{ f.size }} bytes); {% endfor %}{% endif %}\nThe download link is in this step's OUTPUT and expires; it is not copied here.\n"
               },
               "status": null,
               "top": "1550",
@@ -2399,7 +2399,7 @@
             "search_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/39389443-4f73-5970-a60e-1330c2c0a84e",
@@ -2803,7 +2803,7 @@
               "name": "Summarize Purge",
               "description": null,
               "arguments": {
-                "summary": "{%- set ops = vars.steps.Read_Case_Operations.data['items'] | default([], true) -%}\n{%- set mine = ops | selectattr('id', 'equalto', vars.steps.Purge_Data.data.id) | list -%}\nPermanent purge of mailbox items matched by search {{ vars.search_id }} (operation {{ vars.steps.Purge_Data.data.id }}).\nOperation status: {{ vars.steps.Wait_For_Purge.data.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\nResidual copies before: {{ vars.steps.Residual_Before.data.residual_total }}. After: {{ vars.steps.Residual_After.data.residual_total | default('not read, the after-check reported an error', true) }}.\nCase operations read back: {{ 'the purge is listed (' ~ mine[0].status ~ ')' if mine | length > 0 else 'the purge is NOT in the read-back list yet' }}.\nRecoverable Items are not counted by the residual check; check them separately if that matters.\n"
+                "summary": "{%- set ops = vars.steps.Read_Case_Operations.data['items'] | default([], true) -%}\n{%- set mine = ops | selectattr('id', 'equalto', vars.steps.Purge_Data.data.id) | list -%}\nPermanent purge of mailbox items matched by search {{ vars.search_id }} (operation {{ vars.steps.Purge_Data.data.id }}).\nOperation status: {{ vars.steps.Wait_For_Purge.data.operation.status | default('not confirmed, the wait step reported an error; check the case operations', true) }}.\nResidual copies before: {{ vars.steps.Residual_Before.data.residual_total }}. After: {{ vars.steps.Residual_After.data.residual_total | default('not read, the after-check reported an error', true) }}.\nCase operations read back: {{ 'the purge is listed (' ~ mine[0].status ~ ')' if mine | length > 0 else 'the purge is NOT in the read-back list yet' }}.\nRecoverable Items are not counted by the residual check; check them separately if that matters.\n"
               },
               "status": null,
               "top": "1420",
@@ -3052,7 +3052,7 @@
             "close_case"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/dfe037d6-a48d-5a6f-9d6b-b9fd9a913868",
@@ -3790,7 +3790,7 @@
             "delete_search"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/ec9280e4-fd87-5769-80fd-ecf4112cfe66",
@@ -4176,8 +4176,8 @@
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/4b855f98-7e54-5f65-af91-4d57696c3501",
-                    "step_name": "Read Searches"
+                    "step_iri": "/api/3/workflow_steps/3424eed2-7d0f-51bb-b1dd-7b5a6de2f52b",
+                    "step_name": "Delete Search Check"
                   }
                 ]
               },
@@ -4251,7 +4251,7 @@
               },
               "status": null,
               "top": "1680",
-              "left": "1560",
+              "left": "1900",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
               "uuid": "3424eed2-7d0f-51bb-b1dd-7b5a6de2f52b"
@@ -4323,7 +4323,7 @@
               },
               "status": null,
               "top": "1810",
-              "left": "1560",
+              "left": "1900",
               "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
               "group": null,
               "uuid": "f598e680-5121-5f91-8ab4-aede7d26aa46"
@@ -4338,11 +4338,12 @@
                 "params": {
                   "case_id": "{{ vars.case_id }}",
                   "search_id": "{{ vars.search_id }}"
-                }
+                },
+                "ignore_errors": true
               },
               "status": null,
               "top": "1940",
-              "left": "1560",
+              "left": "1900",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
               "uuid": "dd9451d9-d3ff-59e8-b6cf-edb21c130d45"
@@ -4361,7 +4362,7 @@
               },
               "status": null,
               "top": "2070",
-              "left": "1900",
+              "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
               "uuid": "4b855f98-7e54-5f65-af91-4d57696c3501"
@@ -4371,11 +4372,11 @@
               "name": "Summarize Housekeeping",
               "description": null,
               "arguments": {
-                "summary": "Case '{{ vars.steps.Read_Case.data.displayName }}': status before {{ vars.steps.Read_Case.data.status }}; {{ 'reopened by this job' if vars.steps.Read_Case.data.status == 'closed' else 'already open, not reopened' }}.\nCustodian {{ vars.custodian_id if vars.custodian_id | length > 0 else 'not given' }}: {{ 'activate requested' if vars.custodian_id | length > 0 else 'nothing to reactivate' }}.\nSearch {{ vars.search_id if vars.search_id | length > 0 else 'not given' }}: {{ 'renamed to ' ~ vars.new_search_name if vars.new_search_name | length > 0 and vars.search_id | length > 0 else 'not renamed' }}{{ ', deleted after analyst approval' if vars.delete_search and vars.search_id | length > 0 and vars.steps.Delete_Search is defined else '' }}.\nSearches in the case now: {{ vars.steps.Read_Searches.data['items'] | length if vars.steps.Read_Searches.data is defined and vars.steps.Read_Searches.data is not none else 'not read, check the case in Purview' }}.\n"
+                "summary": "Case '{{ vars.steps.Read_Case.data.displayName }}': status before {{ vars.steps.Read_Case.data.status }}; {{ 'reopened by this job' if vars.steps.Read_Case.data.status == 'closed' else 'already open, not reopened' }}.\nCustodian {{ vars.custodian_id if vars.custodian_id | length > 0 else 'not given' }}: {{ 'activate requested' if vars.custodian_id | length > 0 else 'nothing to reactivate' }}.\nSearch {{ vars.search_id if vars.search_id | length > 0 else 'not given' }}: {{ 'renamed to ' ~ vars.new_search_name if vars.new_search_name | length > 0 and vars.search_id | length > 0 else 'not renamed' }}{{ (', deleted after analyst approval (read back: gone)' if (vars.steps.Read_Searches.data is defined and vars.steps.Read_Searches.data is not none and (vars.steps.Read_Searches.data['items'] | selectattr('id', 'equalto', vars.search_id) | list | length == 0)) else ', delete asked for but the search is still listed (kept; or Purview refused the delete, as it does for a search already committed to a review set or an export; or the read-back failed)') if vars.delete_search and vars.search_id | length > 0 else '' }}.\nSearches in the case now: {{ vars.steps.Read_Searches.data['items'] | length if vars.steps.Read_Searches.data is defined and vars.steps.Read_Searches.data is not none else 'not read, check the case in Purview' }}.\n"
               },
               "status": null,
               "top": "2200",
-              "left": "1900",
+              "left": "2240",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
               "uuid": "a88cf24a-2339-57be-95ec-6249e61ab9be"
@@ -4566,13 +4567,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Rename Search Check -> Read Searches",
-              "targetStep": "/api/3/workflow_steps/4b855f98-7e54-5f65-af91-4d57696c3501",
+              "name": "Rename Search Check -> Delete Search Check",
+              "targetStep": "/api/3/workflow_steps/3424eed2-7d0f-51bb-b1dd-7b5a6de2f52b",
               "sourceStep": "/api/3/workflow_steps/d2695391-19ff-5c53-8b19-a3f357db5334",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "36008226-1693-5f8f-8154-8298a751475d"
+              "uuid": "0cc01acd-bc64-5315-b86c-c5a8164ab0c1"
             },
             {
               "@type": "WorkflowRoute",
@@ -4688,7 +4689,7 @@
             "case_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/59d482e5-3c51-52c8-98c6-0b7b1d43937c",
@@ -5251,7 +5252,7 @@
             "noncustodial_site_url"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4bfa43b4-45d2-5fd3-91f0-b9e904eb8901",
@@ -5627,8 +5628,8 @@
                   {
                     "option": "site source given",
                     "condition": "{{ vars.site_web_url | length > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/a20b1d08-cf83-5540-b57c-9560e4c3e7e5",
-                    "step_name": "Create Site Source"
+                    "step_iri": "/api/3/workflow_steps/9d257ef0-9fbe-595f-8f27-4bd7ba750802",
+                    "step_name": "Read Site Sources"
                   },
                   {
                     "option": "Else",
@@ -5647,6 +5648,53 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Read Site Sources",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-purview-ediscovery-v2",
+                "operation": "list_custodian_site_sources",
+                "params": {
+                  "case_id": "{{ vars.case_id }}",
+                  "custodian_id": "{{ vars.custodian_id }}"
+                },
+                "ignore_errors": true
+              },
+              "status": null,
+              "top": "1290",
+              "left": "1560",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9d257ef0-9fbe-595f-8f27-4bd7ba750802"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Site Source Gate",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "site source not yet attached",
+                    "condition": "{{ vars.steps.Read_Site_Sources.data is not defined or vars.steps.Read_Site_Sources.data is none or (vars.steps.Read_Site_Sources.data['items'] | selectattr('site', 'defined') | map(attribute='site') | selectattr('webUrl', 'defined') | map(attribute='webUrl') | map('lower') | map('trim', '/') | list | select('equalto', (vars.site_web_url | lower | trim('/'))) | list | length == 0) }}",
+                    "step_iri": "/api/3/workflow_steps/a20b1d08-cf83-5540-b57c-9560e4c3e7e5",
+                    "step_name": "Create Site Source"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/585594d7-b0d6-52c4-bfa1-7274f1cad46f",
+                    "step_name": "Noncustodial Check"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1420",
+              "left": "1560",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "4f37e5da-8596-512a-ae6e-2ecd99042c7b"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Create Site Source",
               "description": null,
               "arguments": {
@@ -5659,7 +5707,7 @@
                 }
               },
               "status": null,
-              "top": "1290",
+              "top": "1550",
               "left": "1560",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5686,7 +5734,7 @@
                 ]
               },
               "status": null,
-              "top": "1420",
+              "top": "1680",
               "left": "1900",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -5706,7 +5754,7 @@
                 }
               },
               "status": null,
-              "top": "1550",
+              "top": "1810",
               "left": "1900",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5726,7 +5774,7 @@
                 "ignore_errors": true
               },
               "status": null,
-              "top": "1680",
+              "top": "1940",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5746,7 +5794,7 @@
                 "ignore_errors": true
               },
               "status": null,
-              "top": "1810",
+              "top": "2070",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5765,7 +5813,7 @@
                 "ignore_errors": true
               },
               "status": null,
-              "top": "1940",
+              "top": "2200",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5776,10 +5824,10 @@
               "name": "Summarize Sources",
               "description": null,
               "arguments": {
-                "summary": "Custodian {{ vars.steps.Read_Custodian.data.email | default(vars.custodian_id, true) }} in case {{ vars.case_id }}.\nUser source ({{ vars.user_email if vars.user_email | length > 0 else 'not given' }}): {{ 'added' if vars.steps.Create_User_Source is defined else ('already attached' if vars.user_email | length > 0 else 'not given') }}.\nSite source ({{ vars.site_web_url if vars.site_web_url | length > 0 else 'not given' }}): {{ 'added' if vars.steps.Create_Site_Source is defined else 'not given' }}.\nNon-custodial site ({{ vars.noncustodial_site_url if vars.noncustodial_site_url | length > 0 else 'not given' }}): {{ 'added with hold' if vars.steps.Create_Noncustodial_Source is defined else 'not given' }}.\nRead back: {{ vars.steps.Read_Back_Sources.data['items'] | length if vars.steps.Read_Back_Sources.data is defined and vars.steps.Read_Back_Sources.data is not none else 'user sources not read' }} user source(s), {{ vars.steps.Read_Back_Site_Sources.data['items'] | length if vars.steps.Read_Back_Site_Sources.data is defined and vars.steps.Read_Back_Site_Sources.data is not none else 'site sources not read' }} site source(s), {{ vars.steps.Read_Back_Noncustodial.data['items'] | length if vars.steps.Read_Back_Noncustodial.data is defined and vars.steps.Read_Back_Noncustodial.data is not none else 'non-custodial sources not read' }} non-custodial source(s) in the case.\n"
+                "summary": "Custodian {{ vars.steps.Read_Custodian.data.email | default(vars.custodian_id, true) }} in case {{ vars.case_id }}.\nUser source ({{ vars.user_email if vars.user_email | length > 0 else 'not given' }}): {{ 'added' if (vars.steps.Create_User_Source.data is defined and vars.steps.Create_User_Source.data is not none) else ('already attached' if vars.user_email | length > 0 else 'not given') }}.\nSite source ({{ vars.site_web_url if vars.site_web_url | length > 0 else 'not given' }}): {{ 'added' if (vars.steps.Create_Site_Source.data is defined and vars.steps.Create_Site_Source.data is not none) else ('already attached' if vars.site_web_url | length > 0 else 'not given') }}.\nNon-custodial site ({{ vars.noncustodial_site_url if vars.noncustodial_site_url | length > 0 else 'not given' }}): {{ 'added with hold' if (vars.steps.Create_Noncustodial_Source.data is defined and vars.steps.Create_Noncustodial_Source.data is not none) else 'not given' }}.\nRead back: {{ vars.steps.Read_Back_Sources.data['items'] | length if vars.steps.Read_Back_Sources.data is defined and vars.steps.Read_Back_Sources.data is not none else 'user sources not read' }} user source(s), {{ vars.steps.Read_Back_Site_Sources.data['items'] | length if vars.steps.Read_Back_Site_Sources.data is defined and vars.steps.Read_Back_Site_Sources.data is not none else 'site sources not read' }} site source(s), {{ vars.steps.Read_Back_Noncustodial.data['items'] | length if vars.steps.Read_Back_Noncustodial.data is defined and vars.steps.Read_Back_Noncustodial.data is not none else 'non-custodial sources not read' }} non-custodial source(s) in the case.\n"
               },
               "status": null,
-              "top": "2070",
+              "top": "2330",
               "left": "2240",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -5801,7 +5849,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "2200",
+              "top": "2460",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -5961,13 +6009,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Site Source Check -> Create Site Source",
-              "targetStep": "/api/3/workflow_steps/a20b1d08-cf83-5540-b57c-9560e4c3e7e5",
+              "name": "Site Source Check -> Read Site Sources",
+              "targetStep": "/api/3/workflow_steps/9d257ef0-9fbe-595f-8f27-4bd7ba750802",
               "sourceStep": "/api/3/workflow_steps/fbbdd7d3-b095-5f54-997b-aa60e3ae5f1a",
               "label": "site source given",
               "isExecuted": false,
               "group": null,
-              "uuid": "e0046dd7-25e2-55da-95e2-3f5ab207a5e0"
+              "uuid": "6c97b507-e2ad-57fc-8112-6a95765f7541"
             },
             {
               "@type": "WorkflowRoute",
@@ -5978,6 +6026,36 @@
               "isExecuted": false,
               "group": null,
               "uuid": "eb331317-55e1-5fc3-960d-9b42c0471e41"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Read Site Sources -> Site Source Gate",
+              "targetStep": "/api/3/workflow_steps/4f37e5da-8596-512a-ae6e-2ecd99042c7b",
+              "sourceStep": "/api/3/workflow_steps/9d257ef0-9fbe-595f-8f27-4bd7ba750802",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5b3f86b9-4bae-568c-9c4f-26305203a5a7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Site Source Gate -> Create Site Source",
+              "targetStep": "/api/3/workflow_steps/a20b1d08-cf83-5540-b57c-9560e4c3e7e5",
+              "sourceStep": "/api/3/workflow_steps/4f37e5da-8596-512a-ae6e-2ecd99042c7b",
+              "label": "site source not yet attached",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8fa6e6eb-d982-5043-9817-f6a2d45940e6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Site Source Gate -> Noncustodial Check",
+              "targetStep": "/api/3/workflow_steps/585594d7-b0d6-52c4-bfa1-7274f1cad46f",
+              "sourceStep": "/api/3/workflow_steps/4f37e5da-8596-512a-ae6e-2ecd99042c7b",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d8924b0b-4015-598f-a11f-80eaebe7b4b2"
             },
             {
               "@type": "WorkflowRoute",
@@ -6084,7 +6162,7 @@
             "api_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1797598050,
+          "lastModifyDate": 1797715596,
           "collection": "/api/3/workflow_collections/d2cd03d9-433f-516d-97e7-e2abdfdebb73",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/8ea7f99f-30ae-53cf-bdf1-56a63f7f048b",
@@ -6386,7 +6464,7 @@
               "name": "Summarize Inventory",
               "description": null,
               "arguments": {
-                "summary": "Health check: {{ 'passed' if vars.steps.Health_Check.data is defined and vars.steps.Health_Check.data is not none else 'failed (see the step error)' }}.\nActive cases: {{ vars.steps.List_Active_Cases.data['items'] | length if vars.steps.List_Active_Cases.data is defined and vars.steps.List_Active_Cases.data is not none else 'not read' }}.\n{%- if vars.case_id | length > 0 %}\nCase {{ vars.case_id }}: {{ vars.steps.List_Case_Operations.data['items'] | length if vars.steps.List_Case_Operations.data is defined and vars.steps.List_Case_Operations.data is not none else 'operations not read' }} operation(s); {{ vars.steps.List_Review_Sets.data['items'] | length if vars.steps.List_Review_Sets.data is defined and vars.steps.List_Review_Sets.data is not none else 'review sets not read' }} review set(s).\n{%- endif %}\n{%- if vars.api_path | length > 0 %}\nGraph read {{ vars.api_path }}: {{ 'returned ' ~ (vars.steps.Raw_Read.data.status | default('no status', true)) if vars.steps.Raw_Read.data is defined and vars.steps.Raw_Read.data is not none else 'refused or failed (see the step error)' }}.\n{%- endif %}\n"
+                "summary": "Health check: {{ 'passed' if vars.steps.Health_Check.data is defined and vars.steps.Health_Check.data is not none else 'failed (see the step error)' }}.\nActive cases: {{ vars.steps.List_Active_Cases.data['items'] | length if vars.steps.List_Active_Cases.data is defined and vars.steps.List_Active_Cases.data is not none else 'not read' }}.\n{%- if vars.case_id | length > 0 %}\nCase {{ vars.case_id }}: {{ vars.steps.List_Case_Operations.data['items'] | length if vars.steps.List_Case_Operations.data is defined and vars.steps.List_Case_Operations.data is not none else 'operations not read' }} operation(s); {{ vars.steps.List_Review_Sets.data['items'] | length if vars.steps.List_Review_Sets.data is defined and vars.steps.List_Review_Sets.data is not none else 'review sets not read' }} review set(s).\n{%- endif %}\n{%- if vars.api_path | length > 0 %}\nGraph read {{ vars.api_path }}: {{ 'returned ' ~ (vars.steps.Raw_Read.data.status_code | default('no status', true)) if vars.steps.Raw_Read.data is defined and vars.steps.Raw_Read.data is not none else 'refused or failed (see the step error)' }}.\n{%- endif %}\n"
               },
               "status": null,
               "top": "1420",

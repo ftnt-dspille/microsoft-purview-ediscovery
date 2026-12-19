@@ -11,10 +11,15 @@ Live-tested: the connector's own live harness (version 2.0.1) ran all 38 operati
 Microsoft 365 test tenant, and the purge branches ran there, including the permanent immediate purge
 (see the connector description). That harness does not run these playbooks.
 
-Not live-tested: the nine playbooks in this collection (version 2.0.2). They are validated
-offline: the fsrpb wiring check, every step reachable from its trigger, every `next` target defined,
-and the 38-operation coverage below. A playbook run on a FortiSOAR box and the vendor-side pictures
-from the Purview portal are still to be taken. Until then, nothing here is proven end to end.
+Live-tested on 2.0.2: eight of the nine playbooks ran on a FortiSOAR box against a test tenant, as one lifecycle on a
+scratch case (open with custodian and hold, sources, estimate and stage, export, close, reopen, delete case) plus the
+read-only inventory; the case was deleted at the end. The run found and fixed five playbook faults (wait-step result read at
+the wrong depth, a duplicate site source failing the job, the search delete never offered without a new name, a refused delete
+failing the job, summaries claiming work for steps that did not run).
+
+Not proven: the permanent purge job (it deletes mailbox items), every Decline or Keep gate answer, search name already taken,
+estimate with zero hits, the non-custodial site source, the OneDrive source and the other-custodian input. The vendor-side
+pictures from the Purview portal are still to be taken.
 
 Soft (recoverable) purge is not proven. Every soft purge in the lab left a residual copy, so the
 purge job uses only the permanent immediate purge.
