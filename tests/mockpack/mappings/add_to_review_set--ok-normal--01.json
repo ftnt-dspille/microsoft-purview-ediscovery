@@ -1,0 +1,40 @@
+{
+ "name": "add_to_review_set ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/reviewSets/49ebd105-6bca-526f-aaeb-69b9cd76d353/addToReviewSet"
+ },
+ "response": {
+  "status": 202,
+  "headers": {
+   "location": "https://{{ request.headers.host }}/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('2bad0b5ccd995c1a855f250d7f52fc76')",
+   "request-id": "33382356-2142-5f7c-a040-6b45ca6d112a",
+   "client-request-id": "33382356-2142-5f7c-a040-6b45ca6d112a"
+  },
+  "transformers": [
+   "response-template"
+  ]
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "add_to_review_set",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"search\": {\"id\": \"92dc2930-78d3-5324-831e-7e8b94e4e077\"}}"
+   }
+  }
+ },
+ "scenarioName": "add_to_review_set--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

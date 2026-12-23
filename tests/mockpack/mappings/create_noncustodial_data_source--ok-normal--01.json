@@ -1,0 +1,49 @@
+{
+  "name": "create_noncustodial_data_source ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/noncustodialDataSources"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://nam1.graphservice.ediscovery.svc.cloud.microsoft/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/noncustodialDataSources('57ffddffa3085f3f891d4af1be27fb05')",
+      "request-id": "9c40012b-47c4-5dda-83e3-514dd533dd09",
+      "client-request-id": "9c40012b-47c4-5dda-83e3-514dd533dd09",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/noncustodialDataSources/$entity",
+      "status": "active",
+      "holdStatus": "unknownFutureValue",
+      "createdDateTime": "1970-01-01T16:08:22.3747942Z",
+      "lastModifiedDateTime": "1970-01-01T16:08:22.3747942Z",
+      "releasedDateTime": "1970-01-01T00:00:00Z",
+      "id": "57ffddffa3085f3f891d4af1be27fb05",
+      "displayName": "User Three-example"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_noncustodial_data_source",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"dataSource\": {\"@odata.type\": \"microsoft.graph.security.userSource\", \"email\": \"user-ffc990dd@example.com\"}}"
+      }
+    }
+  },
+  "scenarioName": "create_noncustodial_data_source--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

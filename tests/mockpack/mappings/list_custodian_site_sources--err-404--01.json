@@ -1,0 +1,47 @@
+{
+  "name": "list_custodian_site_sources err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/custodians/00000000-0000-0000-0000-000000000000/siteSources"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "2492c0c8-c7bd-540a-a048-e1e5a96cf3b8",
+      "client-request-id": "2492c0c8-c7bd-540a-a048-e1e5a96cf3b8"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:22",
+          "request-id": "2492c0c8-c7bd-540a-a048-e1e5a96cf3b8",
+          "client-request-id": "2492c0c8-c7bd-540a-a048-e1e5a96cf3b8"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_custodian_site_sources",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_custodian_site_sources--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

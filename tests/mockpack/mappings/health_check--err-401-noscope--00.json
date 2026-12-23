@@ -1,0 +1,64 @@
+{
+  "name": "health_check err-401-noscope step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "c03c1508-4e71-5115-938d-9225c5026d59",
+      "x-ms-request-id": "d829cef9-7789-5882-b369-0f80093b740a"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "health_check",
+      "case": "err-401-noscope",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=feae39ad-7da2-523f-84c3-555920371530&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "feae39ad-7da2-523f-84c3-555920371530",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {},
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "App registration without eDiscovery application permissions: the token carries no scopes and Graph answers 401 (not 403)",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Authentication failed (HTTP 401 Unauthorized): the access token was rejected. Check Tenant ID, Client ID and Client Secret, and that the app registration has eDiscovery permissions granted. Detail: ServiceFabricGraphAuthenticationMiddleware.ValidateToken: Invalid scopes. Scopes = []."
+        }
+      }
+    }
+  },
+  "scenarioName": "health_check--err-401-noscope",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

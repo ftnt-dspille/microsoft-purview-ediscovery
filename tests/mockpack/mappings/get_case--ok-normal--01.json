@@ -1,0 +1,68 @@
+{
+  "name": "get_case ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "46a809bd-913d-5230-8dfe-eed46ee5eefa",
+      "client-request-id": "46a809bd-913d-5230-8dfe-eed46ee5eefa",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases/$entity",
+      "description": "mockpack throwaway case",
+      "lastModifiedDateTime": "1970-01-01T16:06:43.132Z",
+      "status": "active",
+      "closedDateTime": null,
+      "externalId": "",
+      "id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+      "displayName": "mockpack-throwaway-100624",
+      "createdDateTime": "1970-01-01T16:06:43.132Z",
+      "lastModifiedBy": {
+        "user": {
+          "id": null,
+          "displayName": "example"
+        },
+        "application": {
+          "id": null,
+          "displayName": null
+        }
+      },
+      "closedBy": {
+        "user": {
+          "id": null,
+          "displayName": ""
+        },
+        "application": {
+          "id": null,
+          "displayName": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_case",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_case--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

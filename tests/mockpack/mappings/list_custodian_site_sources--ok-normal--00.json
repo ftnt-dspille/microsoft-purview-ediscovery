@@ -1,0 +1,94 @@
+{
+  "name": "list_custodian_site_sources ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "0539b7ec-5883-501c-9acb-7d96f705f386",
+      "x-ms-request-id": "b2c39a0f-b54e-5b09-b822-e2202e019320"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_custodian_site_sources",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {
+          "case_id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+          "custodian_id": "2e720066e01f54978bda5310f82de0c7"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "items": [
+            {
+              "@odata.id": "https://graph.microsoft.com/v1.0/sites/8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+              "displayName": "person-30325a3a",
+              "createdDateTime": "1970-01-01T16:07:44.6496957Z",
+              "holdStatus": "notApplied",
+              "id": "8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+              "createdBy": {
+                "user": {
+                  "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+                  "displayName": "person-b443e830",
+                  "userPrincipalName": "user-05418b96@example.com"
+                },
+                "application": {
+                  "id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+                  "displayName": "person-b443e830"
+                }
+              },
+              "site": {
+                "webUrl": "https://t2a44532c.example.com/sites/site-example-2",
+                "id": "8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+                "displayName": "person-30325a3a",
+                "createdDateTime": "1970-01-01T16:07:44.6496957Z"
+              }
+            }
+          ],
+          "count": 1,
+          "pages": 1,
+          "next_link": null
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_custodian_site_sources--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

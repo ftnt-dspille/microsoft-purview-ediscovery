@@ -1,0 +1,46 @@
+# Permissions per operation: Microsoft Purview eDiscovery v2
+
+Each row is derived from the requests this operation makes (recorded against a real tenant, see `tests/mockpack`) matched to Microsoft's published endpoint-to-permission map. Admin consent is required for application permissions.
+
+| Operation | Calls | Application permission (client credentials) | Delegated permission |
+|---|---|---|---|
+| Health Check (`health_check`) | `GET /security/cases/ediscoverycases` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Cases (`list_cases`) | `GET /security/cases/ediscoverycases` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Case (`create_case`) | `POST /security/cases/ediscoverycases` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Get Case (`get_case`) | `GET /security/cases/ediscoverycases/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Close Case (`close_case`) | `POST /security/cases/ediscoverycases/{id}/close` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Reopen Case (`reopen_case`) | `POST /security/cases/ediscoverycases/{id}/reopen` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Delete Case (`delete_case`) | `DELETE /security/cases/ediscoverycases/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Custodian (`create_custodian`) | `POST /security/cases/ediscoverycases/{id}/custodians` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Custodians (`create_custodians`) | `GET /security/cases/ediscoverycases/{id}/custodians`<br>`POST /security/cases/ediscoverycases/{id}/custodians` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Custodians (`list_custodians`) | `GET /security/cases/ediscoverycases/{id}/custodians` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Get Custodian (`get_custodian`) | `GET /security/cases/ediscoverycases/{id}/custodians/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Release Custodian (`release_custodian`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/release`<br>`GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** |
+| Activate Custodian (`activate_custodian`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/activate` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Apply Hold (`apply_hold`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/applyhold` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Remove Hold (`remove_hold`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/removehold` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Custodian User Source (`create_custodian_user_source`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/usersources` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Custodian Site Source (`create_custodian_site_source`) | `POST /security/cases/ediscoverycases/{id}/custodians/{id}/sitesources` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Custodian User Sources (`list_custodian_user_sources`) | `GET /security/cases/ediscoverycases/{id}/custodians/{id}/usersources` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Custodian Site Sources (`list_custodian_site_sources`) | `GET /security/cases/ediscoverycases/{id}/custodians/{id}/sitesources` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Non-Custodial Data Source (`create_noncustodial_data_source`) | `POST /security/cases/ediscoverycases/{id}/noncustodialdatasources` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Non-Custodial Data Sources (`list_noncustodial_data_sources`) | `GET /security/cases/ediscoverycases/{id}/noncustodialdatasources` | not in Microsoft's published permissions map: check the Microsoft Learn page for this API before granting | n/a |
+| Create Search (`create_search`) | `GET /security/cases/ediscoverycases/{id}/custodians/{id}/usersources`<br>`GET /security/cases/ediscoverycases/{id}/custodians/{id}/sitesources`<br>`POST /security/cases/ediscoverycases/{id}/searches` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Update Search (`update_search`) | `PATCH /security/cases/ediscoverycases/{id}/searches/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Searches (`list_searches`) | `GET /security/cases/ediscoverycases/{id}/searches` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Get Search (`get_search`) | `GET /security/cases/ediscoverycases/{id}/searches/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Delete Search (`delete_search`) | `DELETE /security/cases/ediscoverycases/{id}/searches/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Run Estimate Statistics (`run_estimate_statistics`) | `POST /security/cases/ediscoverycases/{id}/searches/{id}/estimatestatistics`<br>`GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** |
+| Get Search Statistics (`get_search_statistics`) | `GET /security/cases/ediscoverycases/{id}/searches/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Wait For Search Statistics (`wait_for_search_statistics`) | `GET /security/cases/ediscoverycases/{id}/searches/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Residual Copies (`residual_copies`) | `GET /security/cases/ediscoverycases/{id}/searches/{id}`<br>`GET /security/cases/ediscoverycases/{id}/custodians`<br>`GET /users/{id}/messages` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **Mail.ReadBasic.All**, **Mail.ReadWrite**, Mail.Read | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **Mail.ReadBasic**, **Mail.ReadWrite**, Mail.Read |
+| Wait For Operation (`wait_for_operation`) | `GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.ReadWrite.All** | **eDiscovery.ReadWrite.All** |
+| List Case Operations (`list_case_operations`) | `GET /security/cases/ediscoverycases/{id}/operations` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Create Review Set (`create_review_set`) | `POST /security/cases/ediscoverycases/{id}/reviewsets` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| List Review Sets (`list_review_sets`) | `GET /security/cases/ediscoverycases/{id}/reviewsets` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+| Add To Review Set (`add_to_review_set`) | `POST /security/cases/ediscoverycases/{id}/reviewsets/{id}/addtoreviewset`<br>`GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All, **eDiscovery.ReadWrite.All** |
+| Export Result (`export_result`) | `POST /security/cases/ediscoverycases/{id}/searches/{id}/exportresult`<br>`GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.ReadWrite.All** | **eDiscovery.ReadWrite.All** |
+| Purge Data (`purge_data`) | `POST /security/cases/ediscoverycases/{id}/searches/{id}/purgedata`<br>`GET /security/cases/ediscoverycases/{id}/operations/{id}` | **eDiscovery.ReadWrite.All** | **eDiscovery.ReadWrite.All** |
+| Execute API Request (`execute_api_request`) | `GET /security/cases/ediscoverycases` | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All | **eDiscovery.Read.All**, eDiscovery.ReadWrite.All |
+
+Bold permissions are the least privileged Microsoft lists for that call; any other permission listed beside it also works. Grant the narrowest set for the operations you use, then give admin consent.

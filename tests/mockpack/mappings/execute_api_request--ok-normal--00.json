@@ -1,0 +1,137 @@
+{
+  "name": "execute_api_request ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "86a76b0e-8aca-5815-a691-5932d6138766",
+      "x-ms-request-id": "c0b192fb-e00b-5008-b699-b8e290ca7008"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {
+          "method": "GET",
+          "path": "ediscoveryCases",
+          "query": "{\"$top\": 2}"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "method": "GET",
+          "path": "/v1.0/security/cases/ediscoveryCases",
+          "status_code": 200,
+          "ok": true,
+          "location": null,
+          "body": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases",
+            "@odata.count": 46,
+            "value": [
+              {
+                "description": "Scratch case, gate sweep",
+                "lastModifiedDateTime": "1970-01-01T19:18:40.69Z",
+                "status": "active",
+                "closedDateTime": null,
+                "externalId": "",
+                "id": "2cd311d8-473c-51cf-b6ff-450c21e03ce3",
+                "displayName": "person-bf75c0f7",
+                "createdDateTime": "1970-01-01T19:18:19.376Z",
+                "lastModifiedBy": {
+                  "user": {
+                    "id": null,
+                    "displayName": "person-b985c1ac"
+                  },
+                  "application": {
+                    "id": null,
+                    "displayName": null
+                  }
+                },
+                "closedBy": {
+                  "user": {
+                    "id": null,
+                    "displayName": ""
+                  },
+                  "application": {
+                    "id": null,
+                    "displayName": null
+                  }
+                }
+              },
+              {
+                "description": "Opened by the EDiscovery Multi Mailbox Search and Triage playbook for query subject:\"case-example\".",
+                "lastModifiedDateTime": "1970-01-01T20:15:30.783Z",
+                "status": "active",
+                "closedDateTime": null,
+                "externalId": "",
+                "id": "a517adb0-56be-574a-9a69-21e635e74bce",
+                "displayName": "person-29a25a2f",
+                "createdDateTime": "1970-01-01T20:15:30.783Z",
+                "lastModifiedBy": {
+                  "user": {
+                    "id": null,
+                    "displayName": "person-b443e830"
+                  },
+                  "application": {
+                    "id": null,
+                    "displayName": null
+                  }
+                },
+                "closedBy": {
+                  "user": {
+                    "id": null,
+                    "displayName": ""
+                  },
+                  "application": {
+                    "id": null,
+                    "displayName": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

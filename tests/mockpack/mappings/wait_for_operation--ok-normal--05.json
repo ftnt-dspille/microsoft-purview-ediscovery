@@ -1,0 +1,69 @@
+{
+  "name": "wait_for_operation ok-normal step 5",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/operations/a30aa4b6e50358f58efd62120e6c0f7f"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "a60e3d9f-a2cf-573c-8a0f-d08454128e94",
+      "client-request-id": "a60e3d9f-a2cf-573c-8a0f-d08454128e94",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+      "createdDateTime": "1970-01-01T16:08:58.6032988Z",
+      "completedDateTime": "1970-01-01T16:10:32.1656976Z",
+      "percentProgress": 100,
+      "status": "succeeded",
+      "action": "estimateStatistics",
+      "id": "a30aa4b6e50358f58efd62120e6c0f7f",
+      "indexedItemCount": 0,
+      "indexedItemsSize": 0,
+      "unindexedItemCount": 17,
+      "unindexedItemsSize": 285821,
+      "mailboxCount": 0,
+      "siteCount": 0,
+      "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        }
+      },
+      "reportFileMetadata": [
+        {
+          "fileName": "Reports-mockpack_throwaway_100624-mockpack_search-GenerateStatistics-2026-12-18_16-08-58.zip",
+          "size": 0,
+          "downloadUrl": "https://nam.proxyservice.ediscovery.svc.cloud.microsoft/ediscovery/api/proxy/exportaedblobFileResult(eyJQYWNrYWdpbmdKb2JJZCI6ImY0NzRjODY3YzYwMjQyYWNhODNmMWRhZGExYWRkNjNkIiwiQ2FzZUlkIjoiOGJmOGI0M2MtYjQ3Yy00MDY2LTgwMzMtNTkxZWIyYWFlODgzIiwiRmlsZU5hbWUiOiJSZXBvcnRzLW1vY2twYWNrX3Rocm93YXdheV8xMDA2MjQtbW9ja3BhY2tfc2VhcmNoLUdlbmVyYXRlU3RhdGlzdGljcy0yMDI2LTEyLTE4XzE2LTA4LTU4IiwiSXNEaXJlY3REb3dubG9hZFByb3h5IjpmYWxzZSwiRXh0ZW5zaW9uIjoiLnppcCIsIkZvbGRlclR5cGUiOiJSZXBvcnQifQ)?downloadType=Report"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wait_for_operation",
+      "case": "ok-normal",
+      "step": 5,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "wait_for_operation--ok-normal",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

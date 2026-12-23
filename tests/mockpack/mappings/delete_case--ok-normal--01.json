@@ -1,0 +1,35 @@
+{
+  "name": "delete_case ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "77d4acf4-ac1a-5c98-b5ae-d291ddc1f960",
+      "client-request-id": "77d4acf4-ac1a-5c98-b5ae-d291ddc1f960"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_case",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_case--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

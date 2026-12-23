@@ -1,0 +1,70 @@
+{
+  "name": "purge_data err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "70cf581d-9ddc-5603-b852-15578ef03588",
+      "x-ms-request-id": "921414dc-efcc-5561-8069-4093cc1281da"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'accf5738-e026-56c9-a18d-57cc12d2e2b0'. Trace ID: 921414dc-efcc-5561-8069-4093cc1281da Correlation ID: 70cf581d-9ddc-5603-b852-15578ef03588 Timestamp: 1970-01-01 16:13:04Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 16:13:04Z",
+      "trace_id": "921414dc-efcc-5561-8069-4093cc1281da",
+      "correlation_id": "70cf581d-9ddc-5603-b852-15578ef03588",
+      "error_uri": "https://login.microsoftonline.com/error?code=7000215"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "purge_data",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60"
+        },
+        "params": {
+          "case_id": "00000000-0000-0000-0000-000000000000",
+          "search_id": "00000000-0000-0000-0000-000000000000",
+          "purge_type": "recoverable",
+          "purge_areas": "mailboxes"
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Wrong client secret: the token endpoint refuses it",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Authentication failed (invalid_client): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'accf5738-e026-56c9-a18d-57cc12d2e2b0'. Trace ID: 921414dc-efcc-5561-8069-4093cc1281da Correlation ID: 70cf581d-9ddc-5603-b852-15578ef03588 Timestamp: 1970-01-01 16:13:04Z"
+        }
+      }
+    }
+  }
+}

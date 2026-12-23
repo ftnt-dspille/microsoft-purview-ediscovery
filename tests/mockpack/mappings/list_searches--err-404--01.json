@@ -1,0 +1,47 @@
+{
+  "name": "list_searches err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/searches"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "900c1f44-b471-551c-8807-49b85672d587",
+      "client-request-id": "900c1f44-b471-551c-8807-49b85672d587"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:17",
+          "request-id": "900c1f44-b471-551c-8807-49b85672d587",
+          "client-request-id": "900c1f44-b471-551c-8807-49b85672d587"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_searches",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_searches--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "list_cases ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "status eq 'closed'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "2f43a91a-4665-587f-80ef-903b00576aca",
+      "client-request-id": "2f43a91a-4665-587f-80ef-903b00576aca",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases",
+      "@odata.count": 45,
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_cases",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "status eq 'closed'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_cases--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

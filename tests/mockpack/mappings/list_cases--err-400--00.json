@@ -1,0 +1,44 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/list_cases/err-400"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_cases",
+      "case": "err-400",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60"
+        },
+        "params": {
+          "status": "bogus"
+        },
+        "variant": "validation",
+        "data_class": "tenant",
+        "note": "Refused locally: not a case status",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Status must be one of: active, pendingDelete, closing, closed (got 'bogus')"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "create_custodian_user_source err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/custodians/00000000-0000-0000-0000-000000000000/userSources"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "24991253-a7a2-51d3-839d-28ad11135b5e",
+      "client-request-id": "24991253-a7a2-51d3-839d-28ad11135b5e"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:35",
+          "request-id": "24991253-a7a2-51d3-839d-28ad11135b5e",
+          "client-request-id": "24991253-a7a2-51d3-839d-28ad11135b5e"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_custodian_user_source",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\": \"microsoft.graph.security.userSource\", \"email\": \"user-0856b0cb@example.com\"}"
+      }
+    }
+  },
+  "scenarioName": "create_custodian_user_source--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

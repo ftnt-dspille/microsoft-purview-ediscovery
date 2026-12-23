@@ -1,0 +1,47 @@
+{
+  "name": "apply_hold err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/custodians/00000000-0000-0000-0000-000000000000/applyHold"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "b5684298-df96-5326-882d-d94e0ea77637",
+      "client-request-id": "b5684298-df96-5326-882d-d94e0ea77637"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:32",
+          "request-id": "b5684298-df96-5326-882d-d94e0ea77637",
+          "client-request-id": "b5684298-df96-5326-882d-d94e0ea77637"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "apply_hold",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "apply_hold--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

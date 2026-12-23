@@ -1,0 +1,58 @@
+{
+  "name": "list_review_sets ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/reviewSets"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "0899a309-f134-54c4-98da-e69510e1a1df",
+      "client-request-id": "0899a309-f134-54c4-98da-e69510e1a1df",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/reviewSets",
+      "value": [
+        {
+          "displayName": "mockpack-review-set",
+          "id": "49ebd105-6bca-526f-aaeb-69b9cd76d353",
+          "createdDateTime": "1970-01-01T16:11:00.5744611Z",
+          "createdBy": {
+            "user": {
+              "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "displayName": "example",
+              "userPrincipalName": "example"
+            },
+            "application": {
+              "id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+              "displayName": "example"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_review_sets",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_review_sets--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

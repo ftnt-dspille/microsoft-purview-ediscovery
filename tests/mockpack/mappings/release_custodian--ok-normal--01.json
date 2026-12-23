@@ -1,0 +1,36 @@
+{
+  "name": "release_custodian ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/release"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://graph.microsoft.com/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('7d7c101d6c7a528582c0baa5ab4456d4')",
+      "request-id": "b6bca6ee-6753-5065-8565-809455d9c029",
+      "client-request-id": "b6bca6ee-6753-5065-8565-809455d9c029"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "release_custodian",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "release_custodian--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

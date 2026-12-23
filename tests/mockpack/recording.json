@@ -1,0 +1,1664 @@
+{
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_cases",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "limit": 5
+      }
+    },
+    {
+      "operation": "list_cases",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "status": "closed"
+      }
+    },
+    {
+      "operation": "create_case",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "display_name": "mockpack-throwaway-100624",
+        "description": "mockpack throwaway case"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "security/cases/ediscoveryCases"
+      ]
+    },
+    {
+      "operation": "get_case",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "close_case",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "reopen_case",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "create_custodian",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "email": "$env:MP_U1",
+        "apply_hold_to_sources": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "create_custodians",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "emails": "$env:MP_U2",
+        "apply_hold_to_sources": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_custodians",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "get_custodian",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID"
+      }
+    },
+    {
+      "operation": "create_custodian_user_source",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID",
+        "email": "$env:MP_U1"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "create_custodian_site_source",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID",
+        "site_web_url": "$env:MP_SITE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_custodian_user_sources",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID"
+      }
+    },
+    {
+      "operation": "list_custodian_site_sources",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID"
+      }
+    },
+    {
+      "operation": "apply_hold",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_ids": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "remove_hold",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_ids": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "release_custodian",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "activate_custodian",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "custodian_id": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "create_noncustodial_data_source",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "email": "$env:MP_U3",
+        "apply_hold_to_source": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_noncustodial_data_sources",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "create_search",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "display_name": "mockpack-search",
+        "description": "throwaway",
+        "content_query": "subject:\"mockpack-no-such-subject\"",
+        "custodian_ids": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "update_search",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID",
+        "description": "throwaway updated"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_searches",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "get_search",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID"
+      }
+    },
+    {
+      "operation": "run_estimate_statistics",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_case_operations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "get_search_statistics",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID"
+      }
+    },
+    {
+      "operation": "wait_for_operation",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "operation_id": "$env:MP_OP_ID",
+        "timeout_seconds": 150,
+        "poll_seconds": 15
+      }
+    },
+    {
+      "operation": "wait_for_search_statistics",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID",
+        "timeout_seconds": 150,
+        "poll_seconds": 15
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "residual_copies",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "create_review_set",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "display_name": "mockpack-review-set"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "list_review_sets",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      }
+    },
+    {
+      "operation": "add_to_review_set",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID",
+        "review_set_id": "$env:MP_RS_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "export_result",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID",
+        "display_name": "mockpack-export"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "purge_data",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH_ID",
+        "purge_type": "recoverable",
+        "purge_areas": "mailboxes"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ],
+      "note": "Search query matches nothing, so no item is purged"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "path": "ediscoveryCases",
+        "query": "{\"$top\": 2}"
+      }
+    },
+    {
+      "operation": "create_search",
+      "case": "ok-second",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "display_name": "mockpack-search-2",
+        "content_query": "subject:\"mockpack-no-such-subject\"",
+        "custodian_ids": "$env:MP_CUST_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "delete_search",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID",
+        "search_id": "$env:MP_SEARCH2_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "get_case",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "close_case",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "reopen_case",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "delete_case",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_custodians",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_searches",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_review_sets",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_noncustodial_data_sources",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_case_operations",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "get_custodian",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_custodian_user_sources",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "list_custodian_site_sources",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "release_custodian",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "activate_custodian",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "get_search",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "get_search_statistics",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "delete_search",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "residual_copies",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "update_search",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "description": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "run_estimate_statistics",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "wait_for_operation",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "operation_id": "00000000-0000-0000-0000-000000000000",
+        "timeout_seconds": 20,
+        "poll_seconds": 5
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "wait_for_search_statistics",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "timeout_seconds": 20,
+        "poll_seconds": 5
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "apply_hold",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_ids": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "remove_hold",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_ids": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_custodian",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_custodians",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "emails": "$env:MP_U1"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_custodian_user_source",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_custodian_site_source",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000",
+        "site_web_url": "$env:MP_SITE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_noncustodial_data_source",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_search",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "create_review_set",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "add_to_review_set",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "review_set_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "export_result",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "purge_data",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "purge_type": "recoverable",
+        "purge_areas": "mailboxes"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Unknown case id: Graph answers 401 UnknownError, not 404"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "unknown-id",
+      "params": {
+        "method": "GET",
+        "path": "ediscoveryCases/00000000-0000-0000-0000-000000000000"
+      },
+      "note": "Unknown case id: Graph answers 401 UnknownError; the operation returns the vendor error as data"
+    },
+    {
+      "operation": "list_cases",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "validation",
+      "params": {
+        "status": "bogus"
+      },
+      "note": "Refused locally: not a case status"
+    },
+    {
+      "operation": "delete_case",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "case_id": "$env:MP_CASE_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_CASE_ID"
+      ]
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_cases",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_case",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "display_name": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_case",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "close_case",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "reopen_case",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_case",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_custodians",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_searches",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_review_sets",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_noncustodial_data_sources",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_case_operations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_custodian",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_custodian_user_sources",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "list_custodian_site_sources",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "release_custodian",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "activate_custodian",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_search",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_search_statistics",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_search",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "residual_copies",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_search",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "description": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "run_estimate_statistics",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "wait_for_operation",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "operation_id": "00000000-0000-0000-0000-000000000000",
+        "timeout_seconds": 20,
+        "poll_seconds": 5
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "wait_for_search_statistics",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "timeout_seconds": 20,
+        "poll_seconds": 5
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "apply_hold",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_ids": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "remove_hold",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_ids": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_custodian",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_custodians",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "emails": "$env:MP_U1"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_custodian_user_source",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_custodian_site_source",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "custodian_id": "00000000-0000-0000-0000-000000000000",
+        "site_web_url": "$env:MP_SITE"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_noncustodial_data_source",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "email": "$env:MP_U1"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_search",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_review_set",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "add_to_review_set",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "review_set_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "export_result",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "display_name": "x",
+        "search_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "purge_data",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "case_id": "00000000-0000-0000-0000-000000000000",
+        "search_id": "00000000-0000-0000-0000-000000000000",
+        "purge_type": "recoverable",
+        "purge_areas": "mailboxes"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "path": "ediscoveryCases",
+        "method": "GET"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401-noscope",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without eDiscovery application permissions: the token carries no scopes and Graph answers 401 (not 403)"
+    },
+    {
+      "operation": "list_cases",
+      "case": "err-401-noscope",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration without eDiscovery application permissions: the token carries no scopes and Graph answers 401 (not 403)"
+    },
+    {
+      "operation": "create_case",
+      "case": "err-401-noscope",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "display_name": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "security/cases/ediscoveryCases"
+      ],
+      "note": "App registration without eDiscovery application permissions: the token carries no scopes and Graph answers 401 (not 403)"
+    }
+  ],
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "graph_host": "https://graph.microsoft.com",
+    "authority_host": "https://login.microsoftonline.com",
+    "verify_ssl": true,
+    "timeout": "60"
+  },
+  "data_class": "tenant"
+}

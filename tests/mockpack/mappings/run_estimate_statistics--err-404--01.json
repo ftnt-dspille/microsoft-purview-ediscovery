@@ -1,0 +1,48 @@
+{
+  "name": "run_estimate_statistics err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/searches/00000000-0000-0000-0000-000000000000/estimateStatistics"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "714c6dc4-df6c-5f18-affe-49c33a4f5001",
+      "client-request-id": "714c6dc4-df6c-5f18-affe-49c33a4f5001"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:29",
+          "request-id": "714c6dc4-df6c-5f18-affe-49c33a4f5001",
+          "client-request-id": "714c6dc4-df6c-5f18-affe-49c33a4f5001"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_estimate_statistics",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"statisticsOptions\": \"includeRefiners, includeQueryStats, includeUnindexedStats, locationsWithoutHits\"}"
+      }
+    }
+  },
+  "scenarioName": "run_estimate_statistics--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

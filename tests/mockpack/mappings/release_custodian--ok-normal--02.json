@@ -1,0 +1,55 @@
+{
+  "name": "release_custodian ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('7d7c101d6c7a528582c0baa5ab4456d4')"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "470497cd-f287-5bb9-8379-3d447f671ea9",
+      "client-request-id": "470497cd-f287-5bb9-8379-3d447f671ea9",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryHoldOperation",
+      "createdDateTime": "1970-01-01T16:08:09.2551414Z",
+      "completedDateTime": "1970-01-01T00:00:00Z",
+      "percentProgress": 0,
+      "status": "running",
+      "action": "holdUpdate",
+      "id": "7d7c101d6c7a528582c0baa5ab4456d4",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "release_custodian",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "release_custodian--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

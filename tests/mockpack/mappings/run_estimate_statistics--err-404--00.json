@@ -1,0 +1,67 @@
+{
+  "name": "run_estimate_statistics err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "e4ead1d6-eaad-566e-979a-d099b902f414",
+      "x-ms-request-id": "12a554fd-7413-5ae6-b43f-55b58eb33c15"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_estimate_statistics",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {
+          "case_id": "00000000-0000-0000-0000-000000000000",
+          "search_id": "00000000-0000-0000-0000-000000000000"
+        },
+        "variant": "unknown-id",
+        "data_class": "tenant",
+        "note": "Unknown case id: Graph answers 401 UnknownError, not 404",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Not found or not accessible (HTTP 401 UnknownError): Graph returns this for a case id that does not exist in this tenant, or one that is being deleted. Credentials are fine when other calls succeed. Detail: none"
+        }
+      }
+    }
+  },
+  "scenarioName": "run_estimate_statistics--err-404",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

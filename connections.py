@@ -248,7 +248,7 @@ class EdiscoveryClient:
         return path
 
     def absolute(self, path: str) -> str:
-        return 'https://{0}{1}'.format(self.graph_host, path)
+        return '{0}{1}'.format(self.auth.graph_base, path)
 
     def _bearer(self) -> str:
         token = self.auth.acquire_token(self.connector_info)

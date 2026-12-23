@@ -1,0 +1,62 @@
+{
+  "name": "create_search ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/siteSources"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "ac4a9464-07af-5526-82bc-f47dbe166bcf",
+      "client-request-id": "ac4a9464-07af-5526-82bc-f47dbe166bcf",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/custodians('2e720066e01f54978bda5310f82de0c7')/siteSources",
+      "value": [
+        {
+          "@odata.id": "https://graph.microsoft.com/v1.0/sites/8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+          "displayName": "soar-example",
+          "createdDateTime": "1970-01-01T16:07:44.6496957Z",
+          "holdStatus": "removing",
+          "id": "8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+          "createdBy": {
+            "application": null,
+            "user": {
+              "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "displayName": null
+            }
+          },
+          "site": {
+            "webUrl": "https://t2a44532c.example.com/sites/site-example-2",
+            "id": "8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae",
+            "displayName": "soar-example",
+            "createdDateTime": "1970-01-01T16:07:44.6496957Z"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_search",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "create_search--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

@@ -1,0 +1,110 @@
+{
+  "name": "execute_api_request ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "2"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "fb816ff6-c7b5-5a35-a2d5-a29ee1e0a0df",
+      "client-request-id": "fb816ff6-c7b5-5a35-a2d5-a29ee1e0a0df",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases",
+      "@odata.count": 46,
+      "value": [
+        {
+          "description": "Scratch case, gate sweep",
+          "lastModifiedDateTime": "1970-01-01T19:18:40.69Z",
+          "status": "active",
+          "closedDateTime": null,
+          "externalId": "",
+          "id": "2cd311d8-473c-51cf-b6ff-450c21e03ce3",
+          "displayName": "case-example",
+          "createdDateTime": "1970-01-01T19:18:19.376Z",
+          "lastModifiedBy": {
+            "user": {
+              "id": null,
+              "displayName": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3"
+            },
+            "application": {
+              "id": null,
+              "displayName": null
+            }
+          },
+          "closedBy": {
+            "user": {
+              "id": null,
+              "displayName": ""
+            },
+            "application": {
+              "id": null,
+              "displayName": null
+            }
+          }
+        },
+        {
+          "description": "Opened by the EDiscovery Multi Mailbox Search and Triage playbook for query subject:\"case-example\".",
+          "lastModifiedDateTime": "1970-01-01T20:15:30.783Z",
+          "status": "active",
+          "closedDateTime": null,
+          "externalId": "",
+          "id": "a517adb0-56be-574a-9a69-21e635e74bce",
+          "displayName": "case-example",
+          "createdDateTime": "1970-01-01T20:15:30.783Z",
+          "lastModifiedBy": {
+            "user": {
+              "id": null,
+              "displayName": "example"
+            },
+            "application": {
+              "id": null,
+              "displayName": null
+            }
+          },
+          "closedBy": {
+            "user": {
+              "id": null,
+              "displayName": ""
+            },
+            "application": {
+              "id": null,
+              "displayName": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "2"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

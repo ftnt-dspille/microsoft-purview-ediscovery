@@ -1,0 +1,63 @@
+{
+  "name": "wait_for_operation ok-normal step 4",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/operations/a30aa4b6e50358f58efd62120e6c0f7f"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "e8327433-5efa-593b-be8f-f015afe30526",
+      "client-request-id": "e8327433-5efa-593b-be8f-f015afe30526",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+      "createdDateTime": "1970-01-01T16:08:58.6032988Z",
+      "completedDateTime": "1970-01-01T00:00:00Z",
+      "percentProgress": 0,
+      "status": "running",
+      "action": "estimateStatistics",
+      "id": "a30aa4b6e50358f58efd62120e6c0f7f",
+      "indexedItemCount": null,
+      "indexedItemsSize": null,
+      "unindexedItemCount": null,
+      "unindexedItemsSize": null,
+      "mailboxCount": null,
+      "siteCount": null,
+      "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        }
+      },
+      "reportFileMetadata": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wait_for_operation",
+      "case": "ok-normal",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "wait_for_operation--ok-normal",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

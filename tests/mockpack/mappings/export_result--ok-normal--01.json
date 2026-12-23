@@ -1,0 +1,40 @@
+{
+ "name": "export_result ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/searches/92dc2930-78d3-5324-831e-7e8b94e4e077/exportResult"
+ },
+ "response": {
+  "status": 202,
+  "headers": {
+   "location": "https://{{ request.headers.host }}/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('b522f5aeb9c95ec7824373a2bcc1169e')",
+   "request-id": "e12f58a4-1de9-57b0-98ca-668aee66d5a6",
+   "client-request-id": "e12f58a4-1de9-57b0-98ca-668aee66d5a6"
+  },
+  "transformers": [
+   "response-template"
+  ]
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "export_result",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"displayName\": \"mockpack-export\", \"exportFormat\": \"pst\", \"cloudAttachmentVersion\": \"latest\", \"documentVersion\": \"latest\", \"exportLocation\": \"responsiveLocations\", \"exportCriteria\": \"searchHits\", \"additionalOptions\": \"none\"}"
+   }
+  }
+ },
+ "scenarioName": "export_result--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

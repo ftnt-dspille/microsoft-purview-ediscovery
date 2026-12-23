@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.3
+
+- Optional base-URL override fields (leave empty for the real service; set to a mock server for demos and tests). With the fields empty nothing changes.
+
 ## 2.0.2
 
 - Sample playbook collection "Sample - Microsoft Purview eDiscovery" (playbooks/playbooks.yaml, compiled to playbooks/playbooks.json): nine use-case jobs that chain the connector's 38 operations. Open a case with custodians and a hold; estimate a search and stage it to a review set; export behind an analyst approval; permanent purge behind an approval with a residual check; release a custodian and close the case; reopen, reactivate, update and delete a search; delete a closed case; attach mailbox, OneDrive, SharePoint and non-custodial sources; a read-only inventory. Each refuses missing input, duplicates, unknown cases and declined gates, and reads back what it changed.

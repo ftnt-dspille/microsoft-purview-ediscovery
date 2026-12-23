@@ -1,0 +1,61 @@
+{
+  "name": "create_search ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/searches"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://nam2.graphservice.ediscovery.svc.cloud.microsoft/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/searches('92dc2930-78d3-5324-831e-7e8b94e4e077')",
+      "request-id": "16660111-8252-5328-b5fd-ed9cc1c7b0d0",
+      "client-request-id": "16660111-8252-5328-b5fd-ed9cc1c7b0d0",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/searches/$entity",
+      "dataSourceScopes": "none",
+      "description": "throwaway",
+      "lastModifiedDateTime": "1970-01-01T16:08:34.2087821Z",
+      "contentQuery": "subject:\"mockpack-no-such-subject\"",
+      "id": "92dc2930-78d3-5324-831e-7e8b94e4e077",
+      "displayName": "mockpack-search",
+      "createdDateTime": "1970-01-01T16:08:34.2087821Z",
+      "lastModifiedBy": null,
+      "createdBy": {
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        },
+        "application": {
+          "id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "displayName": "example"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_search",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"displayName\": \"mockpack-search\", \"description\": \"throwaway\", \"contentQuery\": \"subject:\\\"mockpack-no-such-subject\\\"\", \"user-6e016c9a@example.com\": [\"https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/userSources/e0443fff-1923-5c3a-bbc3-c370f8ac2479\", \"https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/siteSources/8ae73fd0-6cb2-5a62-b410-c1e5e305a0ae\"]}"
+      }
+    }
+  },
+  "scenarioName": "create_search--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

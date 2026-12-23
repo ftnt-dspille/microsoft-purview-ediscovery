@@ -1,0 +1,48 @@
+{
+  "name": "create_custodian_site_source err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/custodians/00000000-0000-0000-0000-000000000000/siteSources"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "da53cd67-7f94-580e-ad29-fa78249c522f",
+      "client-request-id": "da53cd67-7f94-580e-ad29-fa78249c522f"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:36",
+          "request-id": "da53cd67-7f94-580e-ad29-fa78249c522f",
+          "client-request-id": "da53cd67-7f94-580e-ad29-fa78249c522f"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_custodian_site_source",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\": \"microsoft.graph.security.siteSource\", \"site\": {\"webUrl\": \"https://t2a44532c.example.com/sites/site-example-2\"}}"
+      }
+    }
+  },
+  "scenarioName": "create_custodian_site_source--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "list_review_sets err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/reviewSets"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "2d9211f3-eeae-5a57-b3a9-d36595d74f40",
+      "client-request-id": "2d9211f3-eeae-5a57-b3a9-d36595d74f40"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:18",
+          "request-id": "2d9211f3-eeae-5a57-b3a9-d36595d74f40",
+          "client-request-id": "2d9211f3-eeae-5a57-b3a9-d36595d74f40"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_review_sets",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_review_sets--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

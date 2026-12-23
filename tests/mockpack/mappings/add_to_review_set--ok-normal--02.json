@@ -1,0 +1,60 @@
+{
+  "name": "add_to_review_set ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('2bad0b5ccd995c1a855f250d7f52fc76')"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "b2ef46c7-25ef-5e4e-b98c-e2d79c64866d",
+      "client-request-id": "b2ef46c7-25ef-5e4e-b98c-e2d79c64866d",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryAddToReviewSetOperation",
+      "createdDateTime": "1970-01-01T16:11:11.3401716Z",
+      "completedDateTime": "1970-01-01T00:00:00Z",
+      "percentProgress": 0,
+      "status": "running",
+      "action": "addToReviewSet",
+      "id": "2bad0b5ccd995c1a855f250d7f52fc76",
+      "additionalDataOptions": "0",
+      "cloudAttachmentVersion": "latest",
+      "documentVersion": "all",
+      "itemsToInclude": "searchHits",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        }
+      },
+      "reportFileMetadata": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_to_review_set",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "add_to_review_set--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

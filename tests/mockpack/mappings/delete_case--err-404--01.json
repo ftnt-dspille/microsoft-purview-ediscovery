@@ -1,0 +1,47 @@
+{
+  "name": "delete_case err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "5868d893-d816-57d8-ad0c-51f8a9f04cce",
+      "client-request-id": "5868d893-d816-57d8-ad0c-51f8a9f04cce"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:16",
+          "request-id": "5868d893-d816-57d8-ad0c-51f8a9f04cce",
+          "client-request-id": "5868d893-d816-57d8-ad0c-51f8a9f04cce"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_case",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_case--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

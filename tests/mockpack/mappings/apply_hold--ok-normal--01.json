@@ -1,0 +1,36 @@
+{
+  "name": "apply_hold ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/applyHold"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://graph.microsoft.com/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('d77fe28853345b2a8321d71947f51083')",
+      "request-id": "a713ce1e-3d19-5a92-a084-5fda8a2fe165",
+      "client-request-id": "a713ce1e-3d19-5a92-a084-5fda8a2fe165"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "apply_hold",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "apply_hold--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "remove_hold ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/removeHold"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://graph.microsoft.com/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('e389b39b64db58b180a9c319c725aea8')",
+      "request-id": "b7a8b06f-deb4-54f3-a8c5-dee671f8d3d9",
+      "client-request-id": "b7a8b06f-deb4-54f3-a8c5-dee671f8d3d9"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "remove_hold",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "remove_hold--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

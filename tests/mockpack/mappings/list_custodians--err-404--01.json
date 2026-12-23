@@ -1,0 +1,47 @@
+{
+  "name": "list_custodians err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/custodians"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "8cac094a-b19c-514f-a5b0-99f3191682c2",
+      "client-request-id": "8cac094a-b19c-514f-a5b0-99f3191682c2"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:17",
+          "request-id": "8cac094a-b19c-514f-a5b0-99f3191682c2",
+          "client-request-id": "8cac094a-b19c-514f-a5b0-99f3191682c2"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_custodians",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_custodians--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

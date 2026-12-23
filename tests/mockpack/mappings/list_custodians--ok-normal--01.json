@@ -1,0 +1,65 @@
+{
+  "name": "list_custodians ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "59220d63-dd3f-546d-84f7-942c616ba9a3",
+      "client-request-id": "59220d63-dd3f-546d-84f7-942c616ba9a3",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/custodians",
+      "@odata.count": 2,
+      "value": [
+        {
+          "status": "active",
+          "holdStatus": "notApplied",
+          "createdDateTime": "1970-01-01T16:07:19.8466189Z",
+          "lastModifiedDateTime": "1970-01-01T16:07:19.8466193Z",
+          "releasedDateTime": null,
+          "id": "2e720066e01f54978bda5310f82de0c7",
+          "displayName": "User One-example",
+          "email": "user-0856b0cb@example.com",
+          "acknowledgedDateTime": null
+        },
+        {
+          "status": "active",
+          "holdStatus": "notApplied",
+          "createdDateTime": "1970-01-01T16:07:28.9354417Z",
+          "lastModifiedDateTime": "1970-01-01T16:07:28.935442Z",
+          "releasedDateTime": null,
+          "id": "abe02fd9902b552c838106957e6ce407",
+          "displayName": "User Two-example",
+          "email": "user-3d8f5980@example.com",
+          "acknowledgedDateTime": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_custodians",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_custodians--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

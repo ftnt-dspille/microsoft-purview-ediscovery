@@ -1,0 +1,48 @@
+{
+  "name": "export_result err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/searches/00000000-0000-0000-0000-000000000000/exportResult"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "3fe02561-8570-55ad-9341-eeef11c9410f",
+      "client-request-id": "3fe02561-8570-55ad-9341-eeef11c9410f"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:41",
+          "request-id": "3fe02561-8570-55ad-9341-eeef11c9410f",
+          "client-request-id": "3fe02561-8570-55ad-9341-eeef11c9410f"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "export_result",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"displayName\": \"x\", \"exportFormat\": \"pst\", \"cloudAttachmentVersion\": \"latest\", \"documentVersion\": \"latest\", \"exportLocation\": \"responsiveLocations\", \"exportCriteria\": \"searchHits\", \"additionalOptions\": \"none\"}"
+      }
+    }
+  },
+  "scenarioName": "export_result--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

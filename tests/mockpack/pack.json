@@ -1,0 +1,61 @@
+{
+  "schema_version": "1",
+  "name": "microsoft-purview-ediscovery-v2",
+  "version": "0.1.0",
+  "vendor": "Microsoft",
+  "product": "Microsoft Purview eDiscovery",
+  "connector": "microsoft-purview-ediscovery-v2",
+  "operations": [
+    "health_check",
+    "list_cases",
+    "create_case",
+    "get_case",
+    "close_case",
+    "reopen_case",
+    "delete_case",
+    "create_custodian",
+    "create_custodians",
+    "list_custodians",
+    "get_custodian",
+    "release_custodian",
+    "activate_custodian",
+    "apply_hold",
+    "remove_hold",
+    "create_custodian_user_source",
+    "create_custodian_site_source",
+    "list_custodian_user_sources",
+    "list_custodian_site_sources",
+    "create_noncustodial_data_source",
+    "list_noncustodial_data_sources",
+    "create_search",
+    "update_search",
+    "list_searches",
+    "get_search",
+    "delete_search",
+    "run_estimate_statistics",
+    "get_search_statistics",
+    "wait_for_search_statistics",
+    "residual_copies",
+    "wait_for_operation",
+    "list_case_operations",
+    "create_review_set",
+    "list_review_sets",
+    "add_to_review_set",
+    "export_result",
+    "purge_data",
+    "execute_api_request"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "api_version": "v1.0",
+  "sources": [
+    {
+      "vendor": "Microsoft",
+      "api_version": "v1.0",
+      "docs": "https://learn.microsoft.com/"
+    }
+  ],
+  "match": {
+    "query": "relaxed"
+  }
+}

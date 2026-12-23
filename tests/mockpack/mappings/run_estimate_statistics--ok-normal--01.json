@@ -1,0 +1,40 @@
+{
+ "name": "run_estimate_statistics ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/searches/92dc2930-78d3-5324-831e-7e8b94e4e077/estimateStatistics"
+ },
+ "response": {
+  "status": 202,
+  "headers": {
+   "location": "https://{{ request.headers.host }}/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('a30aa4b6e50358f58efd62120e6c0f7f')",
+   "request-id": "6e6f6e03-40fd-524a-a004-796f25ac5060",
+   "client-request-id": "6e6f6e03-40fd-524a-a004-796f25ac5060"
+  },
+  "transformers": [
+   "response-template"
+  ]
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "run_estimate_statistics",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"statisticsOptions\": \"includeRefiners, includeQueryStats, includeUnindexedStats, locationsWithoutHits\"}"
+   }
+  }
+ },
+ "scenarioName": "run_estimate_statistics--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

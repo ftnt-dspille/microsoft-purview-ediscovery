@@ -1,0 +1,60 @@
+{
+  "name": "create_custodian_user_source ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians/2e720066e01f54978bda5310f82de0c7/userSources"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://nam2.graphservice.ediscovery.svc.cloud.microsoft/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/custodians('2e720066e01f54978bda5310f82de0c7')/userSources('e0443fff-1923-5c3a-bbc3-c370f8ac2479')",
+      "request-id": "890fb50f-60f4-5d19-b921-910232e1d2cb",
+      "client-request-id": "890fb50f-60f4-5d19-b921-910232e1d2cb",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/custodians('2e720066e01f54978bda5310f82de0c7')/userSources/$entity",
+      "displayName": "User One-example",
+      "createdDateTime": "1970-01-01T00:00:00Z",
+      "holdStatus": "notApplied",
+      "id": "e0443fff-1923-5c3a-bbc3-c370f8ac2479",
+      "email": "user-0856b0cb@example.com",
+      "includedSources": "mailbox,site",
+      "siteWebUrl": null,
+      "createdBy": {
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        },
+        "application": {
+          "id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "displayName": "example"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_custodian_user_source",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\": \"microsoft.graph.security.userSource\", \"email\": \"user-0856b0cb@example.com\"}"
+      }
+    }
+  },
+  "scenarioName": "create_custodian_user_source--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

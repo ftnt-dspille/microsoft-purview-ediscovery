@@ -1,0 +1,35 @@
+{
+ "name": "delete_search ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "DELETE",
+  "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/searches/92dc2930-78d3-5324-831e-7e8b94e4e077"
+ },
+ "response": {
+  "status": 204,
+  "headers": {
+   "request-id": "fec21bcf-f813-5617-a6a1-d1301c00a2ac",
+   "client-request-id": "fec21bcf-f813-5617-a6a1-d1301c00a2ac"
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "delete_search",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   }
+  }
+ },
+ "scenarioName": "delete_search--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

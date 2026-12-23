@@ -1,0 +1,65 @@
+{
+  "name": "residual_copies ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/custodians"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "76a1a98a-1e49-5f1f-a9c8-76c7e075b903",
+      "client-request-id": "76a1a98a-1e49-5f1f-a9c8-76c7e075b903",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/custodians",
+      "@odata.count": 2,
+      "value": [
+        {
+          "status": "active",
+          "holdStatus": "notApplied",
+          "createdDateTime": "1970-01-01T16:07:19.8466189Z",
+          "lastModifiedDateTime": "1970-01-01T16:08:18.1646332Z",
+          "releasedDateTime": "1970-01-01T16:08:08.5841177Z",
+          "id": "2e720066e01f54978bda5310f82de0c7",
+          "displayName": "User One-example",
+          "email": "user-0856b0cb@example.com",
+          "acknowledgedDateTime": null
+        },
+        {
+          "status": "active",
+          "holdStatus": "notApplied",
+          "createdDateTime": "1970-01-01T16:07:28.9354417Z",
+          "lastModifiedDateTime": "1970-01-01T16:07:28.935442Z",
+          "releasedDateTime": null,
+          "id": "abe02fd9902b552c838106957e6ce407",
+          "displayName": "User Two-example",
+          "email": "user-3d8f5980@example.com",
+          "acknowledgedDateTime": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "residual_copies",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "residual_copies--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

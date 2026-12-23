@@ -1,0 +1,56 @@
+{
+  "name": "create_review_set ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/reviewSets"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://nam2.graphservice.ediscovery.svc.cloud.microsoft/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/reviewSets('49ebd105-6bca-526f-aaeb-69b9cd76d353')",
+      "request-id": "1fb2c6ea-ea35-588d-929e-d69e05860826",
+      "client-request-id": "1fb2c6ea-ea35-588d-929e-d69e05860826",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/reviewSets/$entity",
+      "displayName": "mockpack-review-set",
+      "id": "49ebd105-6bca-526f-aaeb-69b9cd76d353",
+      "createdDateTime": "1970-01-01T16:11:00.5744611Z",
+      "createdBy": {
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        },
+        "application": {
+          "id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "displayName": "example"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_review_set",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"displayName\": \"mockpack-review-set\"}"
+      }
+    }
+  },
+  "scenarioName": "create_review_set--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "reopen_case err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/reopen"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "24ef99c4-5cbd-53f3-81eb-2d31797d605c",
+      "client-request-id": "24ef99c4-5cbd-53f3-81eb-2d31797d605c"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:15",
+          "request-id": "24ef99c4-5cbd-53f3-81eb-2d31797d605c",
+          "client-request-id": "24ef99c4-5cbd-53f3-81eb-2d31797d605c"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reopen_case",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "reopen_case--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

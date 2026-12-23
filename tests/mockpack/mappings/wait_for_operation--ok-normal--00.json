@@ -1,0 +1,103 @@
+{
+  "name": "wait_for_operation ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "2e445113-d200-5ab5-8a48-4f5f742229e8",
+      "x-ms-request-id": "7833121c-ef32-541b-b056-bf2c81a11b4b"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wait_for_operation",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {
+          "case_id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+          "operation_id": "a30aa4b6e50358f58efd62120e6c0f7f",
+          "timeout_seconds": 150,
+          "poll_seconds": 15
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "case_id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+          "operation_id": "a30aa4b6e50358f58efd62120e6c0f7f",
+          "elapsed_seconds": 93.9,
+          "polls": 5,
+          "operation": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+            "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+            "createdDateTime": "1970-01-01T16:08:58.6032988Z",
+            "completedDateTime": "1970-01-01T16:10:32.1656976Z",
+            "percentProgress": 100,
+            "status": "succeeded",
+            "action": "estimateStatistics",
+            "id": "a30aa4b6e50358f58efd62120e6c0f7f",
+            "indexedItemCount": 0,
+            "indexedItemsSize": 0,
+            "unindexedItemCount": 17,
+            "unindexedItemsSize": 285821,
+            "mailboxCount": 0,
+            "siteCount": 0,
+            "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+            "createdBy": {
+              "application": null,
+              "user": {
+                "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+                "displayName": "person-b443e830",
+                "userPrincipalName": "user-05418b96@example.com"
+              }
+            },
+            "reportFileMetadata": [
+              {
+                "fileName": "Reports-mockpack_throwaway_100624-mockpack_search-GenerateStatistics-2026-12-18_16-08-58.zip",
+                "size": 0,
+                "downloadUrl": "https://nam.proxyservice.ediscovery.svc.cloud.microsoft/ediscovery/api/proxy/exportaedblobFileResult(eyJQYWNrYWdpbmdKb2JJZCI6ImY0NzRjODY3YzYwMjQyYWNhODNmMWRhZGExYWRkNjNkIiwiQ2FzZUlkIjoiOGJmOGI0M2MtYjQ3Yy00MDY2LTgwMzMtNTkxZWIyYWFlODgzIiwiRmlsZU5hbWUiOiJSZXBvcnRzLW1vY2twYWNrX3Rocm93YXdheV8xMDA2MjQtbW9ja3BhY2tfc2VhcmNoLUdlbmVyYXRlU3RhdGlzdGljcy0yMDI2LTEyLTE4XzE2LTA4LTU4IiwiSXNEaXJlY3REb3dubG9hZFByb3h5IjpmYWxzZSwiRXh0ZW5zaW9uIjoiLnppcCIsIkZvbGRlclR5cGUiOiJSZXBvcnQifQ)?downloadType=Report"
+              }
+            ]
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "wait_for_operation--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

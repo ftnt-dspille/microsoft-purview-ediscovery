@@ -1,0 +1,48 @@
+{
+  "name": "update_search err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/searches/00000000-0000-0000-0000-000000000000"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "8898243d-635e-5b28-9d70-ab3b3df743ae",
+      "client-request-id": "8898243d-635e-5b28-9d70-ab3b3df743ae"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:29",
+          "request-id": "8898243d-635e-5b28-9d70-ab3b3df743ae",
+          "client-request-id": "8898243d-635e-5b28-9d70-ab3b3df743ae"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_search",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"description\": \"x\"}"
+      }
+    }
+  },
+  "scenarioName": "update_search--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

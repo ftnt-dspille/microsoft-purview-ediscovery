@@ -1,0 +1,47 @@
+{
+  "name": "list_cases err-401-noscope step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "3a8a109d-1323-55f4-a951-ef18b705c201",
+      "client-request-id": "3a8a109d-1323-55f4-a951-ef18b705c201"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Unauthorized",
+        "message": "ServiceFabricGraphAuthenticationMiddleware.ValidateToken: Invalid scopes. Scopes = [].",
+        "innerError": {
+          "date": "1970-01-01T16:13:07",
+          "request-id": "3a8a109d-1323-55f4-a951-ef18b705c201",
+          "client-request-id": "3a8a109d-1323-55f4-a951-ef18b705c201"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_cases",
+      "case": "err-401-noscope",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_cases--err-401-noscope",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

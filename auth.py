@@ -61,6 +61,38 @@ def _bool_param(value):
     return str(value or '').strip().lower() in ('true', '1', 'yes')
 
 
+def _override_url(value: str, label: str) -> str:
+    """An http(s) URL (path allowed) with no credentials, query or fragment, without a trailing slash."""
+    from urllib.parse import urlparse
+    try:
+        parts = urlparse(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment and '\\' not in value)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('{0} must be an http or https URL without credentials, query or '
+                             'fragment: {1!r}'.format(label, value))
+    return value.rstrip('/')
+
+
+def graph_base(host: str, default: str, label: str) -> tuple:
+    """(host, base URL) for the Graph Host field.
+
+    A bare hostname or an https URL without a path keeps today's behavior (base https://<host>).
+    An http URL or a URL with a path is the mock/proxy override and is used as given.
+    """
+    from urllib.parse import urlparse
+    text = (str(host or '') or default).strip().rstrip('/')
+    if '://' in text:
+        parsed = urlparse(text)
+        if not (parsed.scheme == 'https' and parsed.netloc and not parsed.path):
+            base = _override_url(text, label)
+            return urlparse(base).netloc, base
+    name = normalize_host(text, default, label)
+    return name, 'https://' + name
+
+
 def normalize_host(host: str, default: str, label: str) -> str:
     """A bare hostname (optionally host:port), or an error.
 
@@ -94,13 +126,13 @@ def normalize_authority(authority_host: str) -> str:
     """An https authority URL (scheme included), or an error."""
     from urllib.parse import urlparse
     host = (str(authority_host or '') or DEFAULT_AUTHORITY_HOST).strip().rstrip('/')
-    if not host.startswith('https://'):
+    if '://' not in host:
         host = 'https://' + host
     parsed = urlparse(host)
-    if parsed.scheme != 'https' or not parsed.netloc or parsed.path:
-        raise ConnectorError('Authority Host must be an https host such as '
-                             'https://login.microsoftonline.com')
-    return host
+    if parsed.scheme == 'https' and parsed.netloc and not parsed.path:
+        return host
+    # A path or plain http is the mock/proxy override; MSAL itself still requires https.
+    return _override_url(host, 'Authority Host')
 
 
 class GraphAuth:
@@ -113,8 +145,8 @@ class GraphAuth:
         self.client_secret = config.get('client_secret') or ''
         if isinstance(self.client_secret, dict):  # File-type field placeholder
             self.client_secret = ''
-        self.graph_host = normalize_host(config.get('graph_host'), DEFAULT_GRAPH_HOST,
-                                         'Graph Host')
+        self.graph_host, self.graph_base = graph_base(config.get('graph_host'), DEFAULT_GRAPH_HOST,
+                                                      'Graph Host')
         configured_authority = str(config.get('authority_host') or '').strip()
         if configured_authority:
             self.authority_host = normalize_authority(configured_authority)
@@ -130,7 +162,9 @@ class GraphAuth:
             raise ConnectorError('Client Secret is required for application '
                                  'authentication')
         self.authority = '{0}/{1}'.format(self.authority_host, self.tenant_id)
-        self.scope = 'https://{0}/.default'.format(self.graph_host)
+        # The scope names the real Graph resource unless a host name was configured (national clouds).
+        scope_host = self.graph_host if self.graph_base == 'https://' + self.graph_host else DEFAULT_GRAPH_HOST
+        self.scope = 'https://{0}/.default'.format(scope_host)
         self.verify_ssl = _bool_param(config.get('verify_ssl'))
         try:
             self.timeout = int(config.get('timeout') or 60)

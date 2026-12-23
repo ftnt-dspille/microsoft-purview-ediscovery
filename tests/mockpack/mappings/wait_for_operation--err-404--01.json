@@ -1,0 +1,47 @@
+{
+  "name": "wait_for_operation err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/operations/00000000-0000-0000-0000-000000000000"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "e00b9607-de82-576b-b4bb-9be2eab69fec",
+      "client-request-id": "e00b9607-de82-576b-b4bb-9be2eab69fec"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:30",
+          "request-id": "e00b9607-de82-576b-b4bb-9be2eab69fec",
+          "client-request-id": "e00b9607-de82-576b-b4bb-9be2eab69fec"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wait_for_operation",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "wait_for_operation--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

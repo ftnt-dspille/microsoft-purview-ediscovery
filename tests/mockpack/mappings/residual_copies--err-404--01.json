@@ -1,0 +1,47 @@
+{
+  "name": "residual_copies err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/searches/00000000-0000-0000-0000-000000000000"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "956e8451-1361-5491-8623-7814eb37f984",
+      "client-request-id": "956e8451-1361-5491-8623-7814eb37f984"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:28",
+          "request-id": "956e8451-1361-5491-8623-7814eb37f984",
+          "client-request-id": "956e8451-1361-5491-8623-7814eb37f984"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "residual_copies",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "residual_copies--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

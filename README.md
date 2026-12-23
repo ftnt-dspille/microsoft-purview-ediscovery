@@ -99,8 +99,8 @@ China clouds are mapped).
 | Tenant ID | text | Entra ID > Overview > Tenant ID | Directory ID or the primary domain |
 | Client ID | text | Entra ID > App registrations > your app > Overview > Application (client) ID | |
 | Client Secret | password | App registration > Certificates & secrets > Client secrets > Value (copy when created) | Store it only in the connector configuration |
-| Graph Host | text | fixed value in the commercial cloud | Default `https://graph.microsoft.com`; national clouds use their own |
-| Authority Host | text | fixed value in the commercial cloud | Default `https://login.microsoftonline.com`; empty derives it from the Graph host |
+| Graph Host | text | fixed value in the commercial cloud | Default `https://graph.microsoft.com`; national clouds use their own. An http URL or an https URL with a path acts as the mock/proxy override and is used as given |
+| Authority Host | text | fixed value in the commercial cloud | Default `https://login.microsoftonline.com`; empty derives it from the Graph host. A mock override must be an https URL with a path; MSAL itself requires https |
 | Verify SSL | checkbox | not in the portal | Default on. Keep it on; see "Lab networks" below |
 | Request Timeout (seconds) | text | not in the portal | Default 60, applied to token and Graph calls |
 
@@ -207,8 +207,9 @@ cases and declined gates, reads back what it changed, and ends with a plain-lang
 descriptions, the operation coverage matrix and the proof status are in
 `docs/use-cases.md`.
 
-Status: the playbooks are validated offline (wiring, reachability and the 38-operation coverage),
-not yet proven on a live box. See the proof status in `docs/use-cases.md`.
+Status: the playbooks are validated offline (wiring, reachability and the 38-operation coverage), and
+eight of the nine jobs ran live on a FortiSOAR box (see the connector item's tested entry for the branches
+proven and not proven). The permanent purge job has not been run live.
 
 ## Lab networks
 
@@ -276,3 +277,5 @@ dist / caches.
    with folder listings after a purge, not with search counts.
 
 If the framework pin in `requirements-dev.txt` cannot be fetched from git (the pinned `fsrpb` line failed in our check), install the other requirements, then the framework package from a local checkout: `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks`.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

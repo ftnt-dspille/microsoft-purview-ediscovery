@@ -1,0 +1,35 @@
+{
+  "name": "reopen_case ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/reopen"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "971fe49d-dfbd-5078-9c96-bdbab672dab1",
+      "client-request-id": "971fe49d-dfbd-5078-9c96-bdbab672dab1"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reopen_case",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "reopen_case--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "list_noncustodial_data_sources ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/noncustodialDataSources"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "f1b1164c-1c8c-59ab-aeca-25916d99951b",
+      "client-request-id": "f1b1164c-1c8c-59ab-aeca-25916d99951b",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/noncustodialDataSources",
+      "@odata.count": 1,
+      "value": [
+        {
+          "status": "active",
+          "holdStatus": "unknownFutureValue",
+          "createdDateTime": "1970-01-01T16:08:22.3747942Z",
+          "lastModifiedDateTime": "1970-01-01T16:08:22.3747942Z",
+          "releasedDateTime": "1970-01-01T00:00:00Z",
+          "id": "57ffddffa3085f3f891d4af1be27fb05",
+          "displayName": "User Three-example"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_noncustodial_data_sources",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_noncustodial_data_sources--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

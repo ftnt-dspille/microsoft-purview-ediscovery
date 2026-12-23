@@ -1,0 +1,40 @@
+{
+ "name": "purge_data ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/searches/92dc2930-78d3-5324-831e-7e8b94e4e077/purgeData"
+ },
+ "response": {
+  "status": 202,
+  "headers": {
+   "location": "https://{{ request.headers.host }}/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('f660d0a8a75859c9871e29cba5cac98e')",
+   "request-id": "dee61dae-9cd3-5607-9b65-942916b6b691",
+   "client-request-id": "dee61dae-9cd3-5607-9b65-942916b6b691"
+  },
+  "transformers": [
+   "response-template"
+  ]
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "purge_data",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"purgeType\": \"recoverable\", \"purgeAreas\": \"mailboxes\"}"
+   }
+  }
+ },
+ "scenarioName": "purge_data--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

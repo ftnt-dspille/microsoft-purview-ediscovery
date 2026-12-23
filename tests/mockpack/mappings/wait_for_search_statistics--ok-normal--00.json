@@ -1,0 +1,110 @@
+{
+  "name": "wait_for_search_statistics ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "client-request-id": "0701d603-6cec-58fb-aaff-ab7007d5216e",
+      "x-ms-request-id": "10f1627b-c298-52e4-a1ee-702722761abb"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "wait_for_search_statistics",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&grant_type=client_credentials&client_info=1&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "graph_host": "https://graph.microsoft.com",
+          "authority_host": "https://login.microsoftonline.com",
+          "verify_ssl": true,
+          "timeout": "60",
+          "msal_token_cache": "REDACTED"
+        },
+        "params": {
+          "case_id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+          "search_id": "92dc2930-78d3-5324-831e-7e8b94e4e077",
+          "timeout_seconds": 150,
+          "poll_seconds": 15
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "case_id": "d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8",
+          "search_id": "92dc2930-78d3-5324-831e-7e8b94e4e077",
+          "estimated": true,
+          "kicked": false,
+          "elapsed_seconds": 3.3,
+          "operation": {
+            "createdDateTime": "1970-01-01T16:08:58.6032988Z",
+            "completedDateTime": "1970-01-01T16:10:32.1656976Z",
+            "percentProgress": 100,
+            "status": "succeeded",
+            "action": "estimateStatistics",
+            "id": "a30aa4b6e50358f58efd62120e6c0f7f",
+            "indexedItemCount": 0,
+            "indexedItemsSize": 0,
+            "unindexedItemCount": 17,
+            "unindexedItemsSize": 285821,
+            "mailboxCount": 0,
+            "siteCount": 0,
+            "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+            "createdBy": {
+              "application": null,
+              "user": {
+                "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+                "displayName": "person-b443e830",
+                "userPrincipalName": "user-05418b96@example.com"
+              }
+            },
+            "reportFileMetadata": [
+              {
+                "fileName": "Reports-mockpack_throwaway_100624-mockpack_search-GenerateStatistics-2026-12-18_16-08-58.zip",
+                "size": 0,
+                "downloadUrl": "https://nam.proxyservice.ediscovery.svc.cloud.microsoft/ediscovery/api/proxy/exportaedblobFileResult(eyJQYWNrYWdpbmdKb2JJZCI6ImY0NzRjODY3YzYwMjQyYWNhODNmMWRhZGExYWRkNjNkIiwiQ2FzZUlkIjoiOGJmOGI0M2MtYjQ3Yy00MDY2LTgwMzMtNTkxZWIyYWFlODgzIiwiRmlsZU5hbWUiOiJSZXBvcnRzLW1vY2twYWNrX3Rocm93YXdheV8xMDA2MjQtbW9ja3BhY2tfc2VhcmNoLUdlbmVyYXRlU3RhdGlzdGljcy0yMDI2LTEyLTE4XzE2LTA4LTU4IiwiSXNEaXJlY3REb3dubG9hZFByb3h5IjpmYWxzZSwiRXh0ZW5zaW9uIjoiLnppcCIsIkZvbGRlclR5cGUiOiJSZXBvcnQifQ)?downloadType=Report"
+              }
+            ]
+          },
+          "lastEstimateStatistics": {
+            "indexedItemCount": 0,
+            "indexedItemsSize": 0,
+            "unindexedItemCount": 17,
+            "unindexedItemsSize": 285821,
+            "mailboxCount": 0,
+            "siteCount": 0
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "wait_for_search_statistics--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

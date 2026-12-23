@@ -1,0 +1,35 @@
+{
+  "name": "close_case ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8/close"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "c0bac54c-3b61-59ff-9c44-29d863d1b961",
+      "client-request-id": "c0bac54c-3b61-59ff-9c44-29d863d1b961"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "close_case",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "close_case--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

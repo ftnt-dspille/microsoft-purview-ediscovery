@@ -1,0 +1,48 @@
+{
+  "name": "create_review_set err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/cases/ediscoveryCases/00000000-0000-0000-0000-000000000000/reviewSets"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "cb736d9d-dba7-54d0-b4aa-107cdd0ec16d",
+      "client-request-id": "cb736d9d-dba7-54d0-b4aa-107cdd0ec16d"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "",
+        "innerError": {
+          "date": "1970-01-01T16:12:39",
+          "request-id": "cb736d9d-dba7-54d0-b4aa-107cdd0ec16d",
+          "client-request-id": "cb736d9d-dba7-54d0-b4aa-107cdd0ec16d"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_review_set",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"displayName\": \"x\"}"
+      }
+    }
+  },
+  "scenarioName": "create_review_set--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

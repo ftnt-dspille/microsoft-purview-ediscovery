@@ -1,0 +1,63 @@
+{
+  "name": "run_estimate_statistics ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/cases/ediscoverycases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations('a30aa4b6e50358f58efd62120e6c0f7f')"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "57acdaeb-0b5d-52c6-a8b7-5eb59bea29f4",
+      "client-request-id": "57acdaeb-0b5d-52c6-a8b7-5eb59bea29f4",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/cases/ediscoveryCases('d8c21d8a-58cd-5630-8b3c-1bfc7458a3b8')/operations/$entity",
+      "@odata.type": "#microsoft.graph.security.ediscoveryEstimateOperation",
+      "createdDateTime": "1970-01-01T16:08:58.6032988Z",
+      "completedDateTime": "1970-01-01T00:00:00Z",
+      "percentProgress": 0,
+      "status": "running",
+      "action": "estimateStatistics",
+      "id": "a30aa4b6e50358f58efd62120e6c0f7f",
+      "indexedItemCount": null,
+      "indexedItemsSize": null,
+      "unindexedItemCount": null,
+      "unindexedItemsSize": null,
+      "mailboxCount": null,
+      "siteCount": null,
+      "statisticsOptions": "includeRefiners,includeQueryStats,includeUnindexedStats,locationsWithoutHits",
+      "createdBy": {
+        "application": null,
+        "user": {
+          "id": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "displayName": "example",
+          "userPrincipalName": "example"
+        }
+      },
+      "reportFileMetadata": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_estimate_statistics",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "run_estimate_statistics--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}
