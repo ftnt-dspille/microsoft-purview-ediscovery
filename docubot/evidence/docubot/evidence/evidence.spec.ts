@@ -9,7 +9,7 @@ const C = {
   label: 'Microsoft Purview eDiscovery v2',
   config: 'M365 Lab',
   runName: 'EDiscovery Multi Mailbox Search and Triage',
-  runPk: '501083',
+  runPk: '720435',
   runExpect: 'Multi Mailbox Search',
   outputSteps: ['Create Search', 'Create Case', 'Wait For Statistics'],
 };
